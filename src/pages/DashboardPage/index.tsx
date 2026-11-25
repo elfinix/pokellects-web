@@ -28,6 +28,8 @@ import { Pokemon } from '../../types/pokemon';
 import { POKEMON_TYPE_THEMES } from '../../styles/theme';
 import { WorkspaceTab } from '../../components/common/AppShell';
 import { LiquidMetricCard } from './components/LiquidMetricCard';
+import PokemonDetailModal from '../PokedexPage/components/PokemonDetailModal';
+import { useStarterGreeting } from '../../hooks/useStarterGreeting';
 
 interface DashboardPageProps {
   onNavigate: (tab: WorkspaceTab) => void;
@@ -90,7 +92,19 @@ const CustomTypeTooltip = ({ active, payload }: any) => {
 export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
   const { currentUser } = useAuth();
   const { isDark } = useTheme();
-  const { allPokemon, unlockedIds, unlockedEntries, stats, openDetailModal } = usePokedex();
+  const {
+    allPokemon,
+    unlockedIds,
+    unlockedEntries,
+    stats,
+    selectedPokemon,
+    isModalOpen,
+    isNewlyRegistered,
+    openDetailModal,
+    closeDetailModal,
+  } = usePokedex();
+
+  useStarterGreeting();
 
   const unlockedPokemonList = allPokemon.filter((p) => unlockedIds.includes(p.id));
 
@@ -605,6 +619,18 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
           </div>
         )}
       </div>
+
+      {/* Pokémon Detail Modal (Welcome starter grant & Recently Registered Species) */}
+      <PokemonDetailModal
+        pokemon={selectedPokemon}
+        isOpen={isModalOpen}
+        isNewlyRegistered={isNewlyRegistered}
+        isRegistered={selectedPokemon ? unlockedIds.includes(selectedPokemon.id) : false}
+        onClose={closeDetailModal}
+        registeredPokemonList={unlockedPokemonList}
+        unlockedIds={unlockedIds}
+        onNavigatePokemon={(p) => openDetailModal(p, false)}
+      />
     </div>
   );
 };

@@ -1,7 +1,8 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 
-import { mutation, query } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
+import { internalMutation, mutation, query, type MutationCtx } from "./_generated/server";
 
 export const current = query({
   args: {},
@@ -40,22 +41,126 @@ export const updateProfile = mutation({
   },
 });
 
+const deletedCountsValidator = v.object({
+  pokedexEntries: v.number(),
+  arenaSessions: v.number(),
+  achievements: v.number(),
+  userSettings: v.number(),
+  authAccounts: v.number(),
+  authSessions: v.number(),
+  authRefreshTokens: v.number(),
+  authVerificationCodes: v.number(),
+});
+
+/**
+ * Deletes a user and all associated Convex app and auth records.
+ */
+async function cascadeDeleteUser(ctx: MutationCtx, targetUserId: Id<"users">) {
+  // 1. Cascade delete pokedexEntries
+  const pokedexEntries = await ctx.db
+    .query("pokedexEntries")
+    .withIndex("by_userId", (q) => q.eq("userId", targetUserId))
+    .collect();
+  for (const entry of pokedexEntries) {
+    await ctx.db.delete(entry._id);
+  }
+
+  // 2. Cascade delete arenaSessions
+  const arenaSessions = await ctx.db
+    .query("arenaSessions")
+    .withIndex("by_userId", (q) => q.eq("userId", targetUserId))
+    .collect();
+  for (const session of arenaSessions) {
+    await ctx.db.delete(session._id);
+  }
+
+  // 3. Cascade delete achievements
+  const achievements = await ctx.db
+    .query("achievements")
+    .withIndex("by_userId_and_achievementId", (q) => q.eq("userId", targetUserId))
+    .collect();
+  for (const ach of achievements) {
+    await ctx.db.delete(ach._id);
+  }
+
+  // 4. Cascade delete userSettings
+  const settings = await ctx.db
+    .query("userSettings")
+    .withIndex("by_userId", (q) => q.eq("userId", targetUserId))
+    .collect();
+  for (const setting of settings) {
+    await ctx.db.delete(setting._id);
+  }
+
+  // 5. Cascade delete systemConfigs updatedBy references
+  const systemConfigs = await ctx.db.query("systemConfigs").collect();
+  for (const config of systemConfigs) {
+    if (config.updatedBy === targetUserId) {
+      await ctx.db.patch(config._id, { updatedBy: undefined });
+    }
+  }
+
+  // 6. Cascade delete Convex Auth tables:
+  // a. Accounts and their verification codes
+  const authAccounts = await ctx.db
+    .query("authAccounts")
+    .withIndex("userIdAndProvider", (q) => q.eq("userId", targetUserId))
+    .collect();
+
+  let deletedCodesCount = 0;
+  for (const account of authAccounts) {
+    const verificationCodes = await ctx.db
+      .query("authVerificationCodes")
+      .withIndex("accountId", (q) => q.eq("accountId", account._id))
+      .collect();
+    for (const code of verificationCodes) {
+      await ctx.db.delete(code._id);
+      deletedCodesCount++;
+    }
+    await ctx.db.delete(account._id);
+  }
+
+  // b. Sessions and their refresh tokens
+  const authSessions = await ctx.db
+    .query("authSessions")
+    .withIndex("userId", (q) => q.eq("userId", targetUserId))
+    .collect();
+
+  let deletedTokensCount = 0;
+  for (const session of authSessions) {
+    const refreshTokens = await ctx.db
+      .query("authRefreshTokens")
+      .withIndex("sessionId", (q) => q.eq("sessionId", session._id))
+      .collect();
+    for (const token of refreshTokens) {
+      await ctx.db.delete(token._id);
+      deletedTokensCount++;
+    }
+    await ctx.db.delete(session._id);
+  }
+
+  // 7. Finally delete the user document
+  await ctx.db.delete(targetUserId);
+
+  return {
+    pokedexEntries: pokedexEntries.length,
+    arenaSessions: arenaSessions.length,
+    achievements: achievements.length,
+    userSettings: settings.length,
+    authAccounts: authAccounts.length,
+    authSessions: authSessions.length,
+    authRefreshTokens: deletedTokensCount,
+    authVerificationCodes: deletedCodesCount,
+  };
+}
+
 export const deleteUser = mutation({
   args: {
     userId: v.id("users"),
   },
   returns: v.object({
     success: v.boolean(),
-    deleted: v.object({
-      pokedexEntries: v.number(),
-      arenaSessions: v.number(),
-      achievements: v.number(),
-      userSettings: v.number(),
-      authAccounts: v.number(),
-      authSessions: v.number(),
-      authRefreshTokens: v.number(),
-      authVerificationCodes: v.number(),
-    }),
+    deleted: deletedCountsValidator,
   }),
   handler: async (ctx, args) => {
     const callerId = await getAuthUserId(ctx);
@@ -76,104 +181,65 @@ export const deleteUser = mutation({
       throw new Error("User not found.");
     }
 
-    // 1. Cascade delete pokedexEntries
-    const pokedexEntries = await ctx.db
-      .query("pokedexEntries")
-      .withIndex("by_userId", (q) => q.eq("userId", args.userId))
-      .collect();
-    for (const entry of pokedexEntries) {
-      await ctx.db.delete(entry._id);
-    }
+    const deleted = await cascadeDeleteUser(ctx, args.userId);
+    return { success: true, deleted };
+  },
+});
 
-    // 2. Cascade delete arenaSessions
-    const arenaSessions = await ctx.db
-      .query("arenaSessions")
-      .withIndex("by_userId", (q) => q.eq("userId", args.userId))
-      .collect();
-    for (const session of arenaSessions) {
-      await ctx.db.delete(session._id);
-    }
+/**
+ * Internal CLI-only cleanup mutation to cascade-delete accounts by username.
+ */
+export const deleteUsersByUsername = internalMutation({
+  args: {
+    usernames: v.array(v.string()),
+  },
+  returns: v.array(
+    v.object({
+      username: v.string(),
+      deletedCount: v.number(),
+      userIds: v.array(v.id("users")),
+      deleted: v.array(deletedCountsValidator),
+    }),
+  ),
+  handler: async (ctx, args) => {
+    const results = [];
 
-    // 3. Cascade delete achievements
-    const achievements = await ctx.db
-      .query("achievements")
-      .withIndex("by_userId_and_achievementId", (q) => q.eq("userId", args.userId))
-      .collect();
-    for (const ach of achievements) {
-      await ctx.db.delete(ach._id);
-    }
-
-    // 4. Cascade delete userSettings
-    const settings = await ctx.db
-      .query("userSettings")
-      .withIndex("by_userId", (q) => q.eq("userId", args.userId))
-      .collect();
-    for (const setting of settings) {
-      await ctx.db.delete(setting._id);
-    }
-
-    // 5. Cascade delete systemConfigs updatedBy references
-    const systemConfigs = await ctx.db.query("systemConfigs").collect();
-    for (const config of systemConfigs) {
-      if (config.updatedBy === args.userId) {
-        await ctx.db.patch(config._id, { updatedBy: undefined });
-      }
-    }
-
-    // 6. Cascade delete Convex Auth tables:
-    // a. Accounts and their verification codes
-    const authAccounts = await ctx.db
-      .query("authAccounts")
-      .withIndex("userIdAndProvider", (q) => q.eq("userId", args.userId))
-      .collect();
-
-    let deletedCodesCount = 0;
-    for (const account of authAccounts) {
-      const verificationCodes = await ctx.db
-        .query("authVerificationCodes")
-        .withIndex("accountId", (q) => q.eq("accountId", account._id))
+    for (const rawUsername of args.usernames) {
+      const normalized = rawUsername.trim().toLowerCase();
+      const byUsername = await ctx.db
+        .query("users")
+        .withIndex("by_username", (q) => q.eq("username", normalized))
         .collect();
-      for (const code of verificationCodes) {
-        await ctx.db.delete(code._id);
-        deletedCodesCount++;
-      }
-      await ctx.db.delete(account._id);
-    }
-
-    // b. Sessions and their refresh tokens
-    const authSessions = await ctx.db
-      .query("authSessions")
-      .withIndex("userId", (q) => q.eq("userId", args.userId))
-      .collect();
-
-    let deletedTokensCount = 0;
-    for (const session of authSessions) {
-      const refreshTokens = await ctx.db
-        .query("authRefreshTokens")
-        .withIndex("sessionId", (q) => q.eq("sessionId", session._id))
+      const byEmail = await ctx.db
+        .query("users")
+        .withIndex("by_email", (q) => q.eq("email", `${normalized}@accounts.pokellects.local`))
         .collect();
-      for (const token of refreshTokens) {
-        await ctx.db.delete(token._id);
-        deletedTokensCount++;
+
+      const seenIds = new Set<Id<"users">>();
+      const matchedUsers = [];
+      for (const user of [...byUsername, ...byEmail]) {
+        if (!seenIds.has(user._id)) {
+          seenIds.add(user._id);
+          matchedUsers.push(user);
+        }
       }
-      await ctx.db.delete(session._id);
+
+      const deletedIds: Id<"users">[] = [];
+      const deletedStats = [];
+      for (const user of matchedUsers) {
+        const counts = await cascadeDeleteUser(ctx, user._id);
+        deletedIds.push(user._id);
+        deletedStats.push(counts);
+      }
+
+      results.push({
+        username: normalized,
+        deletedCount: deletedIds.length,
+        userIds: deletedIds,
+        deleted: deletedStats,
+      });
     }
 
-    // 7. Finally delete the user document
-    await ctx.db.delete(args.userId);
-
-    return {
-      success: true,
-      deleted: {
-        pokedexEntries: pokedexEntries.length,
-        arenaSessions: arenaSessions.length,
-        achievements: achievements.length,
-        userSettings: settings.length,
-        authAccounts: authAccounts.length,
-        authSessions: authSessions.length,
-        authRefreshTokens: deletedTokensCount,
-        authVerificationCodes: deletedCodesCount,
-      },
-    };
+    return results;
   },
 });

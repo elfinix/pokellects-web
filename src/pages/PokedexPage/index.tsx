@@ -1,11 +1,10 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, BookOpen, HelpCircle, ChevronDown, Check, MapPin, ChevronRight } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
 import { usePokedex } from '../../context/PokedexContext';
 import { Pokemon } from '../../types/pokemon';
 import { POKEMON_TYPE_THEMES } from '../../styles/theme';
-import { getPokemonById, getPokemonByIdAsync } from '../../services/pokemonIndex';
+import { useStarterGreeting } from '../../hooks/useStarterGreeting';
 import Toolbox, { ToolboxFilters, DisplayMode } from '../../components/common/Toolbox';
 import { RegionId, REGIONS } from './components/RegionFilterBar';
 import PokemonDetailModal from './components/PokemonDetailModal';
@@ -324,7 +323,6 @@ const RegisteredPokemonRow: React.FC<{
 });
 
 export const PokedexPage: React.FC = () => {
-  const { currentUser } = useAuth();
   const {
     allPokemon,
     unlockedIds,
@@ -354,22 +352,7 @@ export const PokedexPage: React.FC = () => {
 
   const regionDropdownRef = useRef<HTMLDivElement>(null);
 
-  // When a new user enters the Pokedex page, immediately show the Pikachu registration popup modal
-  useEffect(() => {
-    if (!currentUser) return;
-    const storageKey = `pokellects_welcome_pikachu_${currentUser.id || currentUser.username}`;
-    const alreadyShown = localStorage.getItem(storageKey);
-    if (!alreadyShown) {
-      localStorage.setItem(storageKey, 'true');
-      const timer = setTimeout(async () => {
-        const pikachu = getPokemonById(25) || (await getPokemonByIdAsync(25));
-        if (pikachu) {
-          openDetailModal(pikachu, true);
-        }
-      }, 350);
-      return () => clearTimeout(timer);
-    }
-  }, [currentUser, openDetailModal]);
+  useStarterGreeting();
 
   const [filters, setFilters] = useState<ToolboxFilters>({
     searchQuery: '',

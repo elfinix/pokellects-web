@@ -48,6 +48,9 @@ interface PokedexContextType {
   selectedPokemon: Pokemon | null;
   isModalOpen: boolean;
   isNewlyRegistered: boolean;
+  isEntriesLoaded: boolean;
+  starterJustGranted: boolean;
+  acknowledgeStarterGreeting: () => void;
   openDetailModal: (pokemon: Pokemon, isNewlyRegistered?: boolean) => void;
   closeDetailModal: () => void;
   stats: PokedexStats;
@@ -65,15 +68,29 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNewlyRegistered, setIsNewlyRegistered] = useState(false);
+  const [starterGrantedForUserId, setStarterGrantedForUserId] = useState<string | null>(null);
   const [allPokemonList, setAllPokemonList] = useState<Pokemon[]>(() => getAllKnownPokemon());
+  const isEntriesLoaded = convexEntries !== undefined;
+  const userId = currentUser?.id;
+  const userRole = currentUser?.role;
+  const starterJustGranted = Boolean(userId && starterGrantedForUserId === userId);
 
   useEffect(() => {
-    if (currentUser) {
-      ensureStarter().catch((err) => {
+    if (!userId || userRole === 'admin') return;
+    ensureStarter()
+      .then((granted) => {
+        if (granted) {
+          setStarterGrantedForUserId(userId);
+        }
+      })
+      .catch((err) => {
         console.debug('ensureStarter non-blocking error:', err);
       });
-    }
-  }, [currentUser, ensureStarter]);
+  }, [userId, userRole, ensureStarter]);
+
+  const acknowledgeStarterGreeting = useCallback(() => {
+    setStarterGrantedForUserId(null);
+  }, []);
 
   const unlockedIds = useMemo(
     () => unlockedEntries.map((e) => e.pokemonId),
@@ -283,6 +300,9 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
         selectedPokemon,
         isModalOpen,
         isNewlyRegistered,
+        isEntriesLoaded,
+        starterJustGranted,
+        acknowledgeStarterGreeting,
         openDetailModal,
         closeDetailModal,
         stats,
