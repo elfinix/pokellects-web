@@ -15,8 +15,11 @@ import {
   Menu,
   X,
   Shield,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import { usePokedex } from '../../context/PokedexContext';
 import { globalScrollToTop } from '../../context/SmoothScrollContext';
 import { PokellectsLogo } from './PokellectsLogo';
@@ -49,6 +52,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   children,
 }) => {
   const { currentUser, isAdmin, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const { stats } = usePokedex();
 
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -89,6 +93,38 @@ export const AppShell: React.FC<AppShellProps> = ({
     if (first) return first;
     return currentUser.username?.trim().slice(0, 2).toUpperCase() || 'TR';
   }, [currentUser]);
+
+  const profileBannerActions = (
+    <div className="flex items-center gap-1 shrink-0">
+      <button
+        type="button"
+        onClick={toggleTheme}
+        className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+          isDark
+            ? 'bg-indigo-950/70 border-indigo-700/60 text-indigo-300 hover:bg-indigo-900/70 hover:border-indigo-500/70'
+            : 'bg-amber-50 border-amber-200/90 text-amber-500 hover:bg-amber-100 hover:border-amber-300'
+        }`}
+        title={isDark ? 'Dark mode active — switch to Light Mode' : 'Light mode active — switch to Dark Mode'}
+        aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+      >
+        {isDark ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+      </button>
+      <div className="w-px h-4 bg-slate-200/80 dark:bg-slate-700/80 mx-0.5" aria-hidden="true" />
+      <button
+        type="button"
+        onClick={() => handleNavClick(isAdmin ? 'admin-config' : 'profile')}
+        className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+          activeTab === 'profile'
+            ? 'bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-300'
+            : 'text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/80'
+        }`}
+        title="View & Edit Trainer Profile"
+        aria-label="Trainer Profile Settings"
+      >
+        <Settings className="w-3.5 h-3.5" />
+      </button>
+    </div>
+  );
 
   return (
     <div
@@ -288,7 +324,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <TrainerAvatar
                   initials={userInitials}
                   size="md"
-                  isActive={activeTab === 'profile'}
                 />
               </button>
             </div>
@@ -303,7 +338,6 @@ export const AppShell: React.FC<AppShellProps> = ({
               <TrainerAvatar
                 initials={userInitials}
                 size="sm"
-                isActive={activeTab === 'profile'}
               />
               <div className="min-w-0 flex-1 text-left leading-tight overflow-hidden">
                 <div className="text-xs font-bold text-slate-900 dark:text-white truncate whitespace-nowrap">
@@ -313,19 +347,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   @{currentUser?.username}
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => handleNavClick(isAdmin ? 'admin-config' : 'profile')}
-                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                  activeTab === 'profile'
-                    ? 'bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-300'
-                    : 'text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/80'
-                }`}
-                title="View & Edit Trainer Profile"
-                aria-label="Trainer Profile Settings"
-              >
-                <Settings className="w-4 h-4" />
-              </button>
+              {profileBannerActions}
             </div>
           )}
 
@@ -391,7 +413,6 @@ export const AppShell: React.FC<AppShellProps> = ({
               <TrainerAvatar
                 initials={userInitials}
                 size="md"
-                isActive={activeTab === 'profile'}
               />
             </button>
           </div>
@@ -502,7 +523,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                     <TrainerAvatar
                       initials={userInitials}
                       size="sm"
-                      isActive={activeTab === 'profile'}
                     />
                     <div className="min-w-0 flex-1">
                       <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
@@ -512,19 +532,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                         @{currentUser?.username}
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick(isAdmin ? 'admin-config' : 'profile')}
-                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                        activeTab === 'profile'
-                          ? 'bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-300'
-                          : 'text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700'
-                      }`}
-                      title="View & Edit Trainer Profile"
-                      aria-label="Trainer Profile Settings"
-                    >
-                      <Settings className="w-4 h-4" />
-                    </button>
+                    {profileBannerActions}
                   </div>
 
                   <button

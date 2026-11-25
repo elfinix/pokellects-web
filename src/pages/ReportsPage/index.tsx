@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { motion } from 'motion/react';
 import {
   BarChart3,
   TrendingUp,
@@ -65,8 +66,11 @@ const RegionalDistributionTooltip: React.FC<RegionalTooltipProps> = ({ active, p
 
 export const ReportsPage: React.FC = () => {
   const { currentUser } = useAuth();
-  const { stats, allPokemon, unlockedIds } = usePokedex();
+  const { stats, allPokemon, unlockedIds, isEntriesLoaded } = usePokedex();
   const { isDark } = useTheme();
+  const shouldAnimate =
+    typeof window === 'undefined' ||
+    !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const chartTooltipStyle = {
     backgroundColor: isDark ? '#0f172a' : '#ffffff',
     border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
@@ -389,29 +393,40 @@ export const ReportsPage: React.FC = () => {
           </div>
 
           <div className="h-56 sm:h-72 w-full flex items-center justify-center">
-            {unlockedList.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <RadarChart data={radarData}>
-                  <PolarGrid stroke={isDark ? '#334155' : '#e2e8f0'} strokeDasharray="3 3" />
-                  <PolarAngleAxis dataKey="stat" tick={{ fontSize: 11, fill: isDark ? '#cbd5e1' : '#475569', fontWeight: 600 }} />
-                  <PolarRadiusAxis angle={30} domain={[0, 140]} stroke={isDark ? '#475569' : '#cbd5e1'} tick={{ fontSize: 9, fill: isDark ? '#64748b' : '#94a3b8' }} />
-                  <Radar
-                    name="Trainer Average"
-                    dataKey="avg"
-                    stroke="#dc2626"
-                    fill="#dc2626"
-                    fillOpacity={0.4}
-                    isAnimationActive={false}
-                  />
-                  <Tooltip
-                    isAnimationActive={false}
-                    wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
-                    contentStyle={chartTooltipStyle}
-                    labelStyle={chartTooltipTextStyle}
-                    itemStyle={chartTooltipTextStyle}
-                  />
-                </RadarChart>
-              </ResponsiveContainer>
+            {!isEntriesLoaded ? (
+              <div className="w-40 h-40 rounded-full bg-slate-100 dark:bg-slate-800/70 animate-pulse" />
+            ) : unlockedList.length > 0 ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full h-full"
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <RadarChart data={radarData}>
+                    <PolarGrid stroke={isDark ? '#334155' : '#e2e8f0'} strokeDasharray="3 3" />
+                    <PolarAngleAxis dataKey="stat" tick={{ fontSize: 11, fill: isDark ? '#cbd5e1' : '#475569', fontWeight: 600 }} />
+                    <PolarRadiusAxis angle={30} domain={[0, 140]} stroke={isDark ? '#475569' : '#cbd5e1'} tick={{ fontSize: 9, fill: isDark ? '#64748b' : '#94a3b8' }} />
+                    <Radar
+                      name="Trainer Average"
+                      dataKey="avg"
+                      stroke="#dc2626"
+                      fill="#dc2626"
+                      fillOpacity={0.4}
+                      isAnimationActive={shouldAnimate}
+                      animationDuration={700}
+                      animationEasing="ease-out"
+                    />
+                    <Tooltip
+                      isAnimationActive={false}
+                      wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
+                      contentStyle={chartTooltipStyle}
+                      labelStyle={chartTooltipTextStyle}
+                      itemStyle={chartTooltipTextStyle}
+                    />
+                  </RadarChart>
+                </ResponsiveContainer>
+              </motion.div>
             ) : (
               <div className="text-xs text-slate-400 dark:text-slate-500 italic">
                 Register Pokémon to compute your stat radar profile
@@ -448,29 +463,41 @@ export const ReportsPage: React.FC = () => {
           </div>
 
           <div className="h-56 sm:h-72 w-full flex items-center justify-center">
-            {hasRegionalUnlocked ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={regionalPieData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={55}
-                    outerRadius={85}
-                    paddingAngle={3}
-                    dataKey="value"
-                  >
-                    {regionalPieData.map((entry, index) => (
-                      <Cell key={`region-cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    isAnimationActive={false}
-                    content={<RegionalDistributionTooltip isDark={isDark} />}
-                    wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
+            {!isEntriesLoaded ? (
+              <div className="w-40 h-40 rounded-full bg-slate-100 dark:bg-slate-800/70 animate-pulse" />
+            ) : hasRegionalUnlocked ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full h-full"
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={regionalPieData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={55}
+                      outerRadius={85}
+                      paddingAngle={3}
+                      dataKey="value"
+                      isAnimationActive={shouldAnimate}
+                      animationDuration={750}
+                      animationEasing="ease-out"
+                    >
+                      {regionalPieData.map((entry, index) => (
+                        <Cell key={`region-cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      isAnimationActive={false}
+                      content={<RegionalDistributionTooltip isDark={isDark} />}
+                      wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              </motion.div>
             ) : (
               <div className="text-xs text-slate-400 dark:text-slate-500 italic">
                 Register Pokémon to populate regional analytics
@@ -536,7 +563,14 @@ export const ReportsPage: React.FC = () => {
                   labelStyle={chartTooltipTextStyle}
                   itemStyle={chartTooltipTextStyle}
                 />
-                <Bar dataKey="wins" name="Victories" radius={[0, 6, 6, 0]}>
+                <Bar
+                  dataKey="wins"
+                  name="Victories"
+                  radius={[0, 6, 6, 0]}
+                  isAnimationActive={shouldAnimate}
+                  animationDuration={700}
+                  animationEasing="ease-out"
+                >
                   {minigamesData.map((entry, index) => (
                     <Cell key={`bar-cell-${index}`} fill={entry.color} />
                   ))}
@@ -566,55 +600,61 @@ export const ReportsPage: React.FC = () => {
           </div>
 
           <div className="h-56 sm:h-72 w-full pt-2">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={genProgressionData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="areaGradientReports" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0.0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? '#334155' : '#f1f5f9'} />
-                <XAxis dataKey="gen" tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }} axisLine={{ stroke: isDark ? '#334155' : '#e2e8f0' }} tickLine={false} />
-                <YAxis
-                  allowDecimals={false}
-                  domain={[0, (dataMax: number) => Math.max(1, dataMax)]}
-                  tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip
-                  isAnimationActive={false}
-                  cursor={{ stroke: isDark ? '#475569' : '#cbd5e1', strokeWidth: 1, strokeDasharray: '3 3' }}
-                  wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
-                  content={({ active, payload, label }) => {
-                    const point = payload?.[0]?.payload;
-                    if (!active || !point) return null;
-                    return (
-                      <div style={chartTooltipStyle} className="text-xs space-y-1">
-                        <div className="font-bold">{label}</div>
-                        <div className="text-blue-500 font-semibold">
-                          Cumulative Unlocked: {point.cumulative}
+            {!isEntriesLoaded ? (
+              <div className="w-full h-full rounded-2xl bg-slate-100/70 dark:bg-slate-800/40 animate-pulse" />
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={genProgressionData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="areaGradientReports" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#2563eb" stopOpacity={0.4} />
+                      <stop offset="95%" stopColor="#2563eb" stopOpacity={0.0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? '#334155' : '#f1f5f9'} />
+                  <XAxis dataKey="gen" tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }} axisLine={{ stroke: isDark ? '#334155' : '#e2e8f0' }} tickLine={false} />
+                  <YAxis
+                    allowDecimals={false}
+                    domain={[0, (dataMax: number) => Math.max(1, dataMax)]}
+                    tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    isAnimationActive={false}
+                    cursor={{ stroke: isDark ? '#475569' : '#cbd5e1', strokeWidth: 1, strokeDasharray: '3 3' }}
+                    wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
+                    content={({ active, payload, label }) => {
+                      const point = payload?.[0]?.payload;
+                      if (!active || !point) return null;
+                      return (
+                        <div style={chartTooltipStyle} className="text-xs space-y-1">
+                          <div className="font-bold">{label}</div>
+                          <div className="text-blue-500 font-semibold">
+                            Cumulative Unlocked: {point.cumulative}
+                          </div>
+                          <div className="text-[11px] opacity-80">
+                            Unlocked in {label}: {point.unlocked} / {point.total}
+                          </div>
                         </div>
-                        <div className="text-[11px] opacity-80">
-                          Unlocked in {label}: {point.unlocked} / {point.total}
-                        </div>
-                      </div>
-                    );
-                  }}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="cumulative"
-                  name="Cumulative Unlocked"
-                  stroke="#2563eb"
-                  strokeWidth={2.5}
-                  fillOpacity={1}
-                  fill="url(#areaGradientReports)"
-                  isAnimationActive={false}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
+                      );
+                    }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="cumulative"
+                    name="Cumulative Unlocked"
+                    stroke="#2563eb"
+                    strokeWidth={2.5}
+                    fillOpacity={1}
+                    fill="url(#areaGradientReports)"
+                    isAnimationActive={shouldAnimate}
+                    animationDuration={750}
+                    animationEasing="ease-out"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            )}
           </div>
 
           <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
@@ -642,7 +682,9 @@ export const ReportsPage: React.FC = () => {
         </div>
 
         <div className="h-64 sm:h-80 w-full pt-2">
-          {scatterData.length > 0 ? (
+          {!isEntriesLoaded ? (
+            <div className="w-full h-full rounded-2xl bg-slate-100/70 dark:bg-slate-800/40 animate-pulse" />
+          ) : scatterData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 15, right: 25, bottom: 15, left: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#334155' : '#f1f5f9'} />
@@ -671,7 +713,13 @@ export const ReportsPage: React.FC = () => {
                   labelStyle={chartTooltipTextStyle}
                   itemStyle={chartTooltipTextStyle}
                 />
-                <Scatter name="Species" data={scatterData}>
+                <Scatter
+                  name="Species"
+                  data={scatterData}
+                  isAnimationActive={shouldAnimate}
+                  animationDuration={700}
+                  animationEasing="ease-out"
+                >
                   {scatterData.map((entry, index) => (
                     <Cell key={`scatter-cell-main-${index}`} fill={entry.color} />
                   ))}
