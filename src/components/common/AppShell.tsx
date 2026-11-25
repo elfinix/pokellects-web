@@ -15,11 +15,8 @@ import {
   Menu,
   X,
   Shield,
-  Sun,
-  Moon,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
 import { usePokedex } from '../../context/PokedexContext';
 import { globalScrollToTop } from '../../context/SmoothScrollContext';
 import { PokellectsLogo } from './PokellectsLogo';
@@ -52,7 +49,6 @@ export const AppShell: React.FC<AppShellProps> = ({
   children,
 }) => {
   const { currentUser, isAdmin, logout } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
   const { stats } = usePokedex();
 
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -297,63 +293,41 @@ export const AppShell: React.FC<AppShellProps> = ({
               </button>
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={() => handleNavClick('profile')}
-              className={`w-full flex items-center gap-2.5 p-2 rounded-2xl border transition-all text-left cursor-pointer group shadow-2xs overflow-hidden ${
+            <div
+              className={`w-full flex items-center gap-2.5 p-2 rounded-2xl border select-none shadow-2xs overflow-hidden ${
                 activeTab === 'profile'
-                  ? 'bg-red-50/80 dark:bg-red-950/50 border-red-300 dark:border-red-700/80 ring-1 ring-red-400'
-                  : 'bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600'
+                  ? 'bg-red-50/80 dark:bg-red-950/50 border-red-300 dark:border-red-700/80'
+                  : 'bg-white dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700/80'
               }`}
-              title="View & Edit Trainer Profile"
             >
               <TrainerAvatar
                 initials={userInitials}
                 size="sm"
                 isActive={activeTab === 'profile'}
-                className="transition-transform group-hover:scale-105"
               />
               <div className="min-w-0 flex-1 text-left leading-tight overflow-hidden">
-                <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors truncate whitespace-nowrap">
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate whitespace-nowrap">
                   {currentUser?.firstName} {currentUser?.lastName || ''}
                 </div>
                 <div className="text-[10px] text-slate-400 font-mono truncate whitespace-nowrap">
                   @{currentUser?.username}
                 </div>
               </div>
-            </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick(isAdmin ? 'admin-config' : 'profile')}
+                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                  activeTab === 'profile'
+                    ? 'bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-300'
+                    : 'text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/80'
+                }`}
+                title="View & Edit Trainer Profile"
+                aria-label="Trainer Profile Settings"
+              >
+                <Settings className="w-4 h-4" />
+              </button>
+            </div>
           )}
-
-          {/* Theme switcher button situated above logout in the sidebar */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={`flex items-center h-10 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent transition-colors cursor-pointer group ${
-              isSidebarCollapsed
-                ? 'w-10 mx-auto justify-center px-0'
-                : 'w-full gap-2.5 px-3'
-            }`}
-            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          >
-            {isDark ? (
-              <Sun className="w-4 h-4 text-amber-400 shrink-0 transition-transform group-hover:rotate-45" />
-            ) : (
-              <Moon className="w-4 h-4 text-slate-500 shrink-0 transition-transform group-hover:-rotate-12" />
-            )}
-            <AnimatePresence initial={false}>
-              {!isSidebarCollapsed && (
-                <motion.span
-                  initial={{ opacity: 0, width: 0 }}
-                  animate={{ opacity: 1, width: 'auto' }}
-                  exit={{ opacity: 0, width: 0 }}
-                  transition={{ duration: 0.2, ease: 'easeInOut' }}
-                  className="overflow-hidden whitespace-nowrap"
-                >
-                  {isDark ? 'Light Appearance' : 'Dark Appearance'}
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </button>
 
           {/* Logout button situated at the bottom of the sidebar */}
           <button
@@ -407,20 +381,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {isDark ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
-              )}
-            </button>
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => handleNavClick('profile')}
@@ -531,13 +492,11 @@ export const AppShell: React.FC<AppShellProps> = ({
 
                 {/* Mobile Drawer Bottom: Single User & Logout */}
                 <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick('profile')}
-                    className={`w-full flex items-center gap-2.5 p-2 rounded-2xl border text-left transition-colors cursor-pointer ${
+                  <div
+                    className={`w-full flex items-center gap-2.5 p-2 rounded-2xl border select-none ${
                       activeTab === 'profile'
-                        ? 'bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-700 ring-1 ring-red-300'
-                        : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700'
+                        ? 'bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-700'
+                        : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700'
                     }`}
                   >
                     <TrainerAvatar
@@ -549,29 +508,24 @@ export const AppShell: React.FC<AppShellProps> = ({
                       <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {currentUser?.firstName} {currentUser?.lastName || ''}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono">
-                        @{currentUser?.username} • <span className="text-red-500 font-medium">Profile</span>
+                      <div className="text-[10px] text-slate-400 font-mono truncate">
+                        @{currentUser?.username}
                       </div>
                     </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
-                  >
-                    {isDark ? (
-                      <>
-                        <Sun className="w-3.5 h-3.5 text-amber-400" />
-                        <span>Light Mode</span>
-                      </>
-                    ) : (
-                      <>
-                        <Moon className="w-3.5 h-3.5 text-slate-600" />
-                        <span>Dark Mode</span>
-                      </>
-                    )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick(isAdmin ? 'admin-config' : 'profile')}
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                        activeTab === 'profile'
+                          ? 'bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-300'
+                          : 'text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700'
+                      }`}
+                      title="View & Edit Trainer Profile"
+                      aria-label="Trainer Profile Settings"
+                    >
+                      <Settings className="w-4 h-4" />
+                    </button>
+                  </div>
 
                   <button
                     type="button"

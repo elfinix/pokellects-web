@@ -20,10 +20,19 @@ import {
   Eye,
   Ghost,
   ShieldAlert,
+  CircleDot,
+  Snowflake,
+  Swords,
+  Mountain,
+  Wind,
+  Bug,
+  Gem,
+  Shield,
+  Moon,
 } from 'lucide-react';
 import { usePokedex } from '../../context/PokedexContext';
 import { useAuth } from '../../context/AuthContext';
-import { POKEMON_TYPE_THEMES } from '../../styles/theme';
+import { PokemonType } from '../../types/pokemon';
 
 interface AchievementGroup {
   id: string;
@@ -37,6 +46,203 @@ interface AchievementGroup {
   currentVal: number;
 }
 
+const TYPE_SPECIES_TOTALS: Record<PokemonType, number> = {
+  normal: 131,
+  fire: 81,
+  water: 154,
+  grass: 127,
+  electric: 69,
+  ice: 48,
+  fighting: 73,
+  poison: 83,
+  ground: 75,
+  flying: 109,
+  psychic: 102,
+  bug: 92,
+  rock: 74,
+  ghost: 65,
+  dragon: 70,
+  steel: 65,
+  fairy: 64,
+  dark: 69,
+};
+
+const buildTypeMilestones = (total: number): number[] =>
+  [1, 10, 25, 50, 100].filter((m) => m < total).concat(total);
+
+const TYPE_ACHIEVEMENT_SPECS: Array<{
+  id: string;
+  type: PokemonType;
+  title: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+  iconBg: string;
+  iconColor: string;
+}> = [
+  {
+    id: 'type_normal',
+    type: 'normal',
+    title: 'Everyday Specialist (Normal)',
+    description: 'Catalog versatile and adaptable Normal-type Pokémon across all regions.',
+    icon: CircleDot,
+    iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700',
+    iconColor: 'text-slate-600',
+  },
+  {
+    id: 'type_pyromancer',
+    type: 'fire',
+    title: 'Flame Keeper (Fire)',
+    description: 'Register blazing and fiery Fire-type Pokémon across all regions.',
+    icon: Flame,
+    iconBg: 'bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 border-orange-200 dark:border-orange-900/60',
+    iconColor: 'text-orange-600',
+  },
+  {
+    id: 'type_hydromancer',
+    type: 'water',
+    title: 'Ocean Master (Water)',
+    description: 'Catalog aquatic and marine Water-type Pokémon across all regions.',
+    icon: Droplets,
+    iconBg: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/60',
+    iconColor: 'text-blue-600',
+  },
+  {
+    id: 'type_botanist',
+    type: 'grass',
+    title: 'Forest Guardian (Grass)',
+    description: 'Register nature-attuned Grass-type Pokémon across all regions.',
+    icon: Leaf,
+    iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60',
+    iconColor: 'text-emerald-600',
+  },
+  {
+    id: 'type_electromancer',
+    type: 'electric',
+    title: 'Thunder Lord (Electric)',
+    description: 'Harness high-voltage Electric-type Pokémon across all regions.',
+    icon: Zap,
+    iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-900/60',
+    iconColor: 'text-amber-600',
+  },
+  {
+    id: 'type_ice',
+    type: 'ice',
+    title: 'Glacier Warden (Ice)',
+    description: 'Document frostbound and crystalline Ice-type Pokémon across all regions.',
+    icon: Snowflake,
+    iconBg: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-900/60',
+    iconColor: 'text-cyan-600',
+  },
+  {
+    id: 'type_fighting',
+    type: 'fighting',
+    title: 'Martial Champion (Fighting)',
+    description: 'Register disciplined and powerhouse Fighting-type Pokémon across all regions.',
+    icon: Swords,
+    iconBg: 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400 border-red-200 dark:border-red-900/60',
+    iconColor: 'text-red-700',
+  },
+  {
+    id: 'type_toxicologist',
+    type: 'poison',
+    title: 'Expert Toxicologist (Poison)',
+    description: 'Document venomous and hazardous Poison-type Pokémon across all regions.',
+    icon: Skull,
+    iconBg: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-900/60',
+    iconColor: 'text-purple-600',
+  },
+  {
+    id: 'type_ground',
+    type: 'ground',
+    title: 'Terra Surveyor (Ground)',
+    description: 'Catalog seismic and subterranean Ground-type Pokémon across all regions.',
+    icon: Mountain,
+    iconBg: 'bg-yellow-50 dark:bg-yellow-950/60 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-900/60',
+    iconColor: 'text-yellow-700',
+  },
+  {
+    id: 'type_flying',
+    type: 'flying',
+    title: 'Skyward Ace (Flying)',
+    description: 'Register soaring aerial and wind-borne Flying-type Pokémon across all regions.',
+    icon: Wind,
+    iconBg: 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-900/60',
+    iconColor: 'text-sky-600',
+  },
+  {
+    id: 'type_psychic',
+    type: 'psychic',
+    title: 'Mind Seer (Psychic)',
+    description: 'Document telekinetic Psychic-type Pokémon across all regions.',
+    icon: Eye,
+    iconBg: 'bg-pink-50 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 border-pink-200 dark:border-pink-900/60',
+    iconColor: 'text-pink-600',
+  },
+  {
+    id: 'type_bug',
+    type: 'bug',
+    title: 'Entomology Scholar (Bug)',
+    description: 'Catalog forest-dwelling and chitinous Bug-type Pokémon across all regions.',
+    icon: Bug,
+    iconBg: 'bg-lime-50 dark:bg-lime-950/60 text-lime-600 dark:text-lime-400 border-lime-200 dark:border-lime-900/60',
+    iconColor: 'text-lime-600',
+  },
+  {
+    id: 'type_rock',
+    type: 'rock',
+    title: 'Fossil Excavator (Rock)',
+    description: 'Document ancient stone and mineral Rock-type Pokémon across all regions.',
+    icon: Gem,
+    iconBg: 'bg-stone-100 dark:bg-stone-800/80 text-stone-600 dark:text-stone-300 border-stone-300 dark:border-stone-700',
+    iconColor: 'text-stone-600',
+  },
+  {
+    id: 'type_ghost',
+    type: 'ghost',
+    title: 'Spectral Whisperer (Ghost)',
+    description: 'Capture mysterious and ethereal Ghost-type Pokémon in your ledger.',
+    icon: Ghost,
+    iconBg: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border-violet-200 dark:border-violet-900/60',
+    iconColor: 'text-violet-600',
+  },
+  {
+    id: 'type_dragon',
+    type: 'dragon',
+    title: 'Dragon Tamer (Dragon)',
+    description: 'Catalog mythical and draconic Dragon-type Pokémon across all regions.',
+    icon: ShieldAlert,
+    iconBg: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-900/60',
+    iconColor: 'text-indigo-600',
+  },
+  {
+    id: 'type_steel',
+    type: 'steel',
+    title: 'Ironclad Forger (Steel)',
+    description: 'Register armored and alloy-clad Steel-type Pokémon across all regions.',
+    icon: Shield,
+    iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700',
+    iconColor: 'text-slate-600',
+  },
+  {
+    id: 'type_fairy',
+    type: 'fairy',
+    title: 'Fey Enchanter (Fairy)',
+    description: 'Document radiant and whimsical Fairy-type Pokémon across all regions.',
+    icon: Sparkles,
+    iconBg: 'bg-rose-50 dark:bg-rose-950/60 text-rose-500 dark:text-rose-400 border-rose-200 dark:border-rose-900/60',
+    iconColor: 'text-rose-500',
+  },
+  {
+    id: 'type_dark',
+    type: 'dark',
+    title: 'Umbral Tactician (Dark)',
+    description: 'Catalog elusive and nocturnal Dark-type Pokémon across all regions.',
+    icon: Moon,
+    iconBg: 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700',
+    iconColor: 'text-zinc-700',
+  },
+];
+
 export const AchievementsPage: React.FC = () => {
   const { stats, allPokemon, unlockedIds } = usePokedex();
   const { currentUser } = useAuth();
@@ -44,30 +250,30 @@ export const AchievementsPage: React.FC = () => {
   const [search, setSearch] = useState('');
   const [selectedGroupFilter, setSelectedGroupFilter] = useState<'all' | 'dex' | 'region' | 'type' | 'games'>('all');
 
-  // Compute Type Totals and Unlocked Counts dynamically from all 1,025 Pokémon
-  const typeStats = useMemo(() => {
-    const totalByType: Record<string, number> = {};
-    const unlockedByType: Record<string, number> = {};
+  // Compute unlocked counts per elemental type from hydrated registered species
+  const unlockedByType = useMemo(() => {
+    const unlockedSet = new Set(unlockedIds);
+    const counts: Partial<Record<PokemonType, number>> = {};
 
     allPokemon.forEach((p) => {
+      if (!unlockedSet.has(p.id)) return;
       p.types.forEach((t) => {
-        totalByType[t] = (totalByType[t] || 0) + 1;
-        if (unlockedIds.includes(p.id)) {
-          unlockedByType[t] = (unlockedByType[t] || 0) + 1;
-        }
+        counts[t] = (counts[t] || 0) + 1;
       });
     });
 
-    return { totalByType, unlockedByType };
+    return counts;
   }, [allPokemon, unlockedIds]);
 
-  const rawStats = (currentUser as any)?.stats || {};
-  const gameWins = {
-    wtp: rawStats.wtpWins ?? 0,
-    hangmon: rawStats.hangmonWins ?? 0,
-    identicry: rawStats.identicryWins ?? 0,
-    biologist: rawStats.biologistWins ?? 0,
-  };
+  const gameWins = useMemo(() => {
+    const rawStats = (currentUser as any)?.stats || {};
+    return {
+      wtp: rawStats.wtpWins ?? 0,
+      hangmon: rawStats.hangmonWins ?? 0,
+      identicry: rawStats.identicryWins ?? 0,
+      biologist: rawStats.biologistWins ?? 0,
+    };
+  }, [currentUser]);
 
   // 1. Grouped Achievements Data
   const ALL_ACHIEVEMENTS: AchievementGroup[] = useMemo(() => {
@@ -80,15 +286,6 @@ export const AchievementsPage: React.FC = () => {
     const alolaTotal = stats.byGeneration[7]?.total || 88;
     const galarTotal = stats.byGeneration[8]?.total || 96;
     const paldeaTotal = stats.byGeneration[9]?.total || 120;
-
-    const poisonTotal = typeStats.totalByType['poison'] || 104;
-    const fireTotal = typeStats.totalByType['fire'] || 86;
-    const waterTotal = typeStats.totalByType['water'] || 161;
-    const grassTotal = typeStats.totalByType['grass'] || 124;
-    const electricTotal = typeStats.totalByType['electric'] || 73;
-    const psychicTotal = typeStats.totalByType['psychic'] || 107;
-    const ghostTotal = typeStats.totalByType['ghost'] || 70;
-    const dragonTotal = typeStats.totalByType['dragon'] || 74;
 
     return [
       // --- 1. DEX COMPLETION ---
@@ -205,95 +402,18 @@ export const AchievementsPage: React.FC = () => {
         currentVal: stats.byGeneration[9]?.unlocked || 0,
       },
 
-      // --- 3. TYPE COMPLETION ---
-      {
-        id: 'type_toxicologist',
-        category: 'type',
-        title: 'Expert Toxicologist (Poison)',
-        description: 'Document venomous and hazardous Poison-type Pokémon across all regions.',
-        icon: Skull,
-        iconBg: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-900/60',
-        iconColor: 'text-purple-600',
-        milestones: [1, 10, 25, 50, poisonTotal],
-        currentVal: typeStats.unlockedByType['poison'] || 0,
-      },
-      {
-        id: 'type_pyromancer',
-        category: 'type',
-        title: 'Flame Keeper (Fire)',
-        description: 'Register blazing and fiery Fire-type Pokémon across all regions.',
-        icon: Flame,
-        iconBg: 'bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 border-orange-200 dark:border-orange-900/60',
-        iconColor: 'text-orange-600',
-        milestones: [1, 10, 25, 50, fireTotal],
-        currentVal: typeStats.unlockedByType['fire'] || 0,
-      },
-      {
-        id: 'type_hydromancer',
-        category: 'type',
-        title: 'Ocean Master (Water)',
-        description: 'Catalog aquatic and marine Water-type Pokémon across all regions.',
-        icon: Droplets,
-        iconBg: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/60',
-        iconColor: 'text-blue-600',
-        milestones: [1, 10, 25, 50, 100, waterTotal],
-        currentVal: typeStats.unlockedByType['water'] || 0,
-      },
-      {
-        id: 'type_botanist',
-        category: 'type',
-        title: 'Forest Guardian (Grass)',
-        description: 'Register nature-attuned Grass-type Pokémon across all regions.',
-        icon: Leaf,
-        iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60',
-        iconColor: 'text-emerald-600',
-        milestones: [1, 10, 25, 50, grassTotal],
-        currentVal: typeStats.unlockedByType['grass'] || 0,
-      },
-      {
-        id: 'type_electromancer',
-        category: 'type',
-        title: 'Thunder Lord (Electric)',
-        description: 'Harness high-voltage Electric-type Pokémon across all regions.',
-        icon: Zap,
-        iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-900/60',
-        iconColor: 'text-amber-600',
-        milestones: [1, 10, 25, 50, electricTotal],
-        currentVal: typeStats.unlockedByType['electric'] || 0,
-      },
-      {
-        id: 'type_psychic',
-        category: 'type',
-        title: 'Mind Seer (Psychic)',
-        description: 'Document telekinetic Psychic-type Pokémon across all regions.',
-        icon: Eye,
-        iconBg: 'bg-pink-50 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 border-pink-200 dark:border-pink-900/60',
-        iconColor: 'text-pink-600',
-        milestones: [1, 10, 25, 50, psychicTotal],
-        currentVal: typeStats.unlockedByType['psychic'] || 0,
-      },
-      {
-        id: 'type_ghost',
-        category: 'type',
-        title: 'Spectral Whisperer (Ghost)',
-        description: 'Capture mysterious and ethereal Ghost-type Pokémon in your ledger.',
-        icon: Ghost,
-        iconBg: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-900/60',
-        iconColor: 'text-indigo-600',
-        milestones: [1, 5, 15, 35, ghostTotal],
-        currentVal: typeStats.unlockedByType['ghost'] || 0,
-      },
-      {
-        id: 'type_dragon',
-        category: 'type',
-        title: 'Dragon Tamer (Dragon)',
-        description: 'Catalog mythical and draconic Dragon-type Pokémon across all regions.',
-        icon: ShieldAlert,
-        iconBg: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900/60',
-        iconColor: 'text-rose-600',
-        milestones: [1, 5, 15, 30, dragonTotal],
-        currentVal: typeStats.unlockedByType['dragon'] || 0,
-      },
+      // --- 3. TYPE COMPLETION (All 18 Canonical Pokémon Types) ---
+      ...TYPE_ACHIEVEMENT_SPECS.map((spec) => ({
+        id: spec.id,
+        category: 'type' as const,
+        title: spec.title,
+        description: spec.description,
+        icon: spec.icon,
+        iconBg: spec.iconBg,
+        iconColor: spec.iconColor,
+        milestones: buildTypeMilestones(TYPE_SPECIES_TOTALS[spec.type]),
+        currentVal: unlockedByType[spec.type] || 0,
+      })),
 
       // --- 4. GAME COMPETENCE ---
       {
@@ -341,7 +461,7 @@ export const AchievementsPage: React.FC = () => {
         currentVal: gameWins.biologist,
       },
     ];
-  }, [stats, typeStats, gameWins]);
+  }, [stats, unlockedByType, gameWins]);
 
   // Compute completed / in-progress metadata for each achievement
   const evaluatedAchievements = useMemo(() => {
