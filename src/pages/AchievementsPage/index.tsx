@@ -82,7 +82,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_normal',
     type: 'normal',
-    title: 'Everyday Specialist (Normal)',
+    title: 'Normalcy',
     description: 'Catalog versatile and adaptable Normal-type Pokémon across all regions.',
     icon: CircleDot,
     iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700',
@@ -91,7 +91,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_pyromancer',
     type: 'fire',
-    title: 'Flame Keeper (Fire)',
+    title: 'Pyrokinesis',
     description: 'Register blazing and fiery Fire-type Pokémon across all regions.',
     icon: Flame,
     iconBg: 'bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 border-orange-200 dark:border-orange-900/60',
@@ -100,7 +100,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_hydromancer',
     type: 'water',
-    title: 'Ocean Master (Water)',
+    title: 'Seafaring',
     description: 'Catalog aquatic and marine Water-type Pokémon across all regions.',
     icon: Droplets,
     iconBg: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/60',
@@ -109,7 +109,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_botanist',
     type: 'grass',
-    title: 'Forest Guardian (Grass)',
+    title: 'Forestry',
     description: 'Register nature-attuned Grass-type Pokémon across all regions.',
     icon: Leaf,
     iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60',
@@ -118,7 +118,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_electromancer',
     type: 'electric',
-    title: 'Thunder Lord (Electric)',
+    title: 'Conductivity',
     description: 'Harness high-voltage Electric-type Pokémon across all regions.',
     icon: Zap,
     iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-900/60',
@@ -127,7 +127,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_ice',
     type: 'ice',
-    title: 'Glacier Warden (Ice)',
+    title: 'Arctics',
     description: 'Document frostbound and crystalline Ice-type Pokémon across all regions.',
     icon: Snowflake,
     iconBg: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-900/60',
@@ -136,7 +136,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_fighting',
     type: 'fighting',
-    title: 'Martial Champion (Fighting)',
+    title: 'Vindication',
     description: 'Register disciplined and powerhouse Fighting-type Pokémon across all regions.',
     icon: Swords,
     iconBg: 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400 border-red-200 dark:border-red-900/60',
@@ -145,7 +145,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_toxicologist',
     type: 'poison',
-    title: 'Expert Toxicologist (Poison)',
+    title: 'Virulence',
     description: 'Document venomous and hazardous Poison-type Pokémon across all regions.',
     icon: Skull,
     iconBg: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-900/60',
@@ -154,7 +154,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_ground',
     type: 'ground',
-    title: 'Terra Surveyor (Ground)',
+    title: 'Terrarium',
     description: 'Catalog seismic and subterranean Ground-type Pokémon across all regions.',
     icon: Mountain,
     iconBg: 'bg-yellow-50 dark:bg-yellow-950/60 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-900/60',
@@ -163,7 +163,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_flying',
     type: 'flying',
-    title: 'Skyward Ace (Flying)',
+    title: 'Skyward',
     description: 'Register soaring aerial and wind-borne Flying-type Pokémon across all regions.',
     icon: Wind,
     iconBg: 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border-sky-200 dark:border-sky-900/60',
@@ -172,7 +172,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_psychic',
     type: 'psychic',
-    title: 'Mind Seer (Psychic)',
+    title: 'Sagacity',
     description: 'Document telekinetic Psychic-type Pokémon across all regions.',
     icon: Eye,
     iconBg: 'bg-pink-50 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 border-pink-200 dark:border-pink-900/60',
@@ -181,7 +181,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_bug',
     type: 'bug',
-    title: 'Entomology Scholar (Bug)',
+    title: 'Entomofauna',
     description: 'Catalog forest-dwelling and chitinous Bug-type Pokémon across all regions.',
     icon: Bug,
     iconBg: 'bg-lime-50 dark:bg-lime-950/60 text-lime-600 dark:text-lime-400 border-lime-200 dark:border-lime-900/60',
@@ -190,7 +190,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_rock',
     type: 'rock',
-    title: 'Fossil Excavator (Rock)',
+    title: 'Monolith',
     description: 'Document ancient stone and mineral Rock-type Pokémon across all regions.',
     icon: Gem,
     iconBg: 'bg-stone-100 dark:bg-stone-800/80 text-stone-600 dark:text-stone-300 border-stone-300 dark:border-stone-700',
@@ -199,7 +199,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_ghost',
     type: 'ghost',
-    title: 'Spectral Whisperer (Ghost)',
+    title: 'Spectre',
     description: 'Capture mysterious and ethereal Ghost-type Pokémon in your ledger.',
     icon: Ghost,
     iconBg: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border-violet-200 dark:border-violet-900/60',
@@ -208,7 +208,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_dragon',
     type: 'dragon',
-    title: 'Dragon Tamer (Dragon)',
+    title: 'Apex',
     description: 'Catalog mythical and draconic Dragon-type Pokémon across all regions.',
     icon: ShieldAlert,
     iconBg: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-900/60',
@@ -217,7 +217,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_steel',
     type: 'steel',
-    title: 'Ironclad Forger (Steel)',
+    title: 'Ironclad',
     description: 'Register armored and alloy-clad Steel-type Pokémon across all regions.',
     icon: Shield,
     iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700',
@@ -226,7 +226,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_fairy',
     type: 'fairy',
-    title: 'Fey Enchanter (Fairy)',
+    title: 'Sylven',
     description: 'Document radiant and whimsical Fairy-type Pokémon across all regions.',
     icon: Sparkles,
     iconBg: 'bg-rose-50 dark:bg-rose-950/60 text-rose-500 dark:text-rose-400 border-rose-200 dark:border-rose-900/60',
@@ -235,7 +235,7 @@ const TYPE_ACHIEVEMENT_SPECS: Array<{
   {
     id: 'type_dark',
     type: 'dark',
-    title: 'Umbral Tactician (Dark)',
+    title: 'Eventide',
     description: 'Catalog elusive and nocturnal Dark-type Pokémon across all regions.',
     icon: Moon,
     iconBg: 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700',
@@ -292,7 +292,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'dex_grand_scholar',
         category: 'dex',
-        title: 'Grand Pokédex Scholar',
+        title: 'Grand Scholar',
         description: 'Catalog species to complete your worldwide Pokédex encyclopaedia.',
         icon: BookOpen,
         iconBg: 'bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/60',
@@ -305,7 +305,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'region_kanto',
         category: 'region',
-        title: 'Kanto Region Pioneer',
+        title: 'Kanto\'s Pride',
         description: 'Catalog native species from the Kanto Region (Gen 1).',
         icon: MapPin,
         iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60',
@@ -316,7 +316,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'region_johto',
         category: 'region',
-        title: 'Johto Region Explorer',
+        title: 'Johto Historian',
         description: 'Catalog native species from the Johto Region (Gen 2).',
         icon: MapPin,
         iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-900/60',
@@ -327,7 +327,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'region_hoenn',
         category: 'region',
-        title: 'Hoenn Region Voyager',
+        title: 'Hoenn Seafarer',
         description: 'Catalog native species from the Hoenn Region (Gen 3).',
         icon: MapPin,
         iconBg: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/60',
@@ -338,7 +338,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'region_sinnoh',
         category: 'region',
-        title: 'Sinnoh Region Mountaineer',
+        title: 'Sinnoh Mountaineer',
         description: 'Catalog native species from the Sinnoh Region (Gen 4).',
         icon: MapPin,
         iconBg: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-900/60',
@@ -349,7 +349,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'region_unova',
         category: 'region',
-        title: 'Unova Region Metropolitan',
+        title: 'Unova Civil',
         description: 'Catalog native species from the Unova Region (Gen 5).',
         icon: MapPin,
         iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700',
@@ -360,7 +360,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'region_kalos',
         category: 'region',
-        title: 'Kalos Region Aristocrat',
+        title: 'Kalos Aristocrat',
         description: 'Catalog native species from the Kalos Region (Gen 6).',
         icon: MapPin,
         iconBg: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-900/60',
@@ -371,7 +371,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'region_alola',
         category: 'region',
-        title: 'Alola Island Navigator',
+        title: 'Alolan Navigator',
         description: 'Catalog native species from the Alola Region (Gen 7).',
         icon: MapPin,
         iconBg: 'bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 border-orange-200 dark:border-orange-900/60',
@@ -393,7 +393,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'region_paldea',
         category: 'region',
-        title: 'Paldea Terastal Pioneer',
+        title: 'Paldea Terastallizer',
         description: 'Catalog native species from the Paldea Region (Gen 9).',
         icon: MapPin,
         iconBg: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-900/60',
@@ -419,7 +419,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'game_wtp',
         category: 'games',
-        title: "Who's That Pokémon Champion",
+        title: "Silhouette Master",
         description: 'Identify species instantly from their iconic battle silhouettes.',
         icon: HelpCircle,
         iconBg: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-900/60',
@@ -430,7 +430,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'game_hangmon',
         category: 'games',
-        title: 'Hangmon Word Sleuth',
+        title: 'Nominal Sleuth',
         description: 'Deduce hidden Pokémon names letter-by-letter before running out of attempts.',
         icon: BookMarked,
         iconBg: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/60',
@@ -441,7 +441,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'game_identicry',
         category: 'games',
-        title: 'Identicry Sound Hunter',
+        title: 'Sound Hunter',
         description: 'Discern Pokémon species solely from their genuine audio cries.',
         icon: Volume2,
         iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-900/60',
@@ -452,7 +452,7 @@ export const AchievementsPage: React.FC = () => {
       {
         id: 'game_biologist',
         category: 'games',
-        title: 'Biolo-gist Field Specialist',
+        title: 'Field Biologist',
         description: 'Answer scientific Pokédex biology and lore queries without mistake.',
         icon: Zap,
         iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60',
