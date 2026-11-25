@@ -221,10 +221,10 @@ export const ReportsPage: React.FC = () => {
   const minigamesData = useMemo(() => {
     const rawStats = (currentUser as any)?.stats || {};
     return [
-      { name: "Who's That Pokémon", wins: rawStats.wtpWins || 3, color: '#8b5cf6' },
-      { name: 'Hangmon', wins: rawStats.hangmonWins || 2, color: '#3b82f6' },
-      { name: 'Identicry', wins: rawStats.identicryWins || 2, color: '#f59e0b' },
-      { name: 'Biolo-gist', wins: rawStats.biologistWins || 1, color: '#10b981' },
+      { name: "Who's That Pokémon", wins: rawStats.wtpWins ?? 0, color: '#8b5cf6' },
+      { name: 'Hangmon', wins: rawStats.hangmonWins ?? 0, color: '#3b82f6' },
+      { name: 'Identicry', wins: rawStats.identicryWins ?? 0, color: '#f59e0b' },
+      { name: 'Biolo-gist', wins: rawStats.biologistWins ?? 0, color: '#10b981' },
     ];
   }, [currentUser]);
 
@@ -519,10 +519,18 @@ export const ReportsPage: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={minigamesData} layout="vertical" margin={{ top: 10, right: 20, left: 40, bottom: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke={isDark ? '#334155' : '#f1f5f9'} />
-                <XAxis type="number" tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} />
+                <XAxis
+                  type="number"
+                  allowDecimals={false}
+                  domain={[0, (dataMax: number) => Math.max(4, dataMax)]}
+                  tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }}
+                  axisLine={false}
+                  tickLine={false}
+                />
                 <YAxis dataKey="name" type="category" tick={{ fontSize: 10, fill: isDark ? '#cbd5e1' : '#334155', fontWeight: 600 }} axisLine={false} tickLine={false} width={115} />
                 <Tooltip
                   isAnimationActive={false}
+                  cursor={{ fill: isDark ? 'rgba(51, 65, 85, 0.3)' : 'rgba(241, 245, 249, 0.6)' }}
                   wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
                   contentStyle={chartTooltipStyle}
                   labelStyle={chartTooltipTextStyle}
@@ -568,13 +576,32 @@ export const ReportsPage: React.FC = () => {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? '#334155' : '#f1f5f9'} />
                 <XAxis dataKey="gen" tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }} axisLine={{ stroke: isDark ? '#334155' : '#e2e8f0' }} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }} axisLine={false} tickLine={false} />
+                <YAxis
+                  allowDecimals={false}
+                  domain={[0, (dataMax: number) => Math.max(1, dataMax)]}
+                  tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }}
+                  axisLine={false}
+                  tickLine={false}
+                />
                 <Tooltip
                   isAnimationActive={false}
+                  cursor={{ stroke: isDark ? '#475569' : '#cbd5e1', strokeWidth: 1, strokeDasharray: '3 3' }}
                   wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
-                  contentStyle={chartTooltipStyle}
-                  labelStyle={chartTooltipTextStyle}
-                  itemStyle={chartTooltipTextStyle}
+                  content={({ active, payload, label }) => {
+                    const point = payload?.[0]?.payload;
+                    if (!active || !point) return null;
+                    return (
+                      <div style={chartTooltipStyle} className="text-xs space-y-1">
+                        <div className="font-bold">{label}</div>
+                        <div className="text-blue-500 font-semibold">
+                          Cumulative Unlocked: {point.cumulative}
+                        </div>
+                        <div className="text-[11px] opacity-80">
+                          Unlocked in {label}: {point.unlocked} / {point.total}
+                        </div>
+                      </div>
+                    );
+                  }}
                 />
                 <Area
                   type="monotone"
@@ -591,7 +618,7 @@ export const ReportsPage: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-            <span>Kanto (Gen 1) $\rightarrow$ Paldea (Gen 9)</span>
+            <span>Kanto (Gen 1) → Paldea (Gen 9)</span>
             <span className="font-mono font-bold text-slate-900 dark:text-white">{stats.totalUnlocked} Total Species</span>
           </div>
         </div>

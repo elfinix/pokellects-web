@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as arena from "../arena.js";
 import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as pokedex from "../pokedex.js";
@@ -21,6 +22,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  arena: typeof arena;
   auth: typeof auth;
   http: typeof http;
   pokedex: typeof pokedex;

@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import {
   ResponsiveContainer,
   BarChart,
@@ -97,6 +98,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
     unlockedIds,
     unlockedEntries,
     stats,
+    isEntriesLoaded,
     selectedPokemon,
     isModalOpen,
     isNewlyRegistered,
@@ -105,6 +107,53 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
   } = usePokedex();
 
   useStarterGreeting();
+
+  const targetWins = (currentUser as any)?.stats?.arenaWins ?? 0;
+  const [displayedMetrics, setDisplayedMetrics] = useState({
+    unlocked: 0,
+    completionRate: 0,
+    wins: 0,
+  });
+  const latestMetricsRef = useRef(displayedMetrics);
+
+  useEffect(() => {
+    if (!isEntriesLoaded) return;
+
+    const target = {
+      unlocked: stats.totalUnlocked,
+      completionRate: stats.completionRatePercent,
+      wins: targetWins,
+    };
+    const start = latestMetricsRef.current;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const durationMs = prefersReducedMotion ? 0 : 650;
+    const startTime = performance.now();
+    let frameId = 0;
+
+    const step = (now: number) => {
+      const raw = durationMs === 0 ? 1 : Math.min(1, (now - startTime) / durationMs);
+      const eased = 1 - Math.pow(1 - raw, 3);
+      const next = {
+        unlocked: Math.round(start.unlocked + (target.unlocked - start.unlocked) * eased),
+        completionRate: Number(
+          (start.completionRate + (target.completionRate - start.completionRate) * eased).toFixed(1)
+        ),
+        wins: Math.round(start.wins + (target.wins - start.wins) * eased),
+      };
+      latestMetricsRef.current = next;
+      setDisplayedMetrics(next);
+      if (raw < 1) {
+        frameId = requestAnimationFrame(step);
+      }
+    };
+
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, [isEntriesLoaded, stats.totalUnlocked, stats.completionRatePercent, targetWins]);
 
   const unlockedPokemonList = allPokemon.filter((p) => unlockedIds.includes(p.id));
 
@@ -146,14 +195,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
     }))
     .sort((a, b) => b.value - a.value);
 
-  // Partner / Featured Pokémon (prioritize saved leadPartnerId, fallback to first unlocked or first available)
+  // Partner / Featured Pokémon (wait for entries when no explicit leadPartnerId so #0001 never flashes before actual partner)
   const featuredPokemon = useMemo(() => {
     if (currentUser?.leadPartnerId) {
-      const partner = allPokemon.find((p) => p.id === currentUser.leadPartnerId);
-      if (partner) return partner;
+      return allPokemon.find((p) => p.id === currentUser.leadPartnerId) || null;
     }
-    return unlockedPokemonList[0] || allPokemon[0];
-  }, [allPokemon, currentUser?.leadPartnerId, unlockedPokemonList]);
+    if (!isEntriesLoaded) return null;
+    return unlockedPokemonList[0] || allPokemon[0] || null;
+  }, [allPokemon, currentUser?.leadPartnerId, isEntriesLoaded, unlockedPokemonList]);
 
   return (
     <div className="space-y-7 sm:space-y-8 pb-6 w-full">
@@ -232,11 +281,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
 
               <div>
                 <div
-                  className={`text-3xl sm:text-4xl font-black font-display tracking-tight transition-colors duration-300 ${
+                  className={`text-3xl sm:text-4xl font-black font-display tracking-tight tabular-nums transition-colors duration-300 ${
                     isHovered ? 'text-white' : 'text-slate-900 dark:text-white'
                   }`}
                 >
-                  {stats.totalUnlocked}
+                  {displayedMetrics.unlocked}
                   <span
                     className={`text-sm font-semibold font-mono transition-colors duration-300 ${
                       isHovered ? 'text-white/75' : 'text-slate-400 dark:text-slate-500'
@@ -257,11 +306,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
                     }`}
                   />
                   <span
-                    className={`font-semibold transition-colors duration-300 ${
+                    className={`font-semibold tabular-nums transition-colors duration-300 ${
                       isHovered ? 'text-white font-bold' : 'text-emerald-600 dark:text-emerald-400'
                     }`}
                   >
-                    {stats.completionRatePercent}%
+                    {displayedMetrics.completionRate}%
                   </span>
                   <span>National Dex complete</span>
                 </div>
@@ -273,12 +322,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
                 }`}
               >
                 <div
-                  className={`h-full rounded-full transition-all duration-700 ease-out ${
+                  className={`h-full rounded-full ${
                     isHovered
                       ? 'bg-white shadow-xs'
                       : 'bg-gradient-to-r from-red-600 to-red-500 shadow-xs shadow-red-500/30'
                   }`}
-                  style={{ width: `${Math.min(100, stats.completionRatePercent)}%` }}
+                  style={{ width: `${Math.min(100, displayedMetrics.completionRate)}%` }}
                 />
               </div>
             </div>
@@ -315,11 +364,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
 
               <div>
                 <div
-                  className={`text-3xl sm:text-4xl font-black font-display tracking-tight transition-colors duration-300 ${
+                  className={`text-3xl sm:text-4xl font-black font-display tracking-tight tabular-nums transition-colors duration-300 ${
                     isHovered ? 'text-white' : 'text-slate-900 dark:text-white'
                   }`}
                 >
-                  {stats.completionRatePercent}%
+                  {displayedMetrics.completionRate}%
                 </div>
                 <span
                   className={`text-xs mt-1 block transition-colors duration-300 ${
@@ -331,13 +380,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
               </div>
 
               <div
-                className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg inline-block transition-all duration-300 ${
+                className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg inline-block tabular-nums transition-all duration-300 ${
                   isHovered
                     ? 'text-white bg-white/20 border border-white/30'
                     : 'text-emerald-700 dark:text-emerald-300 bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-100/60 dark:border-emerald-800/40'
                 }`}
               >
-                {1025 - stats.totalUnlocked} species remaining to discover
+                {1025 - displayedMetrics.unlocked} species remaining to discover
               </div>
             </div>
           )}
@@ -373,11 +422,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
 
               <div>
                 <div
-                  className={`text-3xl sm:text-4xl font-black font-display tracking-tight transition-colors duration-300 ${
+                  className={`text-3xl sm:text-4xl font-black font-display tracking-tight tabular-nums transition-colors duration-300 ${
                     isHovered ? 'text-white' : 'text-slate-900 dark:text-white'
                   }`}
                 >
-                  {(currentUser as any)?.stats?.arenaWins || 8}
+                  {displayedMetrics.wins}
                 </div>
                 <span
                   className={`text-xs mt-1 block transition-colors duration-300 ${
@@ -408,48 +457,67 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
           shadowColor="hover:shadow-indigo-600/25"
           topBarGradient="from-blue-500 to-indigo-500"
         >
-          {(isHovered) => (
-            <div className="flex items-center justify-between gap-3 h-full">
-              <div className="space-y-1.5 min-w-0">
-                <span
-                  className={`text-[11px] font-bold uppercase tracking-wider block transition-colors duration-300 ${
-                    isHovered ? 'text-white/80' : 'text-slate-400 dark:text-slate-400'
-                  }`}
-                >
-                  Lead Partner
-                </span>
-                <div
-                  className={`text-xl font-black truncate font-display transition-colors duration-300 ${
-                    isHovered ? 'text-white' : 'text-slate-900 dark:text-white'
-                  }`}
-                >
-                  {featuredPokemon.displayName}
-                </div>
-                <span
-                  className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-bold transition-all duration-300 ${
-                    isHovered
-                      ? 'text-white bg-white/20 border border-white/30'
-                      : 'text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200/60 dark:border-red-800/60'
-                  }`}
-                >
-                  #{String(featuredPokemon.id).padStart(4, '0')}
-                </span>
-              </div>
-              <div
-                className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 ${
-                  isHovered
-                    ? 'bg-white/20 border border-white/30 shadow-inner scale-105 backdrop-blur-xs'
-                    : 'bg-gradient-to-b from-slate-50 to-red-50/30 dark:from-slate-800 dark:to-red-950/30 border border-slate-200/80 dark:border-slate-700 shadow-2xs'
-                }`}
+          {(isHovered) =>
+            featuredPokemon ? (
+              <motion.div
+                key={featuredPokemon.id}
+                initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center justify-between gap-3 h-full"
               >
-                <img
-                  src={featuredPokemon.spriteUrl}
-                  alt={featuredPokemon.displayName}
-                  className="w-14 h-14 object-contain drop-shadow-sm group-hover:-translate-y-0.5 transition-transform duration-300"
-                />
+                <div className="space-y-1.5 min-w-0">
+                  <span
+                    className={`text-[11px] font-bold uppercase tracking-wider block transition-colors duration-300 ${
+                      isHovered ? 'text-white/80' : 'text-slate-400 dark:text-slate-400'
+                    }`}
+                  >
+                    Lead Partner
+                  </span>
+                  <div
+                    className={`text-xl font-black truncate font-display transition-colors duration-300 ${
+                      isHovered ? 'text-white' : 'text-slate-900 dark:text-white'
+                    }`}
+                  >
+                    {featuredPokemon.displayName}
+                  </div>
+                  <span
+                    className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-bold transition-all duration-300 ${
+                      isHovered
+                        ? 'text-white bg-white/20 border border-white/30'
+                        : 'text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200/60 dark:border-red-800/60'
+                    }`}
+                  >
+                    #{String(featuredPokemon.id).padStart(4, '0')}
+                  </span>
+                </div>
+                <div
+                  className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+                    isHovered
+                      ? 'bg-white/20 border border-white/30 shadow-inner scale-105 backdrop-blur-xs'
+                      : 'bg-gradient-to-b from-slate-50 to-red-50/30 dark:from-slate-800 dark:to-red-950/30 border border-slate-200/80 dark:border-slate-700 shadow-2xs'
+                  }`}
+                >
+                  <img
+                    src={featuredPokemon.spriteUrl}
+                    alt={featuredPokemon.displayName}
+                    className="w-14 h-14 object-contain drop-shadow-sm group-hover:-translate-y-0.5 transition-transform duration-300"
+                  />
+                </div>
+              </motion.div>
+            ) : (
+              <div className="flex items-center justify-between gap-3 h-full">
+                <div className="space-y-2 min-w-0">
+                  <span className="text-[11px] font-bold uppercase tracking-wider block text-slate-400">
+                    Lead Partner
+                  </span>
+                  <div className="h-6 w-24 rounded-md bg-slate-200/70 dark:bg-slate-800 animate-pulse" />
+                  <div className="h-5 w-14 rounded-md bg-slate-200/70 dark:bg-slate-800 animate-pulse" />
+                </div>
+                <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 animate-pulse shrink-0" />
               </div>
-            </div>
-          )}
+            )
+          }
         </LiquidMetricCard>
       </div>
 

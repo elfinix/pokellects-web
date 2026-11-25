@@ -20,6 +20,7 @@ import { Pokemon } from '../../../types/pokemon';
 import { POKEMON_TYPE_THEMES } from '../../../styles/theme';
 import { useAuth } from '../../../context/AuthContext';
 import { usePokedex } from '../../../context/PokedexContext';
+import { useArenaRecorder } from '../../../hooks/useArenaRecorder';
 import storageService from '../../../services/storageService';
 import { createPokemonStub } from '../../../services/pokeapi';
 import {
@@ -39,6 +40,7 @@ interface WhosThatPokemonProps {
 
 export const WhosThatPokemon: React.FC<WhosThatPokemonProps> = ({ onBack }) => {
   const { currentUser } = useAuth();
+  const recordArenaSession = useArenaRecorder();
   const {
     isPokemonUnlocked,
     registerById,
@@ -189,8 +191,7 @@ export const WhosThatPokemon: React.FC<WhosThatPokemonProps> = ({ onBack }) => {
         }
       });
 
-      storageService.recordArenaSession({
-        userId: currentUser?.id || 'usr-player-1',
+      recordArenaSession({
         gameType: 'whos_that_pokemon',
         pokemonId: targetPokemon.id,
         isWon: true,

@@ -156,7 +156,8 @@ export const ProfilePage: React.FC = () => {
     { name: 'Paldea', gen: 9, count: stats.byGeneration[9]?.unlocked || 0, total: stats.byGeneration[9]?.total || 120 },
   ];
 
-  const minigameWins = (currentUser as any)?.stats?.arenaWins || 8;
+  const minigameWins = (currentUser as any)?.stats?.arenaWins ?? 0;
+  const minigameBestStreak = (currentUser as any)?.stats?.bestStreak ?? 0;
 
   const PROFILE_REGIONS = [
     {
@@ -416,7 +417,7 @@ export const ProfilePage: React.FC = () => {
               {minigameWins} <span className="text-xs text-slate-400 font-normal">Wins</span>
             </span>
             <span className="text-[10px] text-slate-400 block mt-1">
-              Top Streak: 5 in a row
+              Top Streak: {minigameBestStreak} in a row
             </span>
           </div>
 

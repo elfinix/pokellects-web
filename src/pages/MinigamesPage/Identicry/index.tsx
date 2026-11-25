@@ -19,6 +19,7 @@ import { Pokemon } from '../../../types/pokemon';
 import { POKEMON_TYPE_THEMES } from '../../../styles/theme';
 import { useAuth } from '../../../context/AuthContext';
 import { usePokedex } from '../../../context/PokedexContext';
+import { useArenaRecorder } from '../../../hooks/useArenaRecorder';
 import storageService from '../../../services/storageService';
 import { createPokemonStub } from '../../../services/pokeapi';
 import {
@@ -41,6 +42,7 @@ const EQUALIZER_BARS = [35, 60, 95, 50, 80, 100, 70, 90, 45, 85, 65, 40];
 
 export const Identicry: React.FC<IdenticryProps> = ({ onBack }) => {
   const { currentUser } = useAuth();
+  const recordArenaSession = useArenaRecorder();
   const {
     isPokemonUnlocked,
     registerById,
@@ -225,8 +227,7 @@ export const Identicry: React.FC<IdenticryProps> = ({ onBack }) => {
         }
       });
 
-      storageService.recordArenaSession({
-        userId: currentUser?.id || 'usr-player-1',
+      recordArenaSession({
         gameType: 'identicry',
         pokemonId: targetPokemon.id,
         isWon: true,

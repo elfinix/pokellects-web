@@ -25,6 +25,12 @@ export interface PlayerUser extends BaseUser {
     totalGuesses: number;
     correctGuesses: number;
     arenaWins: number;
+    wtpWins?: number;
+    hangmonWins?: number;
+    identicryWins?: number;
+    biologistWins?: number;
+    pokedleWins?: number;
+    bestStreak?: number;
   };
 }
 

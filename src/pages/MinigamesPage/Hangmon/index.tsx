@@ -18,6 +18,7 @@ import { Pokemon } from '../../../types/pokemon';
 import { POKEMON_TYPE_THEMES } from '../../../styles/theme';
 import { useAuth } from '../../../context/AuthContext';
 import { usePokedex } from '../../../context/PokedexContext';
+import { useArenaRecorder } from '../../../hooks/useArenaRecorder';
 import storageService from '../../../services/storageService';
 import { createPokemonStub } from '../../../services/pokeapi';
 import {
@@ -43,6 +44,7 @@ const KEYBOARD_ROWS = [
 
 export const Hangmon: React.FC<HangmonProps> = ({ onBack }) => {
   const { currentUser } = useAuth();
+  const recordArenaSession = useArenaRecorder();
   const {
     isPokemonUnlocked,
     registerById,
@@ -206,8 +208,7 @@ export const Hangmon: React.FC<HangmonProps> = ({ onBack }) => {
           }
         });
 
-        storageService.recordArenaSession({
-          userId: currentUser?.id || 'usr-player-1',
+        recordArenaSession({
           gameType: 'hangmon',
           pokemonId: targetPokemon.id,
           isWon: true,
@@ -228,8 +229,7 @@ export const Hangmon: React.FC<HangmonProps> = ({ onBack }) => {
           setStreak(0);
 
           const elapsedSeconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));
-          storageService.recordArenaSession({
-            userId: currentUser?.id || 'usr-player-1',
+          recordArenaSession({
             gameType: 'hangmon',
             pokemonId: targetPokemon.id,
             isWon: false,
@@ -248,7 +248,7 @@ export const Hangmon: React.FC<HangmonProps> = ({ onBack }) => {
       startTime,
       isPokemonUnlocked,
       registerById,
-      currentUser,
+      recordArenaSession,
       maxStrikes,
     ]
   );

@@ -23,6 +23,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const { isLoading, isAuthenticated } = useConvexAuth();
   const { signOut } = useAuthActions();
   const profile = useQuery(api.users.current, isAuthenticated ? {} : 'skip');
+  const arenaStats = useQuery(api.arena.myStats, isAuthenticated ? {} : 'skip');
   const updateProfileMutation = useMutation(api.users.updateProfile);
   const availableUsers = useMemo(() => storageService.getUsers(), []);
 
@@ -62,9 +63,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...base,
       role: 'player' as const,
       unlockedPokemonIds: [],
-      stats: { totalGuesses: 0, correctGuesses: 0, arenaWins: 0 },
+      stats: {
+        totalGuesses: arenaStats?.totalGames ?? 0,
+        correctGuesses: arenaStats?.arenaWins ?? 0,
+        arenaWins: arenaStats?.arenaWins ?? 0,
+        wtpWins: arenaStats?.wtpWins ?? 0,
+        hangmonWins: arenaStats?.hangmonWins ?? 0,
+        identicryWins: arenaStats?.identicryWins ?? 0,
+        biologistWins: arenaStats?.biologistWins ?? 0,
+        pokedleWins: arenaStats?.pokedleWins ?? 0,
+        bestStreak: arenaStats?.bestStreak ?? 0,
+      },
     };
-  }, [isAuthenticated, profile, localOverrides]);
+  }, [arenaStats, isAuthenticated, profile, localOverrides]);
 
   const updateCurrentUserProfile = useCallback(
     async (data: Partial<AppUser>) => {

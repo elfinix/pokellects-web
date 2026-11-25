@@ -63,10 +63,10 @@ export const AchievementsPage: React.FC = () => {
 
   const rawStats = (currentUser as any)?.stats || {};
   const gameWins = {
-    wtp: rawStats.wtpWins || 3,
-    hangmon: rawStats.hangmonWins || 2,
-    identicry: rawStats.identicryWins || 2,
-    biologist: rawStats.biologistWins || 1,
+    wtp: rawStats.wtpWins ?? 0,
+    hangmon: rawStats.hangmonWins ?? 0,
+    identicry: rawStats.identicryWins ?? 0,
+    biologist: rawStats.biologistWins ?? 0,
   };
 
   // 1. Grouped Achievements Data
