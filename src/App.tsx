@@ -5,21 +5,22 @@ import { PokedexProvider } from './context/PokedexContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { useTheme } from './context/ThemeContext';
 import { SmoothScrollProvider, globalScrollToTop } from './context/SmoothScrollContext';
-import PokeballChalkMark from './components/common/PokeballChalkMark';
-import LandingPage from './pages/LandingPage';
-import LoginPage from './pages/LoginPage';
-import AppShell, { WorkspaceTab } from './components/common/AppShell';
-import DashboardPage from './pages/DashboardPage';
-import PokedexPage from './pages/PokedexPage';
-import MinigamesPage from './pages/MinigamesPage';
-import ReportsPage from './pages/ReportsPage';
-import AchievementsPage from './pages/AchievementsPage';
-import SettingsPage from './pages/SettingsPage';
-import ProfilePage from './pages/ProfilePage';
-import AdminDashboardPage from './pages/Admin/AdminDashboardPage';
-import AdminUsersPage from './pages/Admin/AdminUsersPage';
-import AdminAnalyticsPage from './pages/Admin/AdminAnalyticsPage';
-import AdminConfigPage from './pages/Admin/AdminConfigPage';
+import { AppShell, PokeballChalkMark, WorkspaceTab } from '@/shared/components';
+import LandingPage from '@/pages/landing';
+import LoginPage from '@/pages/login';
+import DashboardPage from '@/pages/dashboard';
+import PokedexPage from '@/pages/pokedex';
+import MinigamesPage from '@/pages/minigames';
+import ReportsPage from '@/pages/reports';
+import AchievementsPage from '@/pages/achievements';
+import SettingsPage from '@/pages/settings';
+import ProfilePage from '@/pages/profile';
+import {
+  AdminAnalyticsPage,
+  AdminConfigPage,
+  AdminDashboardPage,
+  AdminUsersPage,
+} from '@/pages/admin';
 
 const tabPaths: Record<WorkspaceTab, string> = {
   dashboard: '/vault/dashboard', pokedex: '/vault/pokedex', arena: '/vault/minigames', reports: '/vault/analytics', achievements: '/vault/achievements', settings: '/vault/settings', profile: '/vault/profile',
@@ -47,8 +48,16 @@ function MainApp() {
   const [path, setPath] = useState(() => window.location.pathname);
   const activeTab = pathTabs[path];
   const navigate = (nextPath: string, replace = false) => {
+    const isLandingLoginSwap =
+      (path === '/' && nextPath === '/login') ||
+      (path === '/login' && nextPath === '/');
     window.history[replace ? 'replaceState' : 'pushState']({}, '', nextPath);
-    setPath(nextPath); globalScrollToTop(true);
+    setPath(nextPath);
+    // Defer scroll-to-top until AnimatePresence finishes exiting so the hero
+    // section doesn't flash before the login page mounts.
+    if (!isLandingLoginSwap) {
+      globalScrollToTop(true);
+    }
   };
 
   useEffect(() => { const onPopState = () => setPath(window.location.pathname); window.addEventListener('popstate', onPopState); return () => window.removeEventListener('popstate', onPopState); }, []);
@@ -67,9 +76,9 @@ function MainApp() {
   if (currentUser && activeTab) return <AuthenticatedWorkspace activeTab={activeTab} onTabChange={(tab) => navigate(tabPaths[tab])} onReturnToLanding={() => navigate('/')} />;
   if (currentUser && path !== '/') return <LoadingHandoff />;
 
-  return <div className="min-h-screen w-full bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100"><AnimatePresence mode="wait">
-    {path === '/login' ? <motion.div key="login" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><LoginPage onBackToLanding={() => navigate('/')} onLoginSuccess={() => {}} /></motion.div>
-      : <motion.div key="landing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+  return <div className="min-h-screen w-full bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100"><AnimatePresence mode="wait" onExitComplete={() => globalScrollToTop(true)}>
+    {path === '/login' ? <motion.div key="login" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16, ease: 'easeOut' }}><LoginPage onBackToLanding={() => navigate('/')} onLoginSuccess={() => {}} /></motion.div>
+      : <motion.div key="landing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16, ease: 'easeOut' }}>
           <LandingPage
             onNavigateToLogin={() => navigate(currentUser ? defaultPath(isAdmin) : '/login')}
             onNavigateToMinigames={() => navigate(currentUser ? tabPaths.arena : '/login')}

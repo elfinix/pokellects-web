@@ -85,6 +85,15 @@
 }
 
 /* Custom Scrollbar - Sleek & Modern */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #64748b #f1f5f9;
+}
+
+html.dark {
+  scrollbar-color: #475569 #0f172a;
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -100,22 +109,22 @@ html.dark ::-webkit-scrollbar-track {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #64748b;
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb,
 html.dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #475569;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #475569;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover,
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #64748b;
 }
 
 /* Glassmorphism helpers for light and dark modern UI */
