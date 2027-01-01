@@ -44,12 +44,17 @@ export function useHangmon(onBack: () => void) {
   const showHints = gameConfig.hangmon.showCategoryHint ?? true;
 
   const targetLetters = useMemo(
-    () => (targetPokemon ? targetPokemon.name.toUpperCase().split('') : []),
+    () => (targetPokemon ? targetPokemon.displayName.toUpperCase().split('') : []),
     [targetPokemon]
   );
 
   const requiredLettersSet = useMemo(
-    () => new Set(targetLetters.filter((char) => /^[A-Z]$/.test(char))),
+    () =>
+      new Set(
+        targetLetters
+          .map((char) => char.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
+          .filter((char) => /^[A-Z]$/.test(char))
+      ),
     [targetLetters]
   );
 

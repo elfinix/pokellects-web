@@ -116,14 +116,18 @@ export const Hangmon: React.FC<HangmonProps> = ({ onBack }) => {
           ) : (
             <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 max-w-full px-2 py-1">
               {game.targetLetters.map((char, idx) => {
-                if (!/^[A-Z]$/.test(char)) {
+                const baseChar = char.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                if (!/^[A-Z]$/.test(baseChar)) {
+                  if (char === ' ') {
+                    return <div key={idx} className="w-2.5 sm:w-4 h-8 sm:h-11 shrink-0" aria-hidden="true" />;
+                  }
                   return (
-                    <div key={idx} className="w-3 sm:w-5 h-8 sm:h-11 flex items-center justify-center font-mono font-black text-base sm:text-xl text-slate-600 dark:text-slate-300 shrink-0">
+                    <div key={idx} className="w-3 sm:w-4 h-8 sm:h-11 flex items-center justify-center font-mono font-black text-base sm:text-xl text-slate-600 dark:text-slate-300 shrink-0">
                       {char}
                     </div>
                   );
                 }
-                const isGuessed = game.guessedLetters.has(char);
+                const isGuessed = game.guessedLetters.has(baseChar);
                 const sizeClass =
                   game.targetLetters.length > 9
                     ? 'w-6 h-8 sm:w-8 sm:h-10 text-sm sm:text-lg'

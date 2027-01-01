@@ -36,6 +36,8 @@ export const SPECIAL_DISPLAY_NAMES: Record<string, string> = {
   'chien-pao': 'Chien-Pao',
   'ting-lu': 'Ting-Lu',
   'chi-yu': 'Chi-Yu',
+  farfetchd: "Farfetch'd",
+  sirfetchd: "Sirfetch'd",
   flabebe: 'Flabébé',
 };
 
