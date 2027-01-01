@@ -1,0 +1,22 @@
+{
+  "name": "Pokellects",
+  "short_name": "Pokellects",
+  "description": "A web-based Pokémon knowledge and collection game where players build and complete their personal Pokédex through discovery, quizzes, and mini-games.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#E60012",
+  "background_color": "#090d16",
+  "icons": [
+    {
+      "src": "/icon-1080.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -86,6 +86,7 @@
 
 /* Custom Scrollbar - Sleek & Modern */
 html {
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: #64748b #f1f5f9;
 }

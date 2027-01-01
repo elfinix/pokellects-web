@@ -86,7 +86,7 @@ export const ArenaSection: React.FC<ArenaSectionProps> = ({
   };
 
   return (
-    <section id="games" className="scroll-mt-16 pt-14 lg:pt-18 pb-14 lg:pb-18 px-4 sm:px-6 lg:px-8 relative font-sans">
+    <section id="games" className="scroll-mt-16 pt-14 lg:pt-18 pb-14 lg:pb-18 px-4 sm:px-6 lg:px-8 relative font-sans overflow-hidden">
       <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-red-100/15 dark:bg-red-950/10 rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-amber-100/10 dark:bg-amber-950/10 rounded-full blur-3xl pointer-events-none -z-10" />
 

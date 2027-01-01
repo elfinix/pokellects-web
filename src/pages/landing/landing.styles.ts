@@ -1,6 +1,6 @@
 export const LANDING_STYLES = {
   pageRoot:
-    'min-h-screen bg-slate-50/40 dark:bg-slate-950 relative text-slate-900 dark:text-white flex flex-col selection:bg-red-600 selection:text-white',
+    'min-h-screen overflow-x-clip bg-slate-50/40 dark:bg-slate-950 relative text-slate-900 dark:text-white flex flex-col selection:bg-red-600 selection:text-white',
   sectionHeaderBadge:
     'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900/60 select-none',
   aboutDesktopCard:
