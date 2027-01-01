@@ -40,8 +40,8 @@ export const DexCompletionGauge: React.FC<DexCompletionGaugeProps> = ({
                 <stop offset="100%" stopColor="#fb7185" />
               </linearGradient>
             </defs>
-            <circle cx="24" cy="24" r={22} fill="none" stroke="#94a3b8" strokeWidth="0.75" strokeDasharray="2 3" opacity="0.3" />
-            <circle cx="24" cy="24" r={ringRadius} fill="none" stroke="currentColor" className="text-slate-100 dark:text-slate-800" strokeWidth="3.5" />
+            <circle cx="24" cy="24" r={22} fill="none" stroke="#94a3b8" strokeWidth="0.75" strokeDasharray="2 3" opacity="0.45" />
+            <circle cx="24" cy="24" r={ringRadius} fill="none" stroke="currentColor" className="text-slate-200 dark:text-slate-700" strokeWidth="3.5" />
             <circle
               cx="24"
               cy="24"

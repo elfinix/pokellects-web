@@ -24,7 +24,11 @@ const ToggleSwitch: React.FC<{ checked: boolean; onToggle: () => void }> = ({ ch
   </button>
 );
 
-export const SettingsPage: React.FC = () => {
+export interface SettingsPageProps {
+  embedded?: boolean;
+}
+
+export const SettingsPage: React.FC<SettingsPageProps> = ({ embedded = false }) => {
   const { currentUser } = useAuth();
   const { theme, setTheme } = useTheme();
   const databaseVersion = useDatabaseVersion();
@@ -45,7 +49,6 @@ export const SettingsPage: React.FC = () => {
     setMinigamesView(settings.minigamesView);
     setSoundEnabled(settings.soundEnabled);
     setReducedMotion(settings.reducedMotion);
-    setAppearance(settings.theme);
   }, [currentUser?.id, databaseVersion]);
 
   const handleSavePreferences = (e: React.FormEvent) => {
@@ -64,21 +67,8 @@ export const SettingsPage: React.FC = () => {
     window.setTimeout(() => setSavedToast(false), 2500);
   };
 
-  return (
-    <div className="space-y-7 sm:space-y-8 pb-6 w-full">
-      <div className="space-y-2 pb-1">
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-display tracking-tight flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-slate-800 dark:bg-slate-700 flex items-center justify-center text-white shadow-xs shrink-0">
-            <Settings className="w-5 h-5" />
-          </div>
-          <span>Settings</span>
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed">
-          Configure display preferences, appearance mode, and game behaviors.
-        </p>
-      </div>
-
-      <form onSubmit={handleSavePreferences} className={SETTINGS_STYLES.card}>
+  const formContent = (
+    <form onSubmit={handleSavePreferences} className={SETTINGS_STYLES.card}>
         <div>
           <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Eye className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -195,6 +185,24 @@ export const SettingsPage: React.FC = () => {
           </button>
         </div>
       </form>
+  );
+
+  if (embedded) return formContent;
+
+  return (
+    <div className="space-y-7 sm:space-y-8 pb-6 w-full">
+      <div className="space-y-2 pb-1">
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-display tracking-tight flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-slate-800 dark:bg-slate-700 flex items-center justify-center text-white shadow-xs shrink-0">
+            <Settings className="w-5 h-5" />
+          </div>
+          <span>Settings</span>
+        </h1>
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed">
+          Configure display preferences, appearance mode, and game behaviors.
+        </p>
+      </div>
+      {formContent}
     </div>
   );
 };

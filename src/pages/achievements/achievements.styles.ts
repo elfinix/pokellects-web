@@ -13,7 +13,7 @@ export const ACHIEVEMENTS_STYLES = {
   filterScrollRow: 'flex items-center gap-1.5 flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden w-full sm:w-auto pb-0.5',
   filterChipActive: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 shadow-2xs',
   filterChipIdle: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700',
-  sectionHeader: 'pb-1 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2',
+  sectionHeader: 'pb-3 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2',
   cardCompleted: 'bg-gradient-to-r from-emerald-50/40 via-white to-amber-50/30 dark:from-emerald-950/20 dark:via-slate-900 dark:to-amber-950/20 border-emerald-200/80 dark:border-emerald-800/60 shadow-xs',
   cardInProgress: 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-2xs hover:shadow-xs',
 } as const;

@@ -21,30 +21,30 @@ interface RegionIconProps {
 }
 
 const POKEDEX_IDLE_COLORS: Record<string, string> = {
-  national: 'text-red-500',
-  kanto: 'text-emerald-500',
-  johto: 'text-amber-500',
-  hoenn: 'text-blue-500',
-  sinnoh: 'text-cyan-500',
-  unova: 'text-slate-500',
-  kalos: 'text-indigo-500',
-  alola: 'text-orange-500',
-  galar: 'text-sky-500',
-  hisui: 'text-amber-600',
-  paldea: 'text-purple-500',
-  lumiose: 'text-teal-500',
+  national: 'text-red-500 dark:text-red-400',
+  kanto: 'text-emerald-500 dark:text-emerald-400',
+  johto: 'text-amber-500 dark:text-amber-400',
+  hoenn: 'text-blue-500 dark:text-blue-400',
+  sinnoh: 'text-cyan-500 dark:text-cyan-400',
+  unova: 'text-slate-500 dark:text-slate-300',
+  kalos: 'text-indigo-500 dark:text-indigo-400',
+  alola: 'text-orange-500 dark:text-orange-400',
+  galar: 'text-sky-500 dark:text-sky-400',
+  hisui: 'text-amber-600 dark:text-amber-400',
+  paldea: 'text-purple-500 dark:text-purple-400',
+  lumiose: 'text-teal-500 dark:text-teal-400',
 };
 
 const PROFILE_COLORS: Record<string, string> = {
-  kanto: 'text-emerald-600',
-  johto: 'text-amber-600',
-  hoenn: 'text-blue-600',
-  sinnoh: 'text-cyan-600',
-  unova: 'text-slate-600',
-  kalos: 'text-indigo-600',
-  alola: 'text-orange-600',
-  galar: 'text-sky-600',
-  paldea: 'text-purple-600',
+  kanto: 'text-emerald-600 dark:text-emerald-400',
+  johto: 'text-amber-600 dark:text-amber-400',
+  hoenn: 'text-blue-600 dark:text-blue-400',
+  sinnoh: 'text-cyan-600 dark:text-cyan-400',
+  unova: 'text-slate-600 dark:text-slate-300',
+  kalos: 'text-indigo-600 dark:text-indigo-400',
+  alola: 'text-orange-600 dark:text-orange-400',
+  galar: 'text-sky-600 dark:text-sky-400',
+  paldea: 'text-purple-600 dark:text-purple-400',
 };
 
 export const RegionIcon: React.FC<RegionIconProps> = ({
@@ -62,7 +62,14 @@ export const RegionIcon: React.FC<RegionIconProps> = ({
         <svg className={`w-4 h-4 ${colorClass}`} viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
           <path d="M 2 12 H 22" stroke="currentColor" strokeWidth="2" />
-          <circle cx="12" cy="12" r="3.5" fill={active ? '#dc2626' : 'white'} stroke="currentColor" strokeWidth="2" />
+          <circle
+            cx="12"
+            cy="12"
+            r="3.5"
+            className={active ? 'fill-red-600' : 'fill-white dark:fill-slate-900'}
+            stroke="currentColor"
+            strokeWidth="2"
+          />
           <circle cx="12" cy="12" r="1.5" fill="currentColor" />
         </svg>
       );

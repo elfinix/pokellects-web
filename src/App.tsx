@@ -13,7 +13,6 @@ import PokedexPage from '@/pages/pokedex';
 import MinigamesPage from '@/pages/minigames';
 import ReportsPage from '@/pages/reports';
 import AchievementsPage from '@/pages/achievements';
-import SettingsPage from '@/pages/settings';
 import ProfilePage from '@/pages/profile';
 import {
   AdminAnalyticsPage,
@@ -38,7 +37,7 @@ function LoadingHandoff() {
 function AuthenticatedWorkspace({ activeTab, onTabChange, onReturnToLanding }: { activeTab: WorkspaceTab; onTabChange: (tab: WorkspaceTab) => void; onReturnToLanding: () => void }) {
   return <AppShell activeTab={activeTab} onTabChange={onTabChange} onReturnToLanding={onReturnToLanding}>
     {activeTab === 'dashboard' && <DashboardPage onNavigate={onTabChange} />}
-    {activeTab === 'pokedex' && <PokedexPage />}{activeTab === 'arena' && <MinigamesPage />}{activeTab === 'reports' && <ReportsPage />}{activeTab === 'achievements' && <AchievementsPage />}{activeTab === 'settings' && <SettingsPage />}{activeTab === 'profile' && <ProfilePage />}
+    {activeTab === 'pokedex' && <PokedexPage />}{activeTab === 'arena' && <MinigamesPage />}{activeTab === 'reports' && <ReportsPage />}{activeTab === 'achievements' && <AchievementsPage />}{(activeTab === 'settings' || activeTab === 'profile') && <ProfilePage />}
     {activeTab === 'admin-dashboard' && <AdminDashboardPage onNavigate={onTabChange} />}{activeTab === 'admin-users' && <AdminUsersPage />}{activeTab === 'admin-analytics' && <AdminAnalyticsPage />}{activeTab === 'admin-config' && <AdminConfigPage />}
   </AppShell>;
 }

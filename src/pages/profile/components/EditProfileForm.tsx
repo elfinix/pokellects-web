@@ -1,7 +1,8 @@
 import React from 'react';
-import { Check, ChevronDown, Save, Search, UserCog } from 'lucide-react';
+import { Check, Save, Search, UserCog } from 'lucide-react';
 import { Pokemon, PokemonType } from '@/types/pokemon';
 import { POKEMON_TYPE_THEMES } from '@/styles/theme';
+import { RegionIcon, SelectDropdown } from '@/shared/components';
 import { REGION_SELECT_OPTIONS } from '../profile.constants';
 import { PROFILE_STYLES } from '../profile.styles';
 
@@ -171,34 +172,31 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
 
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Favorite Region</label>
-          <div className="relative">
-            <select value={favoriteRegion} onChange={(e) => setFavoriteRegion(e.target.value)} className={PROFILE_STYLES.select}>
-              {REGION_SELECT_OPTIONS.map((r) => (
-                <option key={r.name} value={r.name} className="dark:bg-slate-800">
-                  {r.name} (Gen {r.gen})
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
+          <SelectDropdown
+            value={favoriteRegion}
+            onChange={setFavoriteRegion}
+            ariaLabel="Favorite Region"
+            options={REGION_SELECT_OPTIONS.map((r) => ({
+              value: r.name,
+              label: r.name,
+              meta: `Gen ${r.gen}`,
+              icon: <RegionIcon regionId={r.name.toLowerCase()} tone="profile" />,
+            }))}
+          />
         </div>
 
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Favorite Type Specialty</label>
-          <div className="relative">
-            <select
-              value={favoriteType}
-              onChange={(e) => setFavoriteType(e.target.value as PokemonType)}
-              className={`${PROFILE_STYLES.select} capitalize`}
-            >
-              {Object.keys(POKEMON_TYPE_THEMES).map((type) => (
-                <option key={type} value={type} className="capitalize dark:bg-slate-800">
-                  {type.charAt(0).toUpperCase() + type.slice(1)}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
+          <SelectDropdown<PokemonType>
+            value={favoriteType}
+            onChange={setFavoriteType}
+            ariaLabel="Favorite Type Specialty"
+            options={(Object.keys(POKEMON_TYPE_THEMES) as PokemonType[]).map((type) => ({
+              value: type,
+              label: POKEMON_TYPE_THEMES[type].name,
+              dotColor: POKEMON_TYPE_THEMES[type].accentHex,
+            }))}
+          />
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">

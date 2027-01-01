@@ -1,7 +1,8 @@
 export const PROFILE_STYLES = {
   idCard:
-    'relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 p-4 sm:p-8 text-white shadow-xl border border-slate-700/80',
-  statTile: 'p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60',
+    'relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 p-4 sm:p-8 text-slate-900 dark:text-white shadow-sm dark:shadow-xl border border-slate-200/90 dark:border-slate-800',
+  statTile:
+    'p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60',
   sectionCard:
     'bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-7 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-5',
   regionTile:

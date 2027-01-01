@@ -159,6 +159,8 @@ export function usePokedexState() {
 
   const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_SIZE);
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const filteredLength = filteredPokemon.length;
+  const hasMore = visibleCount < filteredLength;
 
   useEffect(() => {
     setVisibleCount(INITIAL_BATCH_SIZE);
@@ -166,18 +168,20 @@ export function usePokedexState() {
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
-    if (!sentinel) return;
+    if (!sentinel || !hasMore) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && visibleCount < filteredPokemon.length) {
-          setVisibleCount((prev) => Math.min(filteredPokemon.length, prev + BATCH_INCREMENT));
+        if (entries[0].isIntersecting) {
+          React.startTransition(() => {
+            setVisibleCount((prev) => Math.min(filteredLength, prev + BATCH_INCREMENT));
+          });
         }
       },
-      { rootMargin: '400px' }
+      { rootMargin: '600px' }
     );
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [visibleCount, filteredPokemon.length]);
+  }, [hasMore, filteredLength]);
 
   const visiblePokemon = useMemo(
     () => filteredPokemon.slice(0, visibleCount),

@@ -114,8 +114,8 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
                 offset={12}
                 wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
               />
-              <Bar dataKey="unlocked" name="Registered" fill="#dc2626" radius={[4, 4, 0, 0]} stackId="a" />
-              <Bar dataKey="undiscovered" name="Undiscovered" fill={isDark ? '#334155' : '#e2e8f0'} radius={[4, 4, 0, 0]} stackId="a" />
+              <Bar dataKey="unlocked" name="Registered" fill="#dc2626" radius={[4, 4, 0, 0]} stackId="a" animationBegin={0} animationDuration={600} animationEasing="ease-out" />
+              <Bar dataKey="undiscovered" name="Undiscovered" fill={isDark ? '#334155' : '#e2e8f0'} radius={[4, 4, 0, 0]} stackId="a" animationBegin={0} animationDuration={600} animationEasing="ease-out" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -136,7 +136,18 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
           {typePieData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={typePieData} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={3} dataKey="value">
+                <Pie
+                  data={typePieData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={50}
+                  outerRadius={75}
+                  paddingAngle={3}
+                  dataKey="value"
+                  animationBegin={0}
+                  animationDuration={600}
+                  animationEasing="ease-out"
+                >
                   {typePieData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.color} />
                   ))}

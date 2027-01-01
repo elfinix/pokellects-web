@@ -19,7 +19,7 @@ export const AchievementGroupSection: React.FC<AchievementGroupSectionProps> = (
   const completedInGroup = achievements.filter((a) => a.isCompleted).length;
 
   return (
-    <div className="space-y-3 sm:space-y-3.5">
+    <div className="space-y-4">
       <div className={ACHIEVEMENTS_STYLES.sectionHeader}>
         <div className="min-w-0 flex-1">
           <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">{label}</h2>

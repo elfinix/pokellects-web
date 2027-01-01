@@ -1,7 +1,8 @@
 import React from 'react';
+import { BookOpen, MapPin, Sparkles, Trophy } from 'lucide-react';
 import { Pokemon, PokemonType } from '@/types/pokemon';
 import { POKEMON_TYPE_THEMES } from '@/styles/theme';
-import { TrainerAvatar } from '@/shared/components';
+import { RegionIcon, TrainerAvatar } from '@/shared/components';
 import { PROFILE_STYLES } from '../profile.styles';
 
 interface TrainerIdCardProps {
@@ -23,7 +24,6 @@ interface TrainerIdCardProps {
 }
 
 export const TrainerIdCard: React.FC<TrainerIdCardProps> = ({
-  userId,
   username,
   userInitials,
   firstName,
@@ -39,114 +39,196 @@ export const TrainerIdCard: React.FC<TrainerIdCardProps> = ({
   favoriteRegion,
   favoriteType,
 }) => {
+  const favoriteTypeHex = POKEMON_TYPE_THEMES[favoriteType]?.accentHex || '#e11d48';
+
   return (
-    <div className={PROFILE_STYLES.idCard}>
+    <div
+      className={PROFILE_STYLES.idCard}
+      style={{
+        borderColor: `${favoriteTypeHex}40`,
+        boxShadow: `0 12px 32px -18px ${favoriteTypeHex}45`,
+      }}
+    >
+      {/* Left accent stripe matched to favorite type specialty */}
       <div
-        className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20 transition-all duration-700 opacity-30"
-        style={{ backgroundColor: partnerBloomHex }}
+        className="absolute inset-y-0 left-0 w-1.5 pointer-events-none"
+        style={{
+          background: `linear-gradient(180deg, ${favoriteTypeHex}, ${favoriteTypeHex}55 65%, transparent)`,
+        }}
+      />
+      {/* Subtle specialty gradient wash + dot-grid corner */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `linear-gradient(135deg, ${favoriteTypeHex}14 0%, transparent 48%)`,
+        }}
       />
       <div
-        className="absolute top-8 right-8 w-60 h-60 rounded-full blur-2xl pointer-events-none transition-all duration-700 opacity-20"
-        style={{ backgroundColor: partnerBloomHex }}
+        className="absolute inset-0 pointer-events-none opacity-[0.35] dark:opacity-[0.18]"
+        style={{
+          backgroundImage: `radial-gradient(${favoriteTypeHex}38 1px, transparent 1px)`,
+          backgroundSize: '18px 18px',
+          maskImage: 'linear-gradient(135deg, black 0%, transparent 42%)',
+          WebkitMaskImage: 'linear-gradient(135deg, black 0%, transparent 42%)',
+        }}
       />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
+      {/* Crisp subtle Pokéball watermark */}
+      <svg
+        className="absolute -right-8 -top-10 w-52 h-52 pointer-events-none opacity-[0.045] dark:opacity-[0.055]"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke={favoriteTypeHex}
+        strokeWidth="6"
+        aria-hidden="true"
+      >
+        <circle cx="50" cy="50" r="42" />
+        <line x1="8" y1="50" x2="36" y2="50" />
+        <line x1="64" y1="50" x2="92" y2="50" />
+        <circle cx="50" cy="50" r="14" />
+      </svg>
 
-      <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b border-slate-700/80">
-        <div className="flex items-center gap-4 sm:gap-5">
-          <TrainerAvatar initials={userInitials} size="xl" shape="rounded" className="shrink-0 drop-shadow-xl" />
+      <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6 pb-5 sm:pb-6 border-b border-slate-200/80 dark:border-white/10">
+        <div className="flex items-start sm:items-center gap-4 sm:gap-5 flex-1 min-w-0 w-full">
+          <TrainerAvatar initials={userInitials} size="xl" shape="rounded" className="shrink-0 shadow-md" />
 
-          <div className="space-y-1 min-w-0">
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight font-display text-white truncate">
-              {firstName} {lastName || ''}
-            </h2>
-            <p className="text-xs text-slate-400 font-mono">
-              ID: #{String(userId || '1042').padStart(6, '0')} • @{username}
-            </p>
-            <p className="text-xs text-slate-300 max-w-md pt-0.5 line-clamp-2 leading-relaxed">"{bio}"</p>
+          <div className="space-y-2 flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight font-display text-slate-900 dark:text-white truncate">
+                {firstName} {lastName || ''}
+              </h2>
+              {username && (
+                <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-[11px] font-mono font-medium text-slate-600 dark:text-slate-300 shrink-0">
+                  @{username}
+                </span>
+              )}
+            </div>
+
+            {bio && (
+              <p
+                className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300/95 leading-relaxed pl-3 border-l-2 line-clamp-2"
+                style={{ borderColor: favoriteTypeHex }}
+              >
+                {bio}
+              </p>
+            )}
           </div>
         </div>
 
         {partnerPokemon && (
           <div
-            className="flex items-center gap-3.5 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-inner shrink-0 self-stretch sm:self-auto justify-between sm:justify-start transition-all"
-            style={{ borderColor: `${partnerBloomHex}40` }}
+            className="flex items-center gap-3.5 px-3.5 py-3 rounded-2xl bg-slate-50/90 dark:bg-white/[0.06] border shrink-0 self-stretch md:self-auto justify-between md:justify-start transition-colors"
+            style={{
+              borderColor: `${partnerBloomHex}45`,
+              backgroundImage: `linear-gradient(135deg, ${partnerBloomHex}12, transparent 70%)`,
+            }}
           >
             <div className="text-left">
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Lead Partner
                 </span>
                 <span
-                  className="px-1.5 py-0.2 rounded text-[9px] font-bold capitalize text-white shadow-2xs"
+                  className="px-1.5 py-0.5 rounded text-[9px] font-bold capitalize text-white shadow-2xs"
                   style={{ backgroundColor: partnerBloomHex }}
                 >
                   {partnerPrimaryType.charAt(0).toUpperCase() + partnerPrimaryType.slice(1)}
                 </span>
               </div>
-              <span className="text-sm font-bold text-white block mt-0.5">{partnerPokemon.displayName}</span>
-              <span className="text-[10px] font-mono font-medium text-slate-300 dark:text-slate-400 block">
+              <span className="text-sm font-bold text-slate-900 dark:text-white block mt-1">
+                {partnerPokemon.displayName}
+              </span>
+              <span className="text-[10px] font-mono font-medium text-slate-500 dark:text-slate-400 block">
                 #{String(partnerPokemon.id).padStart(4, '0')}
               </span>
             </div>
-            <div className="w-12 h-12 relative flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full blur-xs opacity-40" style={{ backgroundColor: partnerBloomHex }} />
+            <div className="w-13 h-13 relative flex items-center justify-center shrink-0">
               <img
                 src={partnerPokemon.spriteUrl}
                 alt={partnerPokemon.displayName}
-                className="w-12 h-12 object-contain drop-shadow-md relative z-10"
+                className="w-13 h-13 object-contain drop-shadow-sm relative z-10"
               />
             </div>
           </div>
         )}
       </div>
 
-      <div className="relative z-10 pt-5 sm:pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div className={PROFILE_STYLES.statTile}>
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-            Pokédex Discovery
-          </span>
-          <span className="text-xl font-black text-white font-mono mt-0.5 block">
-            {totalUnlocked} <span className="text-xs text-slate-400 font-normal">/ 1,025</span>
-          </span>
-          <div className="w-full bg-slate-700 h-1.5 rounded-full mt-2 overflow-hidden">
-            <div className="bg-red-500 h-full rounded-full transition-all duration-500" style={{ width: `${completionRatePercent}%` }} />
+      <div className="relative z-10 pt-5 sm:pt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className={`${PROFILE_STYLES.statTile} flex flex-col justify-between`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              Pokédex Discovery
+            </span>
+            <BookOpen className="w-3.5 h-3.5 text-red-500 dark:text-red-400 shrink-0" />
+          </div>
+          <div className="mt-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-xl font-black text-slate-900 dark:text-white font-mono">
+                {totalUnlocked} <span className="text-xs text-slate-400 font-normal">/ 1,025</span>
+              </span>
+              <span className="text-[11px] font-mono font-bold text-red-600 dark:text-red-400">
+                {completionRatePercent}%
+              </span>
+            </div>
+            <div className="w-full bg-slate-200/80 dark:bg-white/10 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div
+                className="bg-red-500 h-full rounded-full transition-all duration-500"
+                style={{ width: `${completionRatePercent}%` }}
+              />
+            </div>
           </div>
         </div>
 
-        <div className={PROFILE_STYLES.statTile}>
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-            Minigame Trophies
-          </span>
-          <span className="text-xl font-black text-amber-400 font-mono mt-0.5 block">
-            {minigameWins} <span className="text-xs text-slate-400 font-normal">Wins</span>
-          </span>
-          <span className="text-[10px] text-slate-400 block mt-1">Top Streak: {minigameBestStreak} in a row</span>
+        <div className={`${PROFILE_STYLES.statTile} flex flex-col justify-between`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              Minigame Trophies
+            </span>
+            <Trophy className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
+          </div>
+          <div className="mt-2">
+            <span className="text-xl font-black text-amber-600 dark:text-amber-400 font-mono block">
+              {minigameWins} <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">Wins</span>
+            </span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-1">
+              Top Streak: {minigameBestStreak} in a row
+            </span>
+          </div>
         </div>
 
-        <div className={PROFILE_STYLES.statTile}>
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-            Home Region
-          </span>
-          <span className="text-lg font-bold text-white mt-0.5 block">{favoriteRegion}</span>
-          <span className="text-[10px] text-slate-400 block mt-1">Primary Specialty</span>
+        <div className={`${PROFILE_STYLES.statTile} flex flex-col justify-between`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              Home Region
+            </span>
+            <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          </div>
+          <div className="mt-2">
+            <div className="flex items-center gap-2">
+              <RegionIcon regionId={favoriteRegion.toLowerCase()} tone="profile" />
+              <span className="text-lg font-bold text-slate-900 dark:text-white truncate">{favoriteRegion}</span>
+            </div>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-1">Primary Specialty</span>
+          </div>
         </div>
 
-        <div className={PROFILE_STYLES.statTile}>
-          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-            Type Mastery
-          </span>
-          <div className="flex items-center gap-1.5 mt-1">
+        <div className={`${PROFILE_STYLES.statTile} flex flex-col justify-between`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              Type Mastery
+            </span>
+            <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: favoriteTypeHex }} />
+          </div>
+          <div className="mt-2">
             <span
-              className="px-2 py-0.5 rounded text-[10px] font-bold text-white capitalize shadow-2xs"
-              style={{ backgroundColor: POKEMON_TYPE_THEMES[favoriteType]?.accentHex || '#e11d48' }}
+              className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold text-white capitalize shadow-2xs"
+              style={{ backgroundColor: favoriteTypeHex }}
             >
               {favoriteType.charAt(0).toUpperCase() + favoriteType.slice(1)}
             </span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-1.5">Affinity Specialty</span>
           </div>
-          <span className="text-[10px] text-slate-400 block mt-1">Affinity Specialty</span>
         </div>
       </div>
     </div>
   );
 };
-

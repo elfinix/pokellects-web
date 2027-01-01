@@ -1,5 +1,6 @@
 import React from 'react';
 import { User } from 'lucide-react';
+import SettingsPage from '@/pages/settings';
 import { useProfileForm } from './hooks/useProfileForm';
 import { TrainerIdCard } from './components/TrainerIdCard';
 import { RegionalProgressMatrix } from './components/RegionalProgressMatrix';
@@ -15,7 +16,7 @@ export const ProfilePage: React.FC = () => {
           <div className="w-10 h-10 rounded-2xl bg-red-600 flex items-center justify-center text-white shadow-xs shrink-0">
             <User className="w-5 h-5" />
           </div>
-          <span>Trainer Profile</span>
+          <span>Profile & Settings</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed">
           Official Pokémon League Trainer Card, regional certifications, and personal custom preferences.
@@ -72,6 +73,8 @@ export const ProfilePage: React.FC = () => {
         isSaving={form.isSaving}
         onSubmit={form.handleSave}
       />
+
+      <SettingsPage embedded />
     </div>
   );
 };

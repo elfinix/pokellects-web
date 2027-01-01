@@ -15,7 +15,7 @@ export const AchievementsSummaryGrid: React.FC<AchievementsSummaryGridProps> = (
   return (
     <div className={ACHIEVEMENTS_STYLES.summaryGrid}>
       <div className={ACHIEVEMENTS_STYLES.summaryCard}>
-        <span className={ACHIEVEMENTS_STYLES.summaryLabel}>Total Accolades</span>
+        <span className={ACHIEVEMENTS_STYLES.summaryLabel}>Total Awards</span>
         <div className={`${ACHIEVEMENTS_STYLES.summaryValueBase} text-slate-900 dark:text-white`}>
           {totalChallenges}{' '}
           <span className="text-[10px] sm:text-xs text-slate-400 dark:text-slate-500 font-normal hidden min-[440px]:inline">

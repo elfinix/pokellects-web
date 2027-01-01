@@ -54,7 +54,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '1–1,025',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-red-300 hover:bg-red-50/40',
     activeStyle: 'bg-gradient-to-r from-red-600 to-rose-700 text-white border-transparent ring-2 ring-red-500/20',
-    iconBg: 'bg-red-50 text-red-500',
+    iconBg: 'bg-red-50 dark:bg-red-950/60 text-red-500 dark:text-red-400',
     accentHex: '#ef4444',
   },
   {
@@ -66,7 +66,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#001–#151',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40',
     activeStyle: 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white border-transparent ring-2 ring-emerald-500/20',
-    iconBg: 'bg-emerald-50 text-emerald-600',
+    iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400',
     accentHex: '#10b981',
   },
   {
@@ -78,7 +78,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#152–#251',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-amber-300 hover:bg-amber-50/40',
     activeStyle: 'bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 text-white border-transparent ring-2 ring-amber-500/20',
-    iconBg: 'bg-amber-50 text-amber-600',
+    iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400',
     accentHex: '#f59e0b',
   },
   {
@@ -90,7 +90,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#252–#386',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-blue-300 hover:bg-blue-50/40',
     activeStyle: 'bg-gradient-to-r from-blue-600 via-cyan-600 to-emerald-600 text-white border-transparent ring-2 ring-blue-500/20',
-    iconBg: 'bg-blue-50 text-blue-600',
+    iconBg: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400',
     accentHex: '#3b82f6',
   },
   {
@@ -102,7 +102,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#387–#493',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-cyan-300 hover:bg-cyan-50/40',
     activeStyle: 'bg-gradient-to-r from-cyan-600 via-indigo-600 to-sky-700 text-white border-transparent ring-2 ring-cyan-500/20',
-    iconBg: 'bg-cyan-50 text-cyan-600',
+    iconBg: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400',
     accentHex: '#06b6d4',
   },
   {
@@ -114,7 +114,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#494–#649',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-slate-400 hover:bg-slate-50',
     activeStyle: 'bg-gradient-to-r from-slate-900 via-slate-800 to-zinc-700 text-white border-transparent ring-2 ring-slate-700/20',
-    iconBg: 'bg-slate-100 text-slate-600',
+    iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300',
     accentHex: '#64748b',
   },
   {
@@ -126,7 +126,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#650–#721',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/40',
     activeStyle: 'bg-gradient-to-r from-blue-600 via-indigo-600 to-pink-600 text-white border-transparent ring-2 ring-indigo-500/20',
-    iconBg: 'bg-indigo-50 text-indigo-600',
+    iconBg: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400',
     accentHex: '#6366f1',
   },
   {
@@ -138,7 +138,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#722–#809',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-orange-300 hover:bg-orange-50/40',
     activeStyle: 'bg-gradient-to-r from-orange-500 via-amber-500 to-rose-600 text-white border-transparent ring-2 ring-orange-500/20',
-    iconBg: 'bg-orange-50 text-orange-600',
+    iconBg: 'bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400',
     accentHex: '#f97316',
   },
   {
@@ -150,7 +150,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#810–#898',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-sky-300 hover:bg-sky-50/40',
     activeStyle: 'bg-gradient-to-r from-sky-600 via-blue-700 to-fuchsia-600 text-white border-transparent ring-2 ring-sky-500/20',
-    iconBg: 'bg-sky-50 text-sky-600',
+    iconBg: 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400',
     accentHex: '#0ea5e9',
   },
   {
@@ -162,7 +162,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#899–#905',
     idleStyle: 'bg-white border-amber-800/20 text-stone-800 hover:border-amber-600/40 hover:bg-amber-50/40',
     activeStyle: 'bg-gradient-to-r from-amber-900 via-stone-800 to-teal-900 text-white border-transparent ring-2 ring-amber-700/20',
-    iconBg: 'bg-amber-50 text-amber-700',
+    iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400',
     accentHex: '#d97706',
   },
   {
@@ -174,7 +174,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: '#906–#1025',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-purple-300 hover:bg-purple-50/40',
     activeStyle: 'bg-gradient-to-r from-red-600 via-purple-600 to-violet-700 text-white border-transparent ring-2 ring-purple-500/20',
-    iconBg: 'bg-purple-50 text-purple-600',
+    iconBg: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400',
     accentHex: '#a855f7',
   },
   {
@@ -186,7 +186,7 @@ export const REGIONS: RegionIdentity[] = [
     badgeRange: 'Kalos City',
     idleStyle: 'bg-white border-slate-200/90 text-slate-800 hover:border-teal-300 hover:bg-teal-50/40',
     activeStyle: 'bg-gradient-to-r from-teal-500 via-cyan-600 to-indigo-700 text-white border-transparent ring-2 ring-teal-500/20',
-    iconBg: 'bg-teal-50 text-teal-600',
+    iconBg: 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400',
     accentHex: '#14b8a6',
   },
 ];

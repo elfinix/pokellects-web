@@ -15,3 +15,5 @@ export { TrainerAvatar } from './TrainerAvatar';
 export type { TrainerAvatarProps } from './TrainerAvatar';
 export { RegionIcon } from './RegionIcon';
 export type { CanonicalRegionIconId } from './RegionIcon';
+export { SelectDropdown } from './SelectDropdown';
+export type { SelectDropdownOption, SelectDropdownProps } from './SelectDropdown';
