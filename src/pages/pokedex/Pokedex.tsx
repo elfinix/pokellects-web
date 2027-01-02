@@ -136,6 +136,7 @@ export const PokedexPage: React.FC = () => {
         registeredPokemonList={registeredPokemonList}
         unlockedIds={unlockedIds}
         onNavigatePokemon={(p) => openDetailModal(p, false)}
+        closeOnEnter
       />
     </div>
   );

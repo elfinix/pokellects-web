@@ -19,8 +19,13 @@ export const FloatingRegistrationBar: React.FC<FloatingRegistrationBarProps> = (
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!isModalOpen && inputRef.current) inputRef.current.focus();
-  }, [isModalOpen]);
+    if (!isModalOpen && !isSubmitting) {
+      const frame = requestAnimationFrame(() => {
+        inputRef.current?.focus();
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [isModalOpen, isSubmitting]);
 
   useEffect(() => {
     if (!feedback) return;

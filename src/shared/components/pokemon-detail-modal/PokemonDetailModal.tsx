@@ -22,6 +22,7 @@ export interface PokemonDetailModalProps {
   isNewlyRegistered?: boolean;
   isRegistered?: boolean;
   showNavigation?: boolean;
+  closeOnEnter?: boolean;
 }
 
 export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({
@@ -34,6 +35,7 @@ export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({
   isNewlyRegistered = false,
   isRegistered,
   showNavigation = true,
+  closeOnEnter = false,
 }) => {
   const { isDark } = useTheme();
   const {
@@ -60,6 +62,7 @@ export const PokemonDetailModal: React.FC<PokemonDetailModalProps> = ({
     isNewlyRegistered,
     isRegistered,
     showNavigation,
+    closeOnEnter,
   });
 
   if (!pokemon || typeof document === 'undefined') return null;

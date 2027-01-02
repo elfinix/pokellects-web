@@ -15,6 +15,7 @@ interface UsePokemonDetailModalParams {
   isNewlyRegistered: boolean;
   isRegistered?: boolean;
   showNavigation: boolean;
+  closeOnEnter?: boolean;
 }
 
 export function usePokemonDetailModal({
@@ -26,6 +27,7 @@ export function usePokemonDetailModal({
   isNewlyRegistered,
   isRegistered,
   showNavigation,
+  closeOnEnter = false,
 }: UsePokemonDetailModalParams) {
   const [activeTab, setActiveTab] = useState<ModalTab>('overview');
   const [isPlayingCry, setIsPlayingCry] = useState(false);
@@ -37,6 +39,7 @@ export function usePokemonDetailModal({
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
+  const openedAtRef = useRef<number>(0);
 
   const stopAudio = () => {
     if (audioRef.current) {
@@ -70,7 +73,12 @@ export function usePokemonDetailModal({
   }, [isOpen, isNewlyRegistered, showNavigation, pokemon?.id]);
 
   useEffect(() => {
-    if (!isOpen) {
+    if (isOpen) {
+      openedAtRef.current = performance.now();
+      if (document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement) {
+        document.activeElement.blur();
+      }
+    } else {
       setActiveTab('overview');
       setStatViewMode('line');
       setStatColorMode('assorted');
@@ -132,6 +140,14 @@ export function usePokemonDetailModal({
 
   useHotkeys('Escape', () => {
     if (isOpen) onClose();
+  });
+
+  useHotkeys('Enter', (event) => {
+    if (!isOpen || !closeOnEnter || event.repeat) return;
+    if (performance.now() - openedAtRef.current < 150) return;
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+    event.preventDefault();
+    onClose();
   });
 
   const isEffectivelyRegistered =
