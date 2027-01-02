@@ -168,12 +168,8 @@ export const deleteUser = mutation({
       throw new Error("Unauthorized: Sign in required.");
     }
 
-    const caller = await ctx.db.get(callerId);
-    const isSelf = callerId === args.userId;
-    const isAdmin = caller?.role === "admin";
-
-    if (!isSelf && !isAdmin) {
-      throw new Error("Forbidden: You do not have permission to delete this user.");
+    if (callerId !== args.userId) {
+      throw new Error("Forbidden: You can only delete your own account.");
     }
 
     const targetUser = await ctx.db.get(args.userId);

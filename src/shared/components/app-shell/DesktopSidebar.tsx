@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronLeft, LogOut, Shield } from 'lucide-react';
+import { ChevronLeft, LogOut } from 'lucide-react';
 import { PokellectsLogo } from '../PokellectsLogo';
 import { TrainerAvatar } from '../TrainerAvatar';
 import { ProfileBanner } from './ProfileBanner';
@@ -9,7 +9,6 @@ import { APP_SHELL_STYLES } from './app-shell.styles';
 interface DesktopSidebarProps {
   isCollapsed: boolean;
   onToggleCollapse: () => void;
-  isAdmin: boolean;
   navItems: ShellNavItem[];
   activeTab: WorkspaceTab;
   onSelectTab: (tab: WorkspaceTab) => void;
@@ -25,7 +24,6 @@ interface DesktopSidebarProps {
 export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
   isCollapsed,
   onToggleCollapse,
-  isAdmin,
   navItems,
   activeTab,
   onSelectTab,
@@ -85,11 +83,9 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
                 Pokellects
               </span>
               <span
-                className={`inline-flex items-center self-start px-1.5 py-0.5 mt-0.5 text-[9px] font-bold rounded-md border uppercase tracking-wider leading-none ${
-                  isAdmin ? APP_SHELL_STYLES.roleBadgeAdmin : APP_SHELL_STYLES.roleBadgeTrainer
-                }`}
+                className={`inline-flex items-center self-start px-1.5 py-0.5 mt-0.5 text-[9px] font-bold rounded-md border uppercase tracking-wider leading-none ${APP_SHELL_STYLES.roleBadgeTrainer}`}
               >
-                {isAdmin ? 'Admin Console' : 'Trainer Vault'}
+                Trainer Vault
               </span>
             </div>
           </div>
@@ -98,33 +94,12 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
         {/* Navigation rail — every icon stays pinned inside a fixed w-14 slot */}
         <div className="py-4 px-3 space-y-6 overflow-y-auto max-h-[calc(100vh-190px)] overflow-x-hidden">
           <div className="space-y-1.5">
-            {isAdmin && (
-              <div className="relative h-6 flex items-center overflow-hidden">
-                <div
-                  className={`w-14 shrink-0 flex items-center justify-center transition-opacity duration-150 ${
-                    isCollapsed ? 'opacity-100' : 'opacity-0'
-                  }`}
-                >
-                  <div className="w-1.5 h-1.5 rounded-full bg-purple-300 dark:bg-purple-600" />
-                </div>
-                <div
-                  className={`absolute left-3 inset-y-0 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 whitespace-nowrap ${labelTransition}`}
-                >
-                  <Shield className="w-3 h-3 shrink-0" />
-                  <span>Admin Vault</span>
-                </div>
-              </div>
-            )}
-
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               const Icon = item.icon;
-              const activeTheme = isAdmin
-                ? 'bg-purple-600 text-white shadow-sm shadow-purple-200 dark:shadow-none'
-                : 'bg-red-600 text-white shadow-sm shadow-red-200 dark:shadow-none';
-              const idleTheme = isAdmin
-                ? 'text-slate-600 dark:text-slate-400 hover:bg-purple-50/60 dark:hover:bg-purple-950/40 hover:text-purple-900 dark:hover:text-purple-300'
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white';
+              const activeTheme = 'bg-red-600 text-white shadow-sm shadow-red-200 dark:shadow-none';
+              const idleTheme =
+                'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white';
 
               return (
                 <button

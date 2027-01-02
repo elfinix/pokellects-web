@@ -70,13 +70,6 @@ export const DEMO_USERS: DemoUser[] = [
     role: 'Player',
     password: DEMO_CREDENTIALS.player.password,
   },
-  {
-    id: 'oak',
-    username: DEMO_CREDENTIALS.admin.username,
-    name: 'Prof. Oak',
-    role: 'Admin',
-    password: DEMO_CREDENTIALS.admin.password,
-  },
 ];
 
 export interface MysteryPokemonItem {

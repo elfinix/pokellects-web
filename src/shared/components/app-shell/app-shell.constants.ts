@@ -5,8 +5,6 @@ import {
   BarChart3,
   Trophy,
   User,
-  Sliders,
-  Users,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -17,11 +15,7 @@ export type WorkspaceTab =
   | 'reports'
   | 'achievements'
   | 'settings'
-  | 'profile'
-  | 'admin-dashboard'
-  | 'admin-users'
-  | 'admin-analytics'
-  | 'admin-config';
+  | 'profile';
 
 export interface ShellNavItem {
   id: WorkspaceTab;
@@ -45,11 +39,3 @@ export function getPlayerNavItems(totalUnlocked: number, totalDexCount: number):
     { id: 'settings', label: 'Profile', icon: User },
   ];
 }
-
-export const ADMIN_NAV_ITEMS: ShellNavItem[] = [
-  { id: 'admin-dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'admin-users', label: 'Users', icon: Users },
-  { id: 'admin-analytics', label: 'Analytics', icon: BarChart3 },
-  { id: 'admin-config', label: 'Settings', icon: Sliders },
-];
-

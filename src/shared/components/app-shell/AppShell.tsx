@@ -5,7 +5,7 @@ import { usePokedex } from '@/context/PokedexContext';
 import { globalScrollToTop } from '@/context/SmoothScrollContext';
 import { DesktopSidebar } from './DesktopSidebar';
 import { MobileNav } from './MobileNav';
-import { ADMIN_NAV_ITEMS, getPlayerNavItems, WorkspaceTab } from './app-shell.constants';
+import { getPlayerNavItems, WorkspaceTab } from './app-shell.constants';
 import { APP_SHELL_STYLES } from './app-shell.styles';
 
 interface AppShellProps {
@@ -20,7 +20,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   onTabChange,
   children,
 }) => {
-  const { currentUser, isAdmin, logout } = useAuth();
+  const { currentUser, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const { stats } = usePokedex();
 
@@ -28,8 +28,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = useMemo(
-    () => (isAdmin ? ADMIN_NAV_ITEMS : getPlayerNavItems(stats.totalUnlocked, stats.totalDexCount)),
-    [isAdmin, stats.totalUnlocked, stats.totalDexCount]
+    () => getPlayerNavItems(stats.totalUnlocked, stats.totalDexCount),
+    [stats.totalUnlocked, stats.totalDexCount]
   );
 
   const handleNavClick = (tab: WorkspaceTab) => {
@@ -55,7 +55,6 @@ export const AppShell: React.FC<AppShellProps> = ({
       <DesktopSidebar
         isCollapsed={isSidebarCollapsed}
         onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
-        isAdmin={isAdmin}
         navItems={navItems}
         activeTab={activeTab}
         onSelectTab={handleNavClick}
@@ -73,7 +72,6 @@ export const AppShell: React.FC<AppShellProps> = ({
           isOpen={isMobileMenuOpen}
           onOpen={() => setIsMobileMenuOpen(true)}
           onClose={() => setIsMobileMenuOpen(false)}
-          isAdmin={isAdmin}
           navItems={navItems}
           activeTab={activeTab}
           onSelectTab={handleNavClick}

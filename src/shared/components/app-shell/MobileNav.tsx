@@ -10,7 +10,6 @@ interface MobileNavProps {
   isOpen: boolean;
   onOpen: () => void;
   onClose: () => void;
-  isAdmin: boolean;
   navItems: ShellNavItem[];
   activeTab: WorkspaceTab;
   onSelectTab: (tab: WorkspaceTab) => void;
@@ -27,7 +26,6 @@ export const MobileNav: React.FC<MobileNavProps> = ({
   isOpen,
   onOpen,
   onClose,
-  isAdmin,
   navItems,
   activeTab,
   onSelectTab,
@@ -107,20 +105,11 @@ export const MobileNav: React.FC<MobileNavProps> = ({
                 </div>
 
                 <div className="py-4 space-y-1">
-                  {isAdmin && (
-                    <span className="text-[10px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider block px-3 mb-2">
-                      Admin Vault
-                    </span>
-                  )}
                   {navItems.map((item) => {
                     const isActive = activeTab === item.id;
                     const Icon = item.icon;
-                    const activeClass = isAdmin
-                      ? 'bg-purple-600 text-white shadow-xs'
-                      : 'bg-red-600 text-white shadow-xs';
-                    const idleClass = isAdmin
-                      ? 'text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-purple-950/40'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+                    const activeClass = 'bg-red-600 text-white shadow-xs';
+                    const idleClass = 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
 
                     return (
                       <button
@@ -152,7 +141,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({
                   isProfileActive={activeTab === 'profile'}
                   variant="mobile"
                   onToggleTheme={onToggleTheme}
-                  onOpenSettings={() => onSelectTab(isAdmin ? 'admin-config' : 'profile')}
+                  onOpenSettings={() => onSelectTab('profile')}
                 />
 
                 <button

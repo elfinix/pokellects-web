@@ -55,7 +55,6 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isGuest: boolean;
   isPlayer: boolean;
-  isAdmin: boolean;
   loginAsGuest: () => void;
   recordGuestArenaResult: (gameType: ArenaGameType, isWon: boolean) => void;
   logout: () => Promise<void>;
@@ -263,7 +262,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       isAuthenticated,
       isGuest,
       isPlayer: currentUser?.role === 'player',
-      isAdmin: currentUser?.role === 'admin',
       loginAsGuest,
       recordGuestArenaResult,
       logout,

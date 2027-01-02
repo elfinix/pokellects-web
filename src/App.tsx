@@ -14,20 +14,12 @@ import MinigamesPage from '@/pages/minigames';
 import ReportsPage from '@/pages/reports';
 import AchievementsPage from '@/pages/achievements';
 import ProfilePage from '@/pages/profile';
-import {
-  AdminAnalyticsPage,
-  AdminConfigPage,
-  AdminDashboardPage,
-  AdminUsersPage,
-} from '@/pages/admin';
 
 const tabPaths: Record<WorkspaceTab, string> = {
   dashboard: '/vault/dashboard', pokedex: '/vault/pokedex', arena: '/vault/minigames', reports: '/vault/analytics', achievements: '/vault/achievements', settings: '/vault/settings', profile: '/vault/profile',
-  'admin-dashboard': '/admin/dashboard', 'admin-users': '/admin/users', 'admin-analytics': '/admin/analytics', 'admin-config': '/admin/settings',
 };
 const pathTabs = Object.fromEntries(Object.entries(tabPaths).map(([tab, path]) => [path, tab as WorkspaceTab]));
-const defaultPath = (isAdmin: boolean) => isAdmin ? tabPaths['admin-dashboard'] : tabPaths.dashboard;
-const isVaultPath = (path: string) => path.startsWith('/vault/') || path.startsWith('/admin/');
+const isVaultPath = (path: string) => path.startsWith('/vault/');
 
 function LoadingHandoff() {
   const { isDark } = useTheme();
@@ -38,12 +30,11 @@ function AuthenticatedWorkspace({ activeTab, onTabChange, onReturnToLanding }: {
   return <AppShell activeTab={activeTab} onTabChange={onTabChange} onReturnToLanding={onReturnToLanding}>
     {activeTab === 'dashboard' && <DashboardPage onNavigate={onTabChange} />}
     {activeTab === 'pokedex' && <PokedexPage />}{activeTab === 'arena' && <MinigamesPage />}{activeTab === 'reports' && <ReportsPage />}{activeTab === 'achievements' && <AchievementsPage />}{(activeTab === 'settings' || activeTab === 'profile') && <ProfilePage />}
-    {activeTab === 'admin-dashboard' && <AdminDashboardPage onNavigate={onTabChange} />}{activeTab === 'admin-users' && <AdminUsersPage />}{activeTab === 'admin-analytics' && <AdminAnalyticsPage />}{activeTab === 'admin-config' && <AdminConfigPage />}
   </AppShell>;
 }
 
 function MainApp() {
-  const { currentUser, isAdmin, isLoading } = useAuth();
+  const { currentUser, isLoading } = useAuth();
   const [path, setPath] = useState(() => window.location.pathname);
   const activeTab = pathTabs[path];
   const navigate = (nextPath: string, replace = false) => {
@@ -63,14 +54,13 @@ function MainApp() {
   useEffect(() => {
     if (isLoading) return;
     // The public landing page remains available after sign-in; only the dedicated
-    // login route is skipped for an authenticated trainer or administrator.
-    if (currentUser && path === '/login') navigate(defaultPath(isAdmin), true);
+    // login route is skipped for an authenticated trainer.
+    if (currentUser && path === '/login') navigate(tabPaths.dashboard, true);
     if (!currentUser && isVaultPath(path)) navigate('/login', true);
-    if (currentUser && activeTab && (isAdmin !== activeTab.startsWith('admin-'))) navigate(defaultPath(isAdmin), true);
-  }, [currentUser, isAdmin, isLoading, path]);
+  }, [currentUser, isLoading, path]);
 
   // The public home page should always be immediately browsable. The handoff
-  // loader is reserved for authenticated vault and admin destinations.
+  // loader is reserved for authenticated vault destinations.
   if (isLoading && path !== '/') return <LoadingHandoff />;
   if (currentUser && activeTab) return <AuthenticatedWorkspace activeTab={activeTab} onTabChange={(tab) => navigate(tabPaths[tab])} onReturnToLanding={() => navigate('/')} />;
   if (currentUser && path !== '/') return <LoadingHandoff />;
@@ -79,7 +69,7 @@ function MainApp() {
     {path === '/login' ? <motion.div key="login" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16, ease: 'easeOut' }}><LoginPage onBackToLanding={() => navigate('/')} onLoginSuccess={() => {}} /></motion.div>
       : <motion.div key="landing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16, ease: 'easeOut' }}>
           <LandingPage
-            onNavigateToLogin={() => navigate(currentUser ? defaultPath(isAdmin) : '/login')}
+            onNavigateToLogin={() => navigate(currentUser ? tabPaths.dashboard : '/login')}
             onNavigateToMinigames={() => navigate(currentUser ? tabPaths.arena : '/login')}
           />
         </motion.div>}

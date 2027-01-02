@@ -13,10 +13,6 @@ interface ThemeContextType {
   publicTheme: ThemeMode;
   /** Toggle public theme alias. */
   togglePublicTheme: () => void;
-  /** Admin theme alias for compatibility. */
-  adminTheme: ThemeMode;
-  /** Set admin theme alias. */
-  setAdminTheme: (theme: ThemeMode) => void;
   /** Boolean helper indicating if dark mode is active. */
   isDark: boolean;
 }
@@ -67,10 +63,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     toggleTheme();
   }, [toggleTheme]);
 
-  const setAdminTheme = useCallback((newTheme: ThemeMode) => {
-    setTheme(newTheme);
-  }, [setTheme]);
-
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -90,8 +82,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         toggleTheme,
         publicTheme: theme,
         togglePublicTheme,
-        adminTheme: theme,
-        setAdminTheme,
         isDark: theme === 'dark',
       }}
     >
