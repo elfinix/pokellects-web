@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, BookOpenCheck, ChartNoAxesCombined, Flame, Gamepad2 } from 'lucide-react';
+import { ArrowLeft, BookOpenCheck, ChartNoAxesCombined, Flame, Gamepad2, UserRound } from 'lucide-react';
 import { useAuthActions } from '@convex-dev/auth/react';
 import { useAuth } from '@/context/AuthContext';
 import { useHotkeys } from '@/hooks/useHotkeys';
@@ -15,7 +15,7 @@ interface LoginPageProps {
 }
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onBackToLanding, onLoginSuccess }) => {
-  const { currentUser } = useAuth();
+  const { currentUser, loginAsGuest } = useAuth();
   const { signIn } = useAuthActions();
 
   const [mode, setMode] = useState<'signIn' | 'signUp'>('signIn');
@@ -200,7 +200,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onBackToLanding, onLoginSu
               </p>
             </div>
 
-            <div className="relative z-10 py-4 sm:py-5">
+            <div className="relative z-10 py-1 sm:py-2">
               <LoginForm
                 mode={mode}
                 identifier={identifier}
@@ -217,25 +217,47 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onBackToLanding, onLoginSu
               />
             </div>
 
-            <div className="relative z-10 space-y-5">
+            <div className="relative z-10 space-y-4">
               {mode === 'signIn' && (
-                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 px-4 py-3.5">
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Your trainer journey</p>
-                  <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
-                    <div className="space-y-1">
-                      <BookOpenCheck className="mx-auto h-4 w-4 text-rose-500" />
-                      <span className="block text-[10px] leading-tight text-slate-500 dark:text-slate-400">Personal Pokédex</span>
-                    </div>
-                    <div className="space-y-1">
-                      <ChartNoAxesCombined className="mx-auto h-4 w-4 text-violet-500" />
-                      <span className="block text-[10px] leading-tight text-slate-500 dark:text-slate-400">Track progress</span>
-                    </div>
-                    <div className="space-y-1">
-                      <Gamepad2 className="mx-auto h-4 w-4 text-amber-500" />
-                      <span className="block text-[10px] leading-tight text-slate-500 dark:text-slate-400">Learn by playing</span>
+                <>
+                  <div className="flex items-center gap-3">
+                    <div className="h-px flex-1 bg-slate-200/80 dark:bg-slate-700/80" />
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                      or
+                    </span>
+                    <div className="h-px flex-1 bg-slate-200/80 dark:bg-slate-700/80" />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setErrorMessage(null);
+                      loginAsGuest();
+                    }}
+                    className="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <UserRound className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                    <span>Log in as Guest</span>
+                  </button>
+
+                  <div className="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 px-4 py-3.5">
+                    <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Your trainer journey</p>
+                    <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
+                      <div className="space-y-1">
+                        <BookOpenCheck className="mx-auto h-4 w-4 text-rose-500" />
+                        <span className="block text-[10px] leading-tight text-slate-500 dark:text-slate-400">Personal Pokédex</span>
+                      </div>
+                      <div className="space-y-1">
+                        <ChartNoAxesCombined className="mx-auto h-4 w-4 text-violet-500" />
+                        <span className="block text-[10px] leading-tight text-slate-500 dark:text-slate-400">Track progress</span>
+                      </div>
+                      <div className="space-y-1">
+                        <Gamepad2 className="mx-auto h-4 w-4 text-amber-500" />
+                        <span className="block text-[10px] leading-tight text-slate-500 dark:text-slate-400">Learn by playing</span>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </>
               )}
 
               <div className="text-center text-xs text-slate-500 dark:text-slate-400">

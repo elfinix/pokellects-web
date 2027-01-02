@@ -15,11 +15,11 @@ interface RecordArenaInput {
 }
 
 /**
- * Persists completed minigame rounds to Convex `arenaSessions` when authenticated
- * and updates local session storage in parallel.
+ * Persists completed minigame rounds to Convex `arenaSessions` when authenticated,
+ * updates guest stats in localStorage for guest sessions, and updates local session storage in parallel.
  */
 export function useArenaRecorder() {
-  const { currentUser, isAuthenticated } = useAuth();
+  const { currentUser, isAuthenticated, isGuest, recordGuestArenaResult } = useAuth();
   const recordSessionMutation = useMutation(api.arena.recordSession);
 
   return useCallback(
@@ -28,6 +28,11 @@ export function useArenaRecorder() {
         userId: currentUser?.id || 'usr-player-1',
         ...input,
       });
+
+      if (isGuest) {
+        recordGuestArenaResult(input.gameType, input.isWon);
+        return;
+      }
 
       if (isAuthenticated) {
         recordSessionMutation({
@@ -41,6 +46,6 @@ export function useArenaRecorder() {
         });
       }
     },
-    [currentUser?.id, isAuthenticated, recordSessionMutation]
+    [currentUser?.id, isAuthenticated, isGuest, recordGuestArenaResult, recordSessionMutation]
   );
 }

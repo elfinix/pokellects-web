@@ -1,16 +1,63 @@
-import React, { createContext, useContext, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useMemo, useCallback, useState } from 'react';
 import { useConvexAuth, useAuthActions } from '@convex-dev/auth/react';
 import { useQuery, useMutation } from 'convex/react';
 import { api } from '../../convex/_generated/api';
 import { AppUser } from '../types/user';
+import { ArenaGameType } from '../types/game';
 import storageService from '../services/storageService';
+
+const GUEST_MODE_KEY = 'pokellects_guest_mode';
+const GUEST_PROFILE_KEY = 'pokellects_guest_profile';
+const GUEST_STATS_KEY = 'pokellects_guest_stats';
+const PROFILE_OVERRIDES_KEY = 'pokellects_active_profile_overrides';
+
+export const GUEST_USER_ID = 'guest-local';
+
+interface GuestArenaStats {
+  totalGuesses: number;
+  correctGuesses: number;
+  arenaWins: number;
+  wtpWins: number;
+  hangmonWins: number;
+  identicryWins: number;
+  biologistWins: number;
+  pokedleWins: number;
+  bestStreak: number;
+  currentStreak: number;
+}
+
+const DEFAULT_GUEST_STATS: GuestArenaStats = {
+  totalGuesses: 0,
+  correctGuesses: 0,
+  arenaWins: 0,
+  wtpWins: 0,
+  hangmonWins: 0,
+  identicryWins: 0,
+  biologistWins: 0,
+  pokedleWins: 0,
+  bestStreak: 0,
+  currentStreak: 0,
+};
+
+function readJson<T>(key: string, fallback: T): T {
+  if (typeof localStorage === 'undefined') return fallback;
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 interface AuthContextType {
   currentUser: AppUser | null;
   isLoading: boolean;
   isAuthenticated: boolean;
+  isGuest: boolean;
   isPlayer: boolean;
   isAdmin: boolean;
+  loginAsGuest: () => void;
+  recordGuestArenaResult: (gameType: ArenaGameType, isWon: boolean) => void;
   logout: () => Promise<void>;
   switchUser: (_userId: string) => void;
   updateCurrentUserProfile: (_data: Partial<AppUser>) => Promise<void>;
@@ -27,17 +74,61 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const updateProfileMutation = useMutation(api.users.updateProfile);
   const availableUsers = useMemo(() => storageService.getUsers(), []);
 
-  const [localOverrides, setLocalOverrides] = React.useState<Partial<AppUser>>(() => {
-    if (typeof localStorage !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('pokellects_active_profile_overrides');
-        if (saved) return JSON.parse(saved);
-      } catch {}
+  const [isGuestSession, setIsGuestSession] = useState<boolean>(() => {
+    if (typeof localStorage === 'undefined') return false;
+    try {
+      return localStorage.getItem(GUEST_MODE_KEY) === 'true';
+    } catch {
+      return false;
     }
-    return {};
   });
 
+  const [guestProfile, setGuestProfile] = useState<Partial<AppUser>>(() =>
+    readJson<Partial<AppUser>>(GUEST_PROFILE_KEY, {})
+  );
+
+  const [guestStats, setGuestStats] = useState<GuestArenaStats>(() =>
+    readJson<GuestArenaStats>(GUEST_STATS_KEY, DEFAULT_GUEST_STATS)
+  );
+
+  const [localOverrides, setLocalOverrides] = useState<Partial<AppUser>>(() =>
+    readJson<Partial<AppUser>>(PROFILE_OVERRIDES_KEY, {})
+  );
+
+  const isGuest = !isAuthenticated && isGuestSession;
+
   const currentUser = useMemo<AppUser | null>(() => {
+    if (isGuest) {
+      return {
+        id: GUEST_USER_ID,
+        username: 'guest',
+        email: 'guest@local.pokellects',
+        firstName: 'Guest',
+        lastName: 'Trainer',
+        gender: 'non-binary' as const,
+        birthday: '',
+        createdAt: new Date().toISOString(),
+        bio: 'Exploring the Pokédex locally as a guest trainer.',
+        favoriteRegion: 'Kanto',
+        favoriteType: 'fire',
+        leadPartnerId: 25,
+        ...guestProfile,
+        role: 'player' as const,
+        unlockedPokemonIds: [],
+        stats: {
+          totalGuesses: guestStats.totalGuesses,
+          correctGuesses: guestStats.correctGuesses,
+          arenaWins: guestStats.arenaWins,
+          wtpWins: guestStats.wtpWins,
+          hangmonWins: guestStats.hangmonWins,
+          identicryWins: guestStats.identicryWins,
+          biologistWins: guestStats.biologistWins,
+          pokedleWins: guestStats.pokedleWins,
+          bestStreak: guestStats.bestStreak,
+        },
+      };
+    }
+
     if (!isAuthenticated || !profile || !profile.email || !profile.username || !profile.firstName || !profile.role) {
       return null;
     }
@@ -75,17 +166,56 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         bestStreak: arenaStats?.bestStreak ?? 0,
       },
     };
-  }, [arenaStats, isAuthenticated, profile, localOverrides]);
+  }, [arenaStats, guestProfile, guestStats, isAuthenticated, isGuest, profile, localOverrides]);
+
+  const loginAsGuest = useCallback(() => {
+    try {
+      localStorage.setItem(GUEST_MODE_KEY, 'true');
+    } catch {}
+    setIsGuestSession(true);
+  }, []);
+
+  const recordGuestArenaResult = useCallback((gameType: ArenaGameType, isWon: boolean) => {
+    setGuestStats((prev) => {
+      const nextStreak = isWon ? prev.currentStreak + 1 : 0;
+      const next: GuestArenaStats = {
+        ...prev,
+        totalGuesses: prev.totalGuesses + 1,
+        correctGuesses: prev.correctGuesses + (isWon ? 1 : 0),
+        arenaWins: prev.arenaWins + (isWon ? 1 : 0),
+        wtpWins: prev.wtpWins + (isWon && gameType === 'whos_that_pokemon' ? 1 : 0),
+        hangmonWins: prev.hangmonWins + (isWon && gameType === 'hangmon' ? 1 : 0),
+        identicryWins: prev.identicryWins + (isWon && gameType === 'identicry' ? 1 : 0),
+        biologistWins: prev.biologistWins + (isWon && gameType === 'biologist' ? 1 : 0),
+        pokedleWins: prev.pokedleWins + (isWon && gameType === 'pokedle' ? 1 : 0),
+        currentStreak: nextStreak,
+        bestStreak: Math.max(prev.bestStreak, nextStreak),
+      };
+      try {
+        localStorage.setItem(GUEST_STATS_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
 
   const updateCurrentUserProfile = useCallback(
     async (data: Partial<AppUser>) => {
+      if (isGuest) {
+        setGuestProfile((prev) => {
+          const next = { ...prev, ...data };
+          try {
+            localStorage.setItem(GUEST_PROFILE_KEY, JSON.stringify(next));
+          } catch {}
+          return next;
+        });
+        return;
+      }
+
       setLocalOverrides((prev) => {
         const next = { ...prev, ...data };
-        if (typeof localStorage !== 'undefined') {
-          try {
-            localStorage.setItem('pokellects_active_profile_overrides', JSON.stringify(next));
-          } catch {}
-        }
+        try {
+          localStorage.setItem(PROFILE_OVERRIDES_KEY, JSON.stringify(next));
+        } catch {}
         return next;
       });
 
@@ -107,34 +237,52 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         storageService.updateUser({ ...currentUser, ...data } as AppUser);
       }
     },
-    [currentUser, isAuthenticated, updateProfileMutation]
+    [currentUser, isAuthenticated, isGuest, updateProfileMutation]
   );
 
   const logout = useCallback(async () => {
     try {
       if (typeof localStorage !== 'undefined') {
-        localStorage.removeItem('pokellects_active_profile_overrides');
+        localStorage.removeItem(GUEST_MODE_KEY);
+        localStorage.removeItem(PROFILE_OVERRIDES_KEY);
       }
+      setIsGuestSession(false);
       setLocalOverrides({});
-      await signOut();
+      if (isAuthenticated) {
+        await signOut();
+      }
     } catch (err) {
       console.error('Sign out error:', err);
     }
-  }, [signOut]);
+  }, [isAuthenticated, signOut]);
 
   const value = useMemo<AuthContextType>(
     () => ({
       currentUser,
-      isLoading: isLoading || (isAuthenticated && profile === undefined),
+      isLoading: isGuest ? false : isLoading || (isAuthenticated && profile === undefined),
       isAuthenticated,
+      isGuest,
       isPlayer: currentUser?.role === 'player',
       isAdmin: currentUser?.role === 'admin',
+      loginAsGuest,
+      recordGuestArenaResult,
       logout,
       switchUser: () => {},
       updateCurrentUserProfile,
       availableUsers,
     }),
-    [availableUsers, currentUser, isAuthenticated, isLoading, logout, profile, updateCurrentUserProfile]
+    [
+      availableUsers,
+      currentUser,
+      isAuthenticated,
+      isGuest,
+      isLoading,
+      loginAsGuest,
+      logout,
+      profile,
+      recordGuestArenaResult,
+      updateCurrentUserProfile,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

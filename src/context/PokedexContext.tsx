@@ -57,26 +57,83 @@ interface PokedexContextType {
   allPokemon: Pokemon[];
 }
 
+const GUEST_POKEDEX_KEY = 'pokellects_guest_pokedex';
+
+function readGuestEntries(): UnlockedPokemonEntry[] {
+  if (typeof localStorage === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(GUEST_POKEDEX_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveGuestEntries(entries: UnlockedPokemonEntry[]) {
+  try {
+    localStorage.setItem(GUEST_POKEDEX_KEY, JSON.stringify(entries));
+  } catch {}
+}
+
 const PokedexContext = createContext<PokedexContextType | undefined>(undefined);
 
 export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { currentUser } = useAuth();
-  const convexEntries = useQuery(api.pokedex.mine, currentUser ? {} : 'skip');
+  const { currentUser, isGuest, isAuthenticated } = useAuth();
+  const convexEntries = useQuery(api.pokedex.mine, isAuthenticated && currentUser ? {} : 'skip');
   const registerEntry = useMutation(api.pokedex.register);
   const ensureStarter = useMutation(api.pokedex.ensureStarter);
-  const unlockedEntries = useMemo<UnlockedPokemonEntry[]>(() => (convexEntries ?? []).map((entry) => ({ ...entry, unlockedAt: new Date(entry.unlockedAt).toISOString() })), [convexEntries]);
+  const [guestEntries, setGuestEntries] = useState<UnlockedPokemonEntry[]>(() => readGuestEntries());
+  const unlockedEntries = useMemo<UnlockedPokemonEntry[]>(
+    () =>
+      isGuest
+        ? guestEntries
+        : (convexEntries ?? []).map((entry) => ({ ...entry, unlockedAt: new Date(entry.unlockedAt).toISOString() })),
+    [convexEntries, guestEntries, isGuest]
+  );
   const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNewlyRegistered, setIsNewlyRegistered] = useState(false);
   const [starterGrantedForUserId, setStarterGrantedForUserId] = useState<string | null>(null);
   const [allPokemonList, setAllPokemonList] = useState<Pokemon[]>(() => getAllKnownPokemon());
-  const isEntriesLoaded = convexEntries !== undefined;
+  const isEntriesLoaded = isGuest ? true : convexEntries !== undefined;
   const userId = currentUser?.id;
   const userRole = currentUser?.role;
   const starterJustGranted = Boolean(userId && starterGrantedForUserId === userId);
 
+  const registerGuestEntry = useCallback(
+    (pokemonId: number, discoveryMethod: UnlockedPokemonEntry['discoveryMethod']): boolean => {
+      let isNew = false;
+      setGuestEntries((prev) => {
+        if (prev.some((entry) => entry.pokemonId === pokemonId)) return prev;
+        isNew = true;
+        const next: UnlockedPokemonEntry[] = [
+          ...prev,
+          { pokemonId, unlockedAt: new Date().toISOString(), discoveryMethod },
+        ];
+        saveGuestEntries(next);
+        return next;
+      });
+      return isNew;
+    },
+    []
+  );
+
   useEffect(() => {
     if (!userId || userRole === 'admin') return;
+    if (isGuest) {
+      if (readGuestEntries().length === 0) {
+        const starter: UnlockedPokemonEntry[] = [
+          { pokemonId: 25, unlockedAt: new Date().toISOString(), discoveryMethod: 'starter_grant' },
+        ];
+        saveGuestEntries(starter);
+        setGuestEntries(starter);
+        setStarterGrantedForUserId(userId);
+      }
+      return;
+    }
+    if (!isAuthenticated) return;
     ensureStarter()
       .then((granted) => {
         if (granted) {
@@ -86,7 +143,7 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
       .catch((err) => {
         console.debug('ensureStarter non-blocking error:', err);
       });
-  }, [userId, userRole, ensureStarter]);
+  }, [userId, userRole, isGuest, isAuthenticated, ensureStarter]);
 
   const acknowledgeStarterGreeting = useCallback(() => {
     setStarterGrantedForUserId(null);
@@ -180,7 +237,9 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
       let alreadyCount = 0;
 
       for (const p of matches) {
-        const isNew = await registerEntry({ pokemonId: p.id, discoveryMethod: method });
+        const isNew = isGuest
+          ? registerGuestEntry(p.id, method)
+          : await registerEntry({ pokemonId: p.id, discoveryMethod: method });
         if (isNew) {
           newCount += 1;
         } else {
@@ -209,7 +268,7 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
         message,
       };
     },
-    [registerEntry, openDetailModal]
+    [isGuest, registerEntry, registerGuestEntry, openDetailModal]
   );
 
   /**
@@ -232,7 +291,9 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
         };
       }
 
-      const isNew = await registerEntry({ pokemonId: id, discoveryMethod: method });
+      const isNew = isGuest
+        ? registerGuestEntry(id, method)
+        : await registerEntry({ pokemonId: id, discoveryMethod: method });
       setAllPokemonList(getAllKnownPokemon());
 
       return {
@@ -245,7 +306,7 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
           : `#${pokemon.id} ${pokemon.displayName} was already in your Pokédex.`,
       };
     },
-    [registerEntry, openDetailModal]
+    [isGuest, registerEntry, registerGuestEntry, openDetailModal]
   );
 
 

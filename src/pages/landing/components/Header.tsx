@@ -43,8 +43,8 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToLogin }) => {
     <motion.header
       className={`sticky top-0 z-50 px-4 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3.5 transition-colors duration-300 ${
         isScrolled
-          ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800 shadow-2xs'
-          : 'bg-white/80 dark:bg-slate-900/80 backdrop-blur-xs border-b border-slate-200/50 dark:border-slate-800/50'
+          ? 'bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-700/80 shadow-2xs dark:shadow-black/30'
+          : 'bg-white/85 dark:bg-[#0f172a]/90 backdrop-blur-xs border-b border-slate-200/60 dark:border-slate-700/60'
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
