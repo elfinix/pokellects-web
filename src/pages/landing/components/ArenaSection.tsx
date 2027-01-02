@@ -114,7 +114,7 @@ export const ArenaSection: React.FC<ArenaSectionProps> = ({
         <div
           ref={mobileCarouselRef}
           onScroll={handleMobileScroll}
-          className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none gap-4 md:gap-7 lg:gap-8 pb-3 md:pb-0 w-full scrollbar-none touch-pan-x md:grid-cols-2"
+          className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none gap-4 md:gap-7 lg:gap-8 pb-3 md:pb-0 w-full scrollbar-none touch-pan-x touch-pan-y md:grid-cols-2"
           style={{ scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch' }}
         >
           <ArenaGameCards

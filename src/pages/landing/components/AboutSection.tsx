@@ -155,7 +155,7 @@ export const AboutSection: React.FC = () => {
         <div
           ref={mobileCarouselRef}
           onScroll={handleMobileScroll}
-          className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 w-full scrollbar-none touch-pan-x"
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 w-full scrollbar-none touch-pan-x touch-pan-y"
           style={{ scrollSnapType: 'x mandatory', WebkitOverflowScrolling: 'touch' }}
         >
           {FEATURE_CARDS.map((card) => {
