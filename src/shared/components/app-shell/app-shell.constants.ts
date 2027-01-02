@@ -4,7 +4,7 @@ import {
   Gamepad2,
   BarChart3,
   Trophy,
-  Settings,
+  User,
   Sliders,
   Users,
   type LucideIcon,
@@ -42,7 +42,7 @@ export function getPlayerNavItems(totalUnlocked: number, totalDexCount: number):
     { id: 'arena', label: 'Minigames', icon: Gamepad2 },
     { id: 'reports', label: 'Analytics', icon: BarChart3 },
     { id: 'achievements', label: 'Achievements', icon: Trophy },
-    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'settings', label: 'Profile', icon: User },
   ];
 }
 

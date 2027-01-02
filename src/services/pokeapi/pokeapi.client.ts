@@ -1,4 +1,5 @@
 import { Pokemon, PokemonType, EvolutionNode, PokemonStat, PokemonAbility } from '@/types/pokemon';
+import pokedexCatalog from '../data/pokedexCatalog.json';
 import { POKEAPI_BASE_URL, BASE_STAT_ORDER } from './pokeapi.constants';
 import {
   formatDisplayName,
@@ -12,47 +13,76 @@ import {
   formatEvolutionDetails,
 } from './pokeapi.mappers';
 
-// In-memory caches to minimize network roundtrips
+// In-memory + persistent localStorage caches to minimize PokeAPI requests
+const DETAIL_CACHE_STORAGE_KEY = 'pokellects_pokeapi_detail_cache_v1';
+const DETAIL_CACHE_MAX_ENTRIES = 200;
+
+interface CachedPokemonDetail {
+  abilities: PokemonAbility[];
+  flavorText?: string;
+  genus?: string;
+  isLegendary?: boolean;
+  isMythical?: boolean;
+  evolutionChainUrl?: string;
+}
+
 const pokemonCache = new Map<number | string, Pokemon>();
 const speciesCache = new Map<number | string, any>();
 const evolutionUrlCache = new Map<string, EvolutionNode>();
+let persistentDetailCache: Record<string, CachedPokemonDetail> | null = null;
 let allPokemonListCache: { id: number; name: string; url: string }[] | null = null;
 
+function loadPersistentDetailCache(): Record<string, CachedPokemonDetail> {
+  if (persistentDetailCache) return persistentDetailCache;
+  if (typeof localStorage === 'undefined') {
+    persistentDetailCache = {};
+    return persistentDetailCache;
+  }
+  try {
+    const raw = localStorage.getItem(DETAIL_CACHE_STORAGE_KEY);
+    persistentDetailCache = raw ? (JSON.parse(raw) as Record<string, CachedPokemonDetail>) : {};
+  } catch {
+    persistentDetailCache = {};
+  }
+  return persistentDetailCache;
+}
+
+function savePersistentDetail(id: number, detail: CachedPokemonDetail): void {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    const cache = loadPersistentDetailCache();
+    const key = String(id);
+    delete cache[key];
+    cache[key] = detail;
+
+    const keys = Object.keys(cache);
+    if (keys.length > DETAIL_CACHE_MAX_ENTRIES) {
+      const overflow = keys.length - DETAIL_CACHE_MAX_ENTRIES;
+      for (let i = 0; i < overflow; i += 1) {
+        delete cache[keys[i]];
+      }
+    }
+    localStorage.setItem(DETAIL_CACHE_STORAGE_KEY, JSON.stringify(cache));
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
 /**
- * Fetches the complete list of Pokémon names & IDs from PokéAPI v2 (`/pokemon?limit=1025`).
- * Cached in memory for zero-latency queries.
+ * Returns the complete list of 1,025 Pokémon names & IDs from the bundled static catalog
+ * with zero network calls.
  */
 export async function fetchAllPokemonList(): Promise<{ id: number; name: string; url: string }[]> {
   if (allPokemonListCache && allPokemonListCache.length > 0) {
     return allPokemonListCache;
   }
 
-  try {
-    const res = await fetch(`${POKEAPI_BASE_URL}/pokemon?limit=1025&offset=0`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-
-    const list = (data.results || []).map((item: { name: string; url: string }) => {
-      const match = item.url.match(/\/pokemon\/(\d+)\//);
-      const id = match ? parseInt(match[1], 10) : 0;
-      return { id, name: item.name, url: item.url };
-    });
-
-    allPokemonListCache = list;
-    return list;
-  } catch (err) {
-    console.warn('[PokeAPI] Could not fetch all Pokémon list from network, using stub list:', err);
-    const fallbackList = [];
-    for (let i = 1; i <= 1025; i++) {
-      fallbackList.push({
-        id: i,
-        name: `pokemon-${i}`,
-        url: `${POKEAPI_BASE_URL}/pokemon/${i}/`,
-      });
-    }
-    allPokemonListCache = fallbackList;
-    return fallbackList;
-  }
+  allPokemonListCache = (pokedexCatalog as [number, string][]).map(([id, name]) => ({
+    id,
+    name,
+    url: `${POKEAPI_BASE_URL}/pokemon/${id}/`,
+  }));
+  return allPokemonListCache;
 }
 
 /**
@@ -154,6 +184,20 @@ export async function fetchSpeciesLore(id: number): Promise<{
     return speciesCache.get(id)!;
   }
 
+  const persisted = loadPersistentDetailCache()[String(id)];
+  if (persisted && persisted.flavorText) {
+    const hydratedLore = {
+      flavorText: persisted.flavorText,
+      genus: persisted.genus || 'Pokémon Species',
+      generation: getGenerationFromId(id),
+      isLegendary: persisted.isLegendary,
+      isMythical: persisted.isMythical,
+      evolutionChainUrl: persisted.evolutionChainUrl,
+    };
+    speciesCache.set(id, hydratedLore);
+    return hydratedLore;
+  }
+
   try {
     const res = await fetch(`${POKEAPI_BASE_URL}/pokemon-species/${id}/`);
     if (!res.ok) {
@@ -194,9 +238,28 @@ export async function fetchSpeciesLore(id: number): Promise<{
 }
 
 /**
- * Fetches complete unified Pokémon representation by merging `/pokemon` and `/pokemon-species`.
+ * Fetches complete unified Pokémon representation by merging `/pokemon` and `/pokemon-species`,
+ * backed by a persistent localStorage cache so each species is fetched on demand at most once.
  */
 export async function fetchCompletePokemon(idOrName: number | string): Promise<Pokemon | null> {
+  if (typeof idOrName === 'number' && idOrName >= 1 && idOrName <= 1025) {
+    const persisted = loadPersistentDetailCache()[String(idOrName)];
+    if (persisted && persisted.abilities.length > 0) {
+      const baseFromCatalog = createPokemonStub(idOrName);
+      const complete: Pokemon = {
+        ...baseFromCatalog,
+        abilities: persisted.abilities,
+        flavorText: persisted.flavorText || baseFromCatalog.flavorText,
+        genus: persisted.genus || baseFromCatalog.genus,
+        isLegendary: persisted.isLegendary ?? baseFromCatalog.isLegendary,
+        isMythical: persisted.isMythical ?? baseFromCatalog.isMythical,
+      };
+      pokemonCache.set(complete.id, complete);
+      pokemonCache.set(complete.name, complete);
+      return complete;
+    }
+  }
+
   const base = await fetchPokemon(idOrName);
   if (!base) return null;
 
@@ -212,6 +275,16 @@ export async function fetchCompletePokemon(idOrName: number | string): Promise<P
 
     pokemonCache.set(base.id, complete);
     pokemonCache.set(base.name, complete);
+    if (complete.abilities.length > 0) {
+      savePersistentDetail(complete.id, {
+        abilities: complete.abilities,
+        flavorText: complete.flavorText,
+        genus: complete.genus,
+        isLegendary: complete.isLegendary,
+        isMythical: complete.isMythical,
+        evolutionChainUrl: lore.evolutionChainUrl,
+      });
+    }
     return complete;
   } catch {
     return base;

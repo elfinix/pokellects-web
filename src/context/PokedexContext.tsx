@@ -11,7 +11,6 @@ import {
 } from '../services/pokemonIndex';
 import {
   GENERATION_TOTALS,
-  fetchAllPokemonList,
   fetchPokemon,
   getGenerationFromId,
 } from '../services/pokeapi';
@@ -142,37 +141,6 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const unlockedSet = useMemo(() => new Set(unlockedIds), [unlockedIds]);
-
-  // Initial load: Fetch the list of all 1,025 Pokémon names from PokeAPI v2
-  useEffect(() => {
-    fetchAllPokemonList().then(() => {
-      setAllPokemonList(getAllKnownPokemon());
-    });
-  }, []);
-
-  // Hydrate full Pokémon details from PokeAPI v2 for all unlocked Pokémon
-  useEffect(() => {
-    if (unlockedIds.length > 0) {
-      let mounted = true;
-      const promises = unlockedIds.map(async (id) => {
-        const existing = getPokemonById(id);
-        if (!existing || existing.abilities.length === 0) {
-          return getPokemonByIdAsync(id);
-        }
-        return existing;
-      });
-
-      Promise.all(promises).then(() => {
-        if (mounted) {
-          setAllPokemonList(getAllKnownPokemon());
-        }
-      });
-
-      return () => {
-        mounted = false;
-      };
-    }
-  }, [unlockedIds]);
 
   const isPokemonUnlocked = useCallback(
     (id: number) => unlockedSet.has(id),

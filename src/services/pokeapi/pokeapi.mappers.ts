@@ -1,5 +1,10 @@
-import { Pokemon } from '@/types/pokemon';
-import { SPECIAL_DISPLAY_NAMES } from './pokeapi.constants';
+import { Pokemon, PokemonType } from '@/types/pokemon';
+import pokedexCatalog from '../data/pokedexCatalog.json';
+import { BASE_STAT_ORDER, SPECIAL_DISPLAY_NAMES } from './pokeapi.constants';
+
+type CatalogTuple = [number, string, PokemonType[], number, number, number[]];
+const CATALOG_ROWS = pokedexCatalog as CatalogTuple[];
+const CATALOG_BY_ID = new Map<number, CatalogTuple>(CATALOG_ROWS.map((row) => [row[0], row]));
 
 /**
  * Calculates generation number (1 - 9) based on National Dex ID.
@@ -89,47 +94,48 @@ export function generateAliases(slug: string, displayName: string): string[] {
 }
 
 /**
- * Creates a lightweight stub Pokémon for fast rendering and skeleton placeholders.
+ * Creates a Pokémon record from the bundled static catalog (or a fallback stub).
+ * Contains real canonical names, types, biometrics, and base stats with zero network calls;
+ * rich fields (abilities, flavorText, genus, evolution chain) are hydrated on demand.
  */
 export function createPokemonStub(id: number, name?: string): Pokemon {
-  const slug = name || `pokemon-${id}`;
+  const row = CATALOG_BY_ID.get(id);
+  const slug = name || row?.[1] || `pokemon-${id}`;
   const displayName = formatDisplayName(slug);
+  const generation = getGenerationFromId(id);
+  const types: PokemonType[] = row?.[2]?.length ? row[2] : ['normal'];
+  const height = row?.[3] ?? 10;
+  const weight = row?.[4] ?? 100;
+  const statValues = row?.[5];
+
   return {
     id,
     name: slug,
     displayName,
     aliases: generateAliases(slug, displayName),
-    generation: getGenerationFromId(id),
-    types: ['normal'],
+    generation,
+    types,
     spriteUrl: getOfficialArtworkUrl(id),
     shinySpriteUrl: getShinyArtworkUrl(id),
     frontDefaultUrl: getFrontDefaultSpriteUrl(id),
     cryUrl: getCryAudioUrl(id),
-    height: 10,
-    weight: 100,
-    genus: 'Pokémon Species',
-    flavorText: `A Pokémon discovered in Generation ${getGenerationFromId(id)}.`,
-    stats: [
-      { name: 'hp', baseStat: 50 },
-      { name: 'attack', baseStat: 50 },
-      { name: 'defense', baseStat: 50 },
-      { name: 'special-attack', baseStat: 50 },
-      { name: 'special-defense', baseStat: 50 },
-      { name: 'speed', baseStat: 50 },
-    ],
+    height,
+    weight,
+    genus: `${types[0]} Pokémon`,
+    flavorText: `A ${types.join('/')} type Pokémon discovered in Generation ${generation}.`,
+    stats: BASE_STAT_ORDER.map((statName, idx) => ({
+      name: statName,
+      baseStat: statValues?.[idx] ?? 50,
+    })),
     abilities: [],
   };
 }
 
 /**
- * Generates the full 1,025 Pokémon stub catalogue.
+ * Generates the full 1,025 Pokémon catalogue from the bundled static dataset.
  */
 export function generateInitialDexStubs(): Pokemon[] {
-  const stubs: Pokemon[] = [];
-  for (let i = 1; i <= 1025; i++) {
-    stubs.push(createPokemonStub(i));
-  }
-  return stubs;
+  return CATALOG_ROWS.map((row) => createPokemonStub(row[0], row[1]));
 }
 
 const SPECIAL_TRIGGER_LABELS: Record<string, string> = {

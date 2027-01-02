@@ -41,6 +41,8 @@ export const PROFILE_COPY = {
     genPrefix: 'Gen ',
     registeredSuffix: ' registered',
     totalLabelSuffix: ' total',
+    masteredBadge: 'Mastered',
+    allCompleteBadge: 'League Master',
   },
 } as const;
 
@@ -67,6 +69,16 @@ export interface ProfileRegionConfig {
   accentHex: string;
   iconBg: string;
 }
+
+export const REGIONAL_FIZZ_BUBBLES = [
+  { left: '14%', size: 5, duration: '3.2s', delay: '0s', drift: '4px' },
+  { left: '26%', size: 7, duration: '4.1s', delay: '0.9s', drift: '-5px' },
+  { left: '41%', size: 4, duration: '2.9s', delay: '1.6s', drift: '3px' },
+  { left: '56%', size: 6, duration: '3.8s', delay: '0.4s', drift: '-4px' },
+  { left: '70%', size: 5, duration: '3.4s', delay: '2.1s', drift: '5px' },
+  { left: '82%', size: 8, duration: '4.5s', delay: '1.2s', drift: '-6px' },
+  { left: '90%', size: 4, duration: '3.0s', delay: '2.6s', drift: '3px' },
+] as const;
 
 export const PROFILE_REGIONS: ProfileRegionConfig[] = [
   { id: 'kanto', name: 'Kanto', gen: 1, badgeRange: '#001–#151', accentHex: '#10b981', iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60' },

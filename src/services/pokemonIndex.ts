@@ -70,23 +70,6 @@ export const TOTAL_POKEMON_COUNT = ALL_KNOWN_POKEMON.length;
 export const TOTAL_REGIONS_COUNT = REGION_METADATA.length;
 export const TOTAL_TYPES_COUNT = ALL_POKEMON_TYPES.length;
 
-// Asynchronously fetch canonical names from PokeAPI v2 to refine stubs
-fetchAllPokemonList().then((list) => {
-  list.forEach((item) => {
-    const existing = dynamicRegistry.get(item.id);
-    if (existing) {
-      existing.name = item.name;
-      existing.displayName = formatDisplayName(item.name);
-      existing.aliases = generateAliases(item.name, existing.displayName);
-      ALL_KNOWN_POKEMON_MAP[item.id] = existing;
-    } else {
-      const stub = createPokemonStub(item.id, item.name);
-      dynamicRegistry.set(item.id, stub);
-      ALL_KNOWN_POKEMON_MAP[item.id] = stub;
-    }
-  });
-});
-
 /**
  * Normalizes user input for robust comparison:
  * - Lowercases and trims

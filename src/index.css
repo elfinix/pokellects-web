@@ -278,3 +278,27 @@ html.dark .glass-card:hover {
 .animate-liquid-wave-v2 {
   animation: liquid-wave-v2 6.5s linear infinite;
 }
+
+/* Rising effervescent fizz bubbles for 100% mastered regional cards */
+@keyframes region-fizz-rise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--fizz-drift, 4px), -108px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-region-fizz {
+  animation: region-fizz-rise var(--fizz-duration, 3.6s) ease-in infinite;
+  animation-delay: var(--fizz-delay, 0s);
+  will-change: transform, opacity;
+}
