@@ -1,7 +1,8 @@
 import React from 'react';
 import { BookOpen, Gamepad2 } from 'lucide-react';
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ADMIN_DASHBOARD_STYLES } from '../admin-dashboard.styles';
+import { ADMIN_DASHBOARD_COPY } from '../AdminDashboard.constants';
+import { ADMIN_DASHBOARD_STYLES } from '../AdminDashboard.styles';
 
 interface RegionalCompletionPoint {
   generation: number;
@@ -39,10 +40,10 @@ export const PlatformHealthRow: React.FC<PlatformHealthRowProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Regional Completion</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">{ADMIN_DASHBOARD_COPY.health.regionalHeading}</h2>
           </div>
           <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
-            unique species across all trainers
+            {ADMIN_DASHBOARD_COPY.health.regionalSubtitle}
           </span>
         </div>
 
@@ -72,7 +73,7 @@ export const PlatformHealthRow: React.FC<PlatformHealthRowProps> = ({
                 contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }}
                 formatter={(value, _name, item) => [
                   `${value}% (${item.payload.collected}/${item.payload.total})`,
-                  'Completion',
+                  ADMIN_DASHBOARD_COPY.health.completionTooltipLabel,
                 ]}
               />
               <Bar dataKey="percent" radius={[6, 6, 0, 0]} maxBarSize={34}>
@@ -89,10 +90,10 @@ export const PlatformHealthRow: React.FC<PlatformHealthRowProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Gamepad2 className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Minigames Health</h2>
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">{ADMIN_DASHBOARD_COPY.health.minigamesHeading}</h2>
           </div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            {sessionCount} sessions
+            {sessionCount}{ADMIN_DASHBOARD_COPY.health.sessionsSuffix}
           </span>
         </div>
 
@@ -109,12 +110,12 @@ export const PlatformHealthRow: React.FC<PlatformHealthRowProps> = ({
                     game.enabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
                   }`}
                 >
-                  {game.enabled ? 'Active' : 'Off'}
+                  {game.enabled ? ADMIN_DASHBOARD_COPY.health.statusActive : ADMIN_DASHBOARD_COPY.health.statusOff}
                 </span>
               </div>
               <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
                 <span>
-                  {game.wins}/{game.totalPlayed} wins
+                  {game.wins}/{game.totalPlayed}{ADMIN_DASHBOARD_COPY.health.winsSuffix}
                 </span>
                 <span className="font-bold">{game.winRate}%</span>
               </div>

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AtSign, Lock, Eye, EyeOff, ArrowRight, AlertCircle, UserRound } from 'lucide-react';
-import { LOGIN_STYLES } from '../login.styles';
+import { LOGIN_COPY } from '../Login.constants';
+import { LOGIN_STYLES } from '../Login.styles';
 
 interface LoginFormProps {
   mode: 'signIn' | 'signUp';
@@ -55,26 +56,26 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         {mode === 'signUp' && (
           <>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Trainer name</label>
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{LOGIN_COPY.form.trainerNameLabel}</label>
               <div className="relative rounded-2xl">
                 <UserRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  placeholder="e.g. Misty"
+                  placeholder={LOGIN_COPY.form.trainerNamePlaceholder}
                   autoComplete="given-name"
                   className={LOGIN_STYLES.inputBase}
                 />
               </div>
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Username</label>
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{LOGIN_COPY.form.usernameLabel}</label>
               <div className="relative rounded-2xl">
                 <UserRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="misty_waterflower"
+                  placeholder={LOGIN_COPY.form.signUpUsernamePlaceholder}
                   autoComplete="username"
                   className={LOGIN_STYLES.inputBase}
                 />
@@ -85,7 +86,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
         {mode === 'signIn' && (
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Username</label>
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{LOGIN_COPY.form.usernameLabel}</label>
             <div className={`relative rounded-2xl transition-all duration-200 ${focusedField === 'id' ? 'ring-2 ring-rose-500/20' : ''}`}>
               <AtSign
                 className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors ${
@@ -98,7 +99,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                 onChange={(e) => setIdentifier(e.target.value)}
                 onFocus={() => setFocusedField('id')}
                 onBlur={() => setFocusedField(null)}
-                placeholder="Enter your username"
+                placeholder={LOGIN_COPY.form.signInUsernamePlaceholder}
                 autoComplete="username"
                 className={LOGIN_STYLES.inputBase}
               />
@@ -107,7 +108,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         )}
 
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Password</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{LOGIN_COPY.form.passwordLabel}</label>
           <div className={`relative rounded-2xl transition-all duration-200 ${focusedField === 'pass' ? 'ring-2 ring-rose-500/20' : ''}`}>
             <Lock
               className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors ${
@@ -120,7 +121,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
               onChange={(e) => setPassword(e.target.value)}
               onFocus={() => setFocusedField('pass')}
               onBlur={() => setFocusedField(null)}
-              placeholder="Enter your password"
+              placeholder={LOGIN_COPY.form.passwordPlaceholder}
               autoComplete={mode === 'signUp' ? 'new-password' : 'current-password'}
               className="w-full pl-10 pr-10 py-2.5 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/80 text-slate-900 dark:text-white text-sm focus:outline-hidden focus:border-rose-400 focus:bg-white dark:focus:bg-slate-800 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-2xs"
             />
@@ -128,8 +129,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer transition-colors"
-              title={showPassword ? 'Hide password' : 'Show password'}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              title={showPassword ? LOGIN_COPY.form.hidePassword : LOGIN_COPY.form.showPassword}
+              aria-label={showPassword ? LOGIN_COPY.form.hidePassword : LOGIN_COPY.form.showPassword}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -144,7 +145,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         >
           <div className="absolute inset-0 w-1/2 h-full bg-white/15 skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-700 ease-out pointer-events-none" />
           <span className="relative z-10">
-            {isSubmitting ? (mode === 'signUp' ? 'Creating account...' : 'Signing in...') : mode === 'signUp' ? 'Create Account' : 'Sign In'}
+            {isSubmitting
+              ? mode === 'signUp'
+                ? LOGIN_COPY.form.creatingAccount
+                : LOGIN_COPY.form.signingIn
+              : mode === 'signUp'
+                ? LOGIN_COPY.form.createAccountButton
+                : LOGIN_COPY.form.signInButton}
           </span>
           <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
         </motion.button>

@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Code2, ExternalLink, Mail } from 'lucide-react';
 import { TOTAL_POKEMON_COUNT } from '@/services/pokemonIndex';
-import { DEVELOPER_CONTACT_EMAIL } from '../landing.constants';
-import { LANDING_STYLES } from '../landing.styles';
+import { DEVELOPER_CONTACT_EMAIL, DEVELOPER_GITHUB_URL, LANDING_COPY } from '../Landing.constants';
+import { LANDING_STYLES } from '../Landing.styles';
 import { BadgeItem, GithubIcon, KANTO_BADGES } from './BadgesData';
 
 export const DeveloperSection: React.FC = () => {
@@ -25,13 +25,13 @@ export const DeveloperSection: React.FC = () => {
         >
           <div className={LANDING_STYLES.sectionHeaderBadge}>
             <Code2 className="w-3.5 h-3.5 text-red-500" />
-            <span>Behind the Project</span>
+            <span>{LANDING_COPY.developer.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
-            Meet the Developer
+            {LANDING_COPY.developer.title}
           </h2>
           <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base max-w-md mx-auto">
-            Crafted out of genuine Pokémon fandom and keyboard-driven ergonomics.
+            {LANDING_COPY.developer.subtitle}
           </p>
         </motion.div>
 
@@ -70,16 +70,16 @@ export const DeveloperSection: React.FC = () => {
                     <div className="w-1 sm:w-1.5 h-1 sm:h-1.5 rounded-full bg-white z-10" />
                   </div>
                   <span className="font-display font-extrabold tracking-wider text-xs sm:text-sm">
-                    TRAINER CARD
+                    {LANDING_COPY.developer.cardTitle}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2 bg-black/25 backdrop-blur-xs px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg border border-white/20 shadow-xs">
                   <span className="text-[11px] sm:text-xs font-mono font-bold tracking-wider text-white">
-                    IDNo. 091326
+                    {LANDING_COPY.developer.idNumber}
                   </span>
                   <span className="text-amber-300 drop-shadow-xs font-bold text-[11px] sm:text-xs tracking-tight">
-                    ★★★★★
+                    {LANDING_COPY.developer.stars}
                   </span>
                 </div>
               </div>
@@ -91,11 +91,11 @@ export const DeveloperSection: React.FC = () => {
                       <div className="w-full h-full rounded-lg sm:rounded-xl bg-gradient-to-b from-sky-50 to-blue-50/60 dark:from-sky-950/30 dark:to-blue-950/20 flex flex-col items-center justify-center relative">
                         <img
                           src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png"
-                          alt="Partner Lucario"
+                          alt={LANDING_COPY.developer.partnerAlt}
                           className="w-16 h-16 sm:w-18 sm:h-18 object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-300"
                         />
                         <span className="absolute bottom-0.5 px-1 py-0.5 rounded text-[8px] sm:text-[9px] font-mono font-bold bg-slate-900/80 dark:bg-black/80 text-white leading-none">
-                          #448
+                          {LANDING_COPY.developer.partnerNumber}
                         </span>
                       </div>
                     </div>
@@ -105,25 +105,25 @@ export const DeveloperSection: React.FC = () => {
                     <div>
                       <div className="flex flex-row items-center justify-center sm:justify-start gap-2">
                         <h3 className="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white tracking-tight">
-                          Elfinix
+                          {LANDING_COPY.developer.name}
                         </h3>
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900/60">
-                          Pokellects Creator
+                          {LANDING_COPY.developer.roleBadge}
                         </span>
                       </div>
                       <p className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
-                        Software & Pokémon Hobbyist
+                        {LANDING_COPY.developer.tagline}
                       </p>
                     </div>
 
                     <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic bg-slate-50/80 dark:bg-slate-950/80 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
-                      "A Pokédex companion should remember every victory."
+                      {LANDING_COPY.developer.quote}
                     </p>
 
                     <div className="flex items-center justify-center sm:justify-start text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mono">
-                      <span className="text-slate-400 dark:text-slate-500">NATIONAL POKÉDEX:</span>
+                      <span className="text-slate-400 dark:text-slate-500">{LANDING_COPY.developer.dexLabel}</span>
                       <span className="font-bold text-slate-800 dark:text-slate-200 ml-1.5">
-                        {TOTAL_POKEMON_COUNT.toLocaleString()} SPECIES
+                        {TOTAL_POKEMON_COUNT.toLocaleString()}{LANDING_COPY.developer.speciesSuffix}
                       </span>
                     </div>
                   </div>
@@ -132,7 +132,7 @@ export const DeveloperSection: React.FC = () => {
                 <div className="space-y-2.5 pt-1">
                   <div className="flex items-center justify-between text-[11px] sm:text-xs">
                     <span className="font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1.5">
-                      <span>Mastery Badges</span>
+                      <span>{LANDING_COPY.developer.badgesHeading}</span>
                       <span className="text-amber-500">🏆</span>
                     </span>
                   </div>
@@ -176,7 +176,7 @@ export const DeveloperSection: React.FC = () => {
                         </motion.div>
                       ) : (
                         <span className="text-[10px] sm:text-xs text-slate-400 dark:text-slate-500 font-mono">
-                          Hover badges to view creative mastery titles
+                          {LANDING_COPY.developer.badgesHint}
                         </span>
                       )}
                     </AnimatePresence>
@@ -186,13 +186,13 @@ export const DeveloperSection: React.FC = () => {
                 <div className="pt-2 sm:pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
                   <div className="flex items-center gap-2">
                     <a
-                      href="https://github.com/elfinix"
+                      href={DEVELOPER_GITHUB_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-slate-700 font-semibold text-xs transition-all shadow-2xs cursor-pointer"
                     >
                       <GithubIcon className="w-3.5 h-3.5" />
-                      <span>GitHub</span>
+                      <span>{LANDING_COPY.developer.githubLabel}</span>
                       <ExternalLink className="w-3 h-3 text-slate-400" />
                     </a>
                     <a
@@ -200,13 +200,13 @@ export const DeveloperSection: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white font-semibold text-xs transition-all shadow-2xs cursor-pointer"
                     >
                       <Mail className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                      <span>Contact Me</span>
+                      <span>{LANDING_COPY.developer.contactLabel}</span>
                     </a>
                   </div>
 
                   <div className="text-[10px] sm:text-[11px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-full flex items-center gap-1 font-semibold">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>League Certified</span>
+                    <span>{LANDING_COPY.developer.certifiedBadge}</span>
                   </div>
                 </div>
               </div>

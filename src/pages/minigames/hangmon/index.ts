@@ -1,2 +1,1 @@
-export { Hangmon, default } from './hangmon';
-
+export { Hangmon, default } from './Hangmon';

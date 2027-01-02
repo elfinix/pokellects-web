@@ -5,7 +5,8 @@ import {
   HANGMON_DEMO_ALPHABET,
   HANGMON_DEMO_LETTERS,
   IDENTICRY_FREQUENCY_BARS,
-} from '../landing.constants';
+  LANDING_COPY,
+} from '../Landing.constants';
 
 export type ArenaPreviewMode = 'silhouette' | 'hangmon' | 'identicry' | 'biologist';
 
@@ -51,15 +52,15 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
             </div>
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
-                01 · Visual Recognition
+                {LANDING_COPY.arenaCards.silhouette.tag}
               </span>
               <h3 className="text-base sm:text-lg font-bold font-display text-slate-900 dark:text-white tracking-tight">
-                Who's That Pokémon?
+                {LANDING_COPY.arenaCards.silhouette.title}
               </h3>
             </div>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-purple-50 dark:bg-purple-950/60 border-purple-200 dark:border-purple-900/60 text-purple-800 dark:text-purple-300 shrink-0">
-            Untimed / Skip
+            {LANDING_COPY.arenaCards.silhouette.badge}
           </span>
         </div>
 
@@ -78,7 +79,7 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
             />
             <img
               src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
-              alt="Pikachu Silhouette"
+              alt={LANDING_COPY.arenaCards.silhouette.altHidden}
               className={`absolute w-20 h-20 sm:w-24 sm:h-24 object-contain select-none z-10 transition-all duration-500 ease-out ${
                 hoveredCard === 'silhouette'
                   ? 'opacity-0 scale-105'
@@ -89,7 +90,7 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
             />
             <img
               src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
-              alt="Pikachu"
+              alt={LANDING_COPY.arenaCards.silhouette.altRevealed}
               className={`relative w-20 h-20 sm:w-24 sm:h-24 object-contain select-none z-20 transition-all duration-500 ease-out drop-shadow-[0_8px_16px_rgba(168,85,247,0.35)] ${
                 hoveredCard === 'silhouette' ? 'opacity-100 scale-105' : 'opacity-0 scale-95 pointer-events-none'
               }`}
@@ -98,17 +99,19 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
 
           <div className="space-y-2 text-center sm:text-left flex-1">
             <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white transition-colors duration-300">
-              {hoveredCard === 'silhouette' ? '#025 Pikachu' : 'Shadow Silhouette Scan'}
+              {hoveredCard === 'silhouette'
+                ? LANDING_COPY.arenaCards.silhouette.revealedTitle
+                : LANDING_COPY.arenaCards.silhouette.hiddenTitle}
             </h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Identify species by their characteristic outline at your own pace with unlimited attempts.
+              {LANDING_COPY.arenaCards.silhouette.description}
             </p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-0.5">
               <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-900/60">
-                ⚡ Electric
+                {LANDING_COPY.arenaCards.silhouette.typeChip}
               </span>
               <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                Gen 1 · Kanto
+                {LANDING_COPY.arenaCards.silhouette.regionChip}
               </span>
             </div>
           </div>
@@ -116,9 +119,11 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
 
         <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs relative z-10">
           <span className="text-slate-400 dark:text-slate-500 font-medium">
-            {hoveredCard === 'silhouette' ? '✨ Revealed' : 'Tap or hover to preview'}
+            {hoveredCard === 'silhouette'
+              ? LANDING_COPY.arenaCards.silhouette.statusRevealed
+              : LANDING_COPY.arenaCards.silhouette.statusIdle}
           </span>
-          <span className="text-amber-700 dark:text-amber-400 font-semibold text-xs">+1 Guaranteed Entry</span>
+          <span className="text-amber-700 dark:text-amber-400 font-semibold text-xs">{LANDING_COPY.arenaCards.guaranteedEntry}</span>
         </div>
       </div>
 
@@ -145,23 +150,25 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
             </div>
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
-                02 · Letter Deduction
+                {LANDING_COPY.arenaCards.hangmon.tag}
               </span>
               <h3 className="text-base sm:text-lg font-bold font-display text-slate-900 dark:text-white tracking-tight">
-                Hangmon
+                {LANDING_COPY.arenaCards.hangmon.title}
               </h3>
             </div>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-900/60 text-blue-800 dark:text-blue-300 shrink-0">
-            6 Strikes
+            {LANDING_COPY.arenaCards.hangmon.badge}
           </span>
         </div>
 
         <div className="my-auto py-3 relative z-10 space-y-3 text-center">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-500 dark:text-slate-400 font-medium">Clue: Flame Pokémon</span>
+            <span className="text-slate-500 dark:text-slate-400 font-medium">{LANDING_COPY.arenaCards.hangmon.clue}</span>
             <span className="font-semibold text-blue-600 dark:text-blue-400 font-mono text-[11px]">
-              {hoveredCard === 'hangmon' ? 'Charizard ✓' : '9-Letter Target'}
+              {hoveredCard === 'hangmon'
+                ? LANDING_COPY.arenaCards.hangmon.solvedLabel
+                : LANDING_COPY.arenaCards.hangmon.targetLabel}
             </span>
           </div>
 
@@ -203,9 +210,11 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
 
         <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs relative z-10">
           <span className="text-slate-400 dark:text-slate-500 font-medium">
-            {hoveredCard === 'hangmon' ? '✨ Deduced' : 'Tap or hover to preview'}
+            {hoveredCard === 'hangmon'
+              ? LANDING_COPY.arenaCards.hangmon.statusRevealed
+              : LANDING_COPY.arenaCards.hangmon.statusIdle}
           </span>
-          <span className="text-blue-700 dark:text-blue-400 font-semibold text-xs">+1 Guaranteed Entry</span>
+          <span className="text-blue-700 dark:text-blue-400 font-semibold text-xs">{LANDING_COPY.arenaCards.guaranteedEntry}</span>
         </div>
       </div>
 
@@ -232,15 +241,15 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
             </div>
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
-                03 · Acoustic Memory
+                {LANDING_COPY.arenaCards.identicry.tag}
               </span>
               <h3 className="text-base sm:text-lg font-bold font-display text-slate-900 dark:text-white tracking-tight">
-                Identicry
+                {LANDING_COPY.arenaCards.identicry.title}
               </h3>
             </div>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900/60 text-amber-800 dark:text-amber-300 shrink-0">
-            Audio Cry
+            {LANDING_COPY.arenaCards.identicry.badge}
           </span>
         </div>
 
@@ -249,10 +258,12 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
             <div className="flex items-center justify-between text-xs">
               <span className="text-slate-600 dark:text-slate-300 font-semibold flex items-center gap-1.5 text-[11px]">
                 <Volume2 className={`w-3.5 h-3.5 ${isPlayingCry ? 'text-amber-500 animate-pulse' : 'text-slate-400'}`} />
-                <span>Cry Frequency Profile</span>
+                <span>{LANDING_COPY.arenaCards.identicry.profileLabel}</span>
               </span>
               <span className="text-amber-600 dark:text-amber-400 font-semibold text-[11px]">
-                {isPlayingCry ? 'Playing Cry...' : 'Unlimited Replay (R)'}
+                {isPlayingCry
+                  ? LANDING_COPY.arenaCards.identicry.playingLabel
+                  : LANDING_COPY.arenaCards.identicry.replayLabel}
               </span>
             </div>
 
@@ -277,18 +288,22 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
           </div>
 
           <div className="flex items-center justify-between gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-mono">Clues: Gen 1 · Ghost / Poison</span>
+            <span className="text-[11px] font-mono">{LANDING_COPY.arenaCards.identicry.cluesLabel}</span>
             <span className="font-bold text-amber-700 dark:text-amber-400 text-[11px] font-mono">
-              {hoveredCard === 'identicry' ? '→ Gengar ✓' : 'Type name to solve'}
+              {hoveredCard === 'identicry'
+                ? LANDING_COPY.arenaCards.identicry.solvedLabel
+                : LANDING_COPY.arenaCards.identicry.idlePrompt}
             </span>
           </div>
         </div>
 
         <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs relative z-10">
           <span className="text-slate-400 dark:text-slate-500 font-medium">
-            {hoveredCard === 'identicry' ? '🔊 Cry playing' : 'Tap or hover to play cry'}
+            {hoveredCard === 'identicry'
+              ? LANDING_COPY.arenaCards.identicry.statusPlaying
+              : LANDING_COPY.arenaCards.identicry.statusIdle}
           </span>
-          <span className="text-amber-700 dark:text-amber-400 font-semibold text-xs">+1 Guaranteed Entry</span>
+          <span className="text-amber-700 dark:text-amber-400 font-semibold text-xs">{LANDING_COPY.arenaCards.guaranteedEntry}</span>
         </div>
       </div>
 
@@ -315,15 +330,15 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
             </div>
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
-                04 · Field Literature
+                {LANDING_COPY.arenaCards.biologist.tag}
               </span>
               <h3 className="text-base sm:text-lg font-bold font-display text-slate-900 dark:text-white tracking-tight">
-                Biolo-gist
+                {LANDING_COPY.arenaCards.biologist.title}
               </h3>
             </div>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full border bg-teal-50 dark:bg-teal-950/60 border-teal-200 dark:border-teal-900/60 text-teal-800 dark:text-teal-300 shrink-0">
-            Bulbapedia
+            {LANDING_COPY.arenaCards.biologist.badge}
           </span>
         </div>
 
@@ -332,9 +347,9 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
             <div className="flex items-center justify-between text-[10px] text-teal-700 dark:text-teal-400 font-bold uppercase tracking-wider">
               <span className="flex items-center gap-1">
                 <Lock className="w-3 h-3" />
-                <span>Redacted Species Log</span>
+                <span>{LANDING_COPY.arenaCards.biologist.logLabel}</span>
               </span>
-              <span className="font-mono text-slate-400">Bulbapedia</span>
+              <span className="font-mono text-slate-400">{LANDING_COPY.arenaCards.biologist.sourceLabel}</span>
             </div>
             <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed line-clamp-3">
               <span
@@ -344,25 +359,29 @@ export const ArenaGameCards: React.FC<ArenaGameCardsProps> = ({
                     : 'bg-teal-900 dark:bg-teal-950 text-teal-900 dark:text-teal-950 select-none'
                 }`}
               >
-                {hoveredCard === 'biologist' ? 'Lucario' : '▢▢▢▢▢'}
+                {hoveredCard === 'biologist'
+                  ? LANDING_COPY.arenaCards.biologist.revealedName
+                  : LANDING_COPY.arenaCards.biologist.maskedPlaceholder}
               </span>{' '}
-              is a bipedal, canine Pokémon with fur that is predominantly blue and black...
+              {LANDING_COPY.arenaCards.biologist.excerptRemainder}
             </p>
             <div className="flex items-center gap-1.5 pt-0.5">
               <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                Gen 4
+                {LANDING_COPY.arenaCards.biologist.genChip}
               </span>
-              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500 text-white">Fighting</span>
-              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-600 text-white">Steel</span>
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500 text-white">{LANDING_COPY.arenaCards.biologist.type1}</span>
+              <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-600 text-white">{LANDING_COPY.arenaCards.biologist.type2}</span>
             </div>
           </div>
         </div>
 
         <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs relative z-10">
           <span className="text-slate-400 dark:text-slate-500 font-medium">
-            {hoveredCard === 'biologist' ? '✨ Decoded' : 'Tap or hover to reveal'}
+            {hoveredCard === 'biologist'
+              ? LANDING_COPY.arenaCards.biologist.statusRevealed
+              : LANDING_COPY.arenaCards.biologist.statusIdle}
           </span>
-          <span className="text-teal-700 dark:text-teal-400 font-semibold text-xs">+1 Guaranteed Entry</span>
+          <span className="text-teal-700 dark:text-teal-400 font-semibold text-xs">{LANDING_COPY.arenaCards.guaranteedEntry}</span>
         </div>
       </div>
     </>

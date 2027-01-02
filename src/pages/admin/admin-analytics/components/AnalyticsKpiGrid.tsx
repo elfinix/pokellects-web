@@ -1,7 +1,7 @@
 import React from 'react';
 import { BookOpen, Gamepad2, Shield, TrendingUp } from 'lucide-react';
-import { KPI_TONE_CLASSES } from '../admin-analytics.constants';
-import { ADMIN_ANALYTICS_STYLES } from '../admin-analytics.styles';
+import { ADMIN_ANALYTICS_COPY, KPI_TONE_CLASSES } from '../AdminAnalytics.constants';
+import { ADMIN_ANALYTICS_STYLES } from '../AdminAnalytics.styles';
 import { AdminAnalyticsOverview } from '../utils/platformAnalytics';
 
 interface AnalyticsKpiGridProps {
@@ -10,10 +10,10 @@ interface AnalyticsKpiGridProps {
 
 export const AnalyticsKpiGrid: React.FC<AnalyticsKpiGridProps> = ({ overview }) => {
   const cards = [
-    { label: 'Active trainers', value: overview.trainers, detail: 'with a personal Pokédex', icon: Shield, tone: 'indigo' },
-    { label: 'Unique species', value: overview.uniqueSpecies, detail: 'found across all trainers', icon: BookOpen, tone: 'purple' },
-    { label: 'Minigame sessions', value: overview.sessions, detail: 'recorded game attempts', icon: Gamepad2, tone: 'amber' },
-    { label: 'Minigame win rate', value: `${overview.winRate}%`, detail: 'all games combined', icon: TrendingUp, tone: 'emerald' },
+    { label: ADMIN_ANALYTICS_COPY.kpi.activeTrainers, value: overview.trainers, detail: ADMIN_ANALYTICS_COPY.kpi.activeTrainersDetail, icon: Shield, tone: 'indigo' },
+    { label: ADMIN_ANALYTICS_COPY.kpi.uniqueSpecies, value: overview.uniqueSpecies, detail: ADMIN_ANALYTICS_COPY.kpi.uniqueSpeciesDetail, icon: BookOpen, tone: 'purple' },
+    { label: ADMIN_ANALYTICS_COPY.kpi.minigameSessions, value: overview.sessions, detail: ADMIN_ANALYTICS_COPY.kpi.minigameSessionsDetail, icon: Gamepad2, tone: 'amber' },
+    { label: ADMIN_ANALYTICS_COPY.kpi.minigameWinRate, value: `${overview.winRate}%`, detail: ADMIN_ANALYTICS_COPY.kpi.minigameWinRateDetail, icon: TrendingUp, tone: 'emerald' },
   ];
 
   return (

@@ -3,7 +3,8 @@ import { motion } from 'motion/react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Pokemon } from '@/types/pokemon';
 import { POKEMON_TYPE_THEMES } from '@/styles/theme';
-import { MINIGAMES_STYLES } from '../minigames.styles';
+import { MINIGAMES_COPY } from '../Minigames.constants';
+import { MINIGAMES_STYLES } from '../Minigames.styles';
 
 interface RevealedPokemonDockProps {
   pokemon: Pokemon;
@@ -61,7 +62,7 @@ export const RevealedPokemonDock: React.FC<RevealedPokemonDockProps> = ({
           className="flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors active:scale-95"
         >
           <BookOpen className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-          <span className="whitespace-nowrap">View Dex</span>
+          <span className="whitespace-nowrap">{MINIGAMES_COPY.revealedDock.viewDexButton}</span>
         </button>
 
         <button
@@ -69,7 +70,7 @@ export const RevealedPokemonDock: React.FC<RevealedPokemonDockProps> = ({
           onClick={onNextRound}
           className={`flex-1 sm:flex-initial justify-center px-5 py-2.5 rounded-xl text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 shadow-sm ${nextButtonClass}`}
         >
-          <span className="whitespace-nowrap">Next Pokémon</span>
+          <span className="whitespace-nowrap">{MINIGAMES_COPY.revealedDock.nextPokemonButton}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

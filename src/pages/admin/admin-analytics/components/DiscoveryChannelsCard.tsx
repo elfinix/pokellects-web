@@ -1,7 +1,8 @@
 import React from 'react';
 import { Compass } from 'lucide-react';
 import { DiscoveryChannelItem } from '../utils/platformAnalytics';
-import { ADMIN_ANALYTICS_STYLES } from '../admin-analytics.styles';
+import { ADMIN_ANALYTICS_COPY } from '../AdminAnalytics.constants';
+import { ADMIN_ANALYTICS_STYLES } from '../AdminAnalytics.styles';
 
 interface DiscoveryChannelsCardProps {
   totalEntries: number;
@@ -18,11 +19,11 @@ export const DiscoveryChannelsCard: React.FC<DiscoveryChannelsCardProps> = ({
         <div className="flex items-center gap-2">
           <Compass className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-            Registration Channel Distribution
+            {ADMIN_ANALYTICS_COPY.channels.heading}
           </h2>
         </div>
         <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
-          {totalEntries} total entries
+          {totalEntries}{ADMIN_ANALYTICS_COPY.channels.totalEntriesSuffix}
         </span>
       </div>
 

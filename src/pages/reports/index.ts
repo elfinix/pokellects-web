@@ -1,2 +1,1 @@
-export { default, ReportsPage } from './reports';
-
+export { default, ReportsPage } from './Reports';

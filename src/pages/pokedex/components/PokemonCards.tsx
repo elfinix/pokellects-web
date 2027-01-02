@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronRight, HelpCircle } from 'lucide-react';
 import { Pokemon } from '@/types/pokemon';
 import { POKEMON_TYPE_THEMES, TypeColorMeta } from '@/styles/theme';
+import { POKEDEX_COPY } from '../Pokedex.constants';
 
 export const PokemonCardSkeleton: React.FC = React.memo(() => (
   <div
@@ -35,7 +36,7 @@ export const UndiscoveredPokemonCard: React.FC<{ poke: Pokemon }> = React.memo((
         #{String(poke.id).padStart(4, '0')}
       </span>
       <span className="text-[9px] uppercase tracking-wider font-semibold text-slate-300 dark:text-slate-600">
-        Gen {poke.generation}
+        {POKEDEX_COPY.cards.genPrefix}{poke.generation}
       </span>
     </div>
 
@@ -46,9 +47,9 @@ export const UndiscoveredPokemonCard: React.FC<{ poke: Pokemon }> = React.memo((
     </div>
 
     <div className="w-full space-y-1">
-      <div className="text-sm font-black text-slate-400 dark:text-slate-500 font-display tracking-tight">???</div>
+      <div className="text-sm font-black text-slate-400 dark:text-slate-500 font-display tracking-tight">{POKEDEX_COPY.cards.unknownName}</div>
       <div className="inline-block px-2 py-0.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 text-[9px] font-semibold text-slate-400 dark:text-slate-500 tracking-wide">
-        Undiscovered
+        {POKEDEX_COPY.cards.undiscoveredLabel}
       </div>
     </div>
   </div>
@@ -85,7 +86,7 @@ export const RegisteredPokemonCard: React.FC<{
           #{String(poke.id).padStart(4, '0')}
         </span>
         <span className="text-[9px] uppercase tracking-wider font-semibold text-slate-400 dark:text-slate-500">
-          Gen {poke.generation}
+          {POKEDEX_COPY.cards.genPrefix}{poke.generation}
         </span>
       </div>
 
@@ -154,18 +155,18 @@ export const UndiscoveredPokemonRow: React.FC<{ poke: Pokemon }> = React.memo(({
         <HelpCircle className="w-4 h-4 text-slate-300 dark:text-slate-600" />
       </div>
       <div className="min-w-0">
-        <span className="text-xs sm:text-sm font-black text-slate-400 dark:text-slate-500 font-display block">???</span>
+        <span className="text-xs sm:text-sm font-black text-slate-400 dark:text-slate-500 font-display block">{POKEDEX_COPY.cards.unknownName}</span>
         <span className="text-[9px] uppercase font-semibold text-slate-400 dark:text-slate-600 sm:hidden block">
-          Gen {poke.generation}
+          {POKEDEX_COPY.cards.genPrefix}{poke.generation}
         </span>
       </div>
     </div>
     <div className="flex items-center gap-2 sm:gap-3 shrink-0">
       <span className="px-2 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800/90 text-[9px] font-semibold text-slate-400 dark:text-slate-500">
-        Undiscovered
+        {POKEDEX_COPY.cards.undiscoveredLabel}
       </span>
       <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-slate-100/60 dark:bg-slate-800/60 text-[10px] font-mono font-semibold text-slate-400 dark:text-slate-600">
-        Gen {poke.generation}
+        {POKEDEX_COPY.cards.genPrefix}{poke.generation}
       </span>
     </div>
   </div>
@@ -217,7 +218,7 @@ export const RegisteredPokemonRow: React.FC<{
             {poke.displayName}
           </span>
           <span className="text-[9px] uppercase font-semibold text-slate-400 dark:text-slate-500 sm:hidden block">
-            Gen {poke.generation}
+            {POKEDEX_COPY.cards.genPrefix}{poke.generation}
           </span>
         </div>
       </div>
@@ -235,7 +236,7 @@ export const RegisteredPokemonRow: React.FC<{
           ))}
         </div>
         <span className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">
-          Gen {poke.generation}
+          {POKEDEX_COPY.cards.genPrefix}{poke.generation}
         </span>
         <ChevronRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-slate-600 dark:group-hover:text-slate-300 group-hover:translate-x-0.5 transition-all" />
       </div>

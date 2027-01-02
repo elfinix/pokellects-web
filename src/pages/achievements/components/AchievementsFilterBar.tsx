@@ -1,7 +1,7 @@
 import React from 'react';
 import { Search } from 'lucide-react';
-import { ACHIEVEMENT_FILTER_TABS, AchievementFilter } from '../achievements.constants';
-import { ACHIEVEMENTS_STYLES } from '../achievements.styles';
+import { ACHIEVEMENT_FILTER_TABS, ACHIEVEMENTS_COPY, AchievementFilter } from '../Achievements.constants';
+import { ACHIEVEMENTS_STYLES } from '../Achievements.styles';
 
 interface AchievementsFilterBarProps {
   search: string;
@@ -24,7 +24,7 @@ export const AchievementsFilterBar: React.FC<AchievementsFilterBarProps> = ({
           type="text"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search achievements..."
+          placeholder={ACHIEVEMENTS_COPY.filterBar.searchPlaceholder}
           className={ACHIEVEMENTS_STYLES.searchInput}
         />
       </div>

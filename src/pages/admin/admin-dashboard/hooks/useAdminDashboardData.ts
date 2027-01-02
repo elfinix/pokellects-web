@@ -3,7 +3,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useDatabaseVersion } from '@/hooks/useDatabaseVersion';
 import { REGION_METADATA } from '@/services/pokemonIndex';
 import storageService from '@/services/storageService';
-import { buildAdminGameSeries } from '../admin-dashboard.constants';
+import { buildAdminGameSeries } from '../AdminDashboard.constants';
 
 export const useAdminDashboardData = () => {
   const { currentUser, availableUsers } = useAuth();

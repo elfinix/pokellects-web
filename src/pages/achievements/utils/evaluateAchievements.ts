@@ -11,7 +11,7 @@ import {
   TYPE_ACHIEVEMENT_SPECS,
   TYPE_SPECIES_TOTALS,
   buildTypeMilestones,
-} from '../achievements.constants';
+} from '../Achievements.constants';
 
 export interface GameWinsMap {
   wtp: number;

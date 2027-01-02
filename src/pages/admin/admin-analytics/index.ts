@@ -1,2 +1,1 @@
-export { default, AdminAnalyticsPage } from './admin-analytics';
-
+export { AdminAnalyticsPage, default } from './AdminAnalytics';

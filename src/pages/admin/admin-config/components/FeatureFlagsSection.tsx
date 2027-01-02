@@ -1,8 +1,8 @@
 import React from 'react';
 import { Flag } from 'lucide-react';
 import { FeatureFlags } from '@/types/game';
-import { FEATURE_FLAG_ITEMS } from '../admin-config.constants';
-import { ADMIN_CONFIG_STYLES } from '../admin-config.styles';
+import { ADMIN_CONFIG_COPY, FEATURE_FLAG_ITEMS } from '../AdminConfig.constants';
+import { ADMIN_CONFIG_STYLES } from '../AdminConfig.styles';
 
 interface FeatureFlagsSectionProps {
   flags: FeatureFlags;
@@ -14,7 +14,7 @@ export const FeatureFlagsSection: React.FC<FeatureFlagsSectionProps> = ({ flags,
     <div className={ADMIN_CONFIG_STYLES.sectionCard}>
       <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
         <Flag className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-        <h2 className="text-base font-bold">Runtime Feature Flags</h2>
+        <h2 className="text-base font-bold">{ADMIN_CONFIG_COPY.featureFlagsSection.heading}</h2>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">

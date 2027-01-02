@@ -3,8 +3,8 @@ import { Check, Save, Search, UserCog } from 'lucide-react';
 import { Pokemon, PokemonType } from '@/types/pokemon';
 import { POKEMON_TYPE_THEMES } from '@/styles/theme';
 import { RegionIcon, SelectDropdown } from '@/shared/components';
-import { REGION_SELECT_OPTIONS } from '../profile.constants';
-import { PROFILE_STYLES } from '../profile.styles';
+import { PROFILE_COPY, REGION_SELECT_OPTIONS } from '../Profile.constants';
+import { PROFILE_STYLES } from '../Profile.styles';
 
 interface EditProfileFormProps {
   firstName: string;
@@ -66,29 +66,29 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
       <div>
         <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <UserCog className="w-4 h-4 text-red-600 dark:text-red-400" />
-          <span>Edit Trainer Information</span>
+          <span>{PROFILE_COPY.editForm.heading}</span>
         </h3>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          Update your public trainer card details, featured partner, and preference affinities.
+          {PROFILE_COPY.editForm.subtitle}
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">First Name</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{PROFILE_COPY.editForm.firstNameLabel}</label>
           <input type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} className={PROFILE_STYLES.input} required />
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Last Name</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{PROFILE_COPY.editForm.lastNameLabel}</label>
           <input type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} className={PROFILE_STYLES.input} />
         </div>
 
         <div className="space-y-1.5 sm:col-span-2 relative" ref={partnerInputRef}>
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
-            <span>Lead Partner Pokémon</span>
+            <span>{PROFILE_COPY.editForm.leadPartnerLabel}</span>
             <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono font-medium">
-              {unlockedCount > 0 ? `${unlockedCount} registered in Pokédex` : 'Type to search species'}
+              {unlockedCount > 0 ? `${unlockedCount}${PROFILE_COPY.editForm.registeredCountSuffix}` : PROFILE_COPY.editForm.searchSpeciesFallback}
             </span>
           </label>
 
@@ -102,7 +102,7 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
                 setPartnerSearchInput(e.target.value);
                 setIsPartnerDropdownOpen(true);
               }}
-              placeholder="Type a Pokémon name or #ID..."
+              placeholder={PROFILE_COPY.editForm.partnerPlaceholder}
               className="w-full pl-10 pr-24 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 transition-all font-medium"
             />
             {partnerPokemon && (
@@ -163,7 +163,7 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
                 })
               ) : (
                 <div className="p-4 text-center text-xs text-slate-400 dark:text-slate-500">
-                  No species match "{partnerSearchInput}"
+                  {PROFILE_COPY.editForm.noSpeciesMatchPrefix}{partnerSearchInput}{PROFILE_COPY.editForm.noSpeciesMatchSuffix}
                 </div>
               )}
             </div>
@@ -171,26 +171,26 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Favorite Region</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{PROFILE_COPY.editForm.favoriteRegionLabel}</label>
           <SelectDropdown
             value={favoriteRegion}
             onChange={setFavoriteRegion}
-            ariaLabel="Favorite Region"
+            ariaLabel={PROFILE_COPY.editForm.favoriteRegionLabel}
             options={REGION_SELECT_OPTIONS.map((r) => ({
               value: r.name,
               label: r.name,
-              meta: `Gen ${r.gen}`,
+              meta: `${PROFILE_COPY.editForm.genPrefix}${r.gen}`,
               icon: <RegionIcon regionId={r.name.toLowerCase()} tone="profile" />,
             }))}
           />
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Favorite Type Specialty</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{PROFILE_COPY.editForm.favoriteTypeLabel}</label>
           <SelectDropdown<PokemonType>
             value={favoriteType}
             onChange={setFavoriteType}
-            ariaLabel="Favorite Type Specialty"
+            ariaLabel={PROFILE_COPY.editForm.favoriteTypeLabel}
             options={(Object.keys(POKEMON_TYPE_THEMES) as PokemonType[]).map((type) => ({
               value: type,
               label: POKEMON_TYPE_THEMES[type].name,
@@ -200,13 +200,13 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Trainer Bio / Motto</label>
+          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">{PROFILE_COPY.editForm.bioLabel}</label>
           <textarea
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             rows={3}
             className={`${PROFILE_STYLES.input} resize-none leading-relaxed`}
-            placeholder="Write a brief motto about your Pokémon journey..."
+            placeholder={PROFILE_COPY.editForm.bioPlaceholder}
           />
         </div>
       </div>
@@ -218,7 +218,7 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
           }`}
         >
           <Check className="w-4 h-4 shrink-0" />
-          <span>Trainer Card details updated successfully!</span>
+          <span>{PROFILE_COPY.editForm.savedNotice}</span>
         </span>
 
         <button
@@ -231,7 +231,7 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
           ) : (
             <Save className="w-4 h-4 shrink-0" />
           )}
-          <span className="whitespace-nowrap">{isSaving ? 'Saving...' : 'Save Profile'}</span>
+          <span className="whitespace-nowrap">{isSaving ? PROFILE_COPY.editForm.savingButton : PROFILE_COPY.editForm.saveButton}</span>
         </button>
       </div>
     </form>

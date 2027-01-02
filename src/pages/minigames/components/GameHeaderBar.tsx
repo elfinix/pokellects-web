@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, Flame, Trophy } from 'lucide-react';
+import { MINIGAMES_COPY } from '../Minigames.constants';
 
 interface GameHeaderBarProps {
   title: string;
@@ -33,7 +34,7 @@ export const GameHeaderBar: React.FC<GameHeaderBarProps> = ({
           type="button"
           onClick={onBack}
           className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-          title="Back to Minigames"
+          title={MINIGAMES_COPY.headerBar.backTitle}
         >
           <ArrowLeft className="w-5 h-5 text-slate-700 dark:text-slate-300" />
         </button>
@@ -52,7 +53,7 @@ export const GameHeaderBar: React.FC<GameHeaderBarProps> = ({
           <Flame className={`w-3.5 h-3.5 ${streak > 0 ? streakActiveIconClass : 'text-slate-400 dark:text-slate-500'}`} />
           <span>
             {streak}
-            <span className="hidden min-[420px]:inline"> Streak</span>
+            <span className="hidden min-[420px]:inline">{MINIGAMES_COPY.headerBar.streakSuffix}</span>
           </span>
         </div>
 

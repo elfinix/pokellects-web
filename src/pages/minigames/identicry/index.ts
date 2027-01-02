@@ -1,2 +1,1 @@
-export { Identicry, default } from './identicry';
-
+export { Identicry, default } from './Identicry';

@@ -12,7 +12,7 @@ import {
   preloadImage,
   selectTargetPokemonForRound,
 } from '../../utils/minigameRound';
-import { IDENTICRY_CONFETTI } from '../identicry.constants';
+import { IDENTICRY_CONFETTI } from '../Identicry.constants';
 
 export function useIdenticry(onBack: () => void) {
   const { currentUser } = useAuth();

@@ -1,2 +1,1 @@
-export { default, AdminConfigPage } from './admin-config';
-
+export { AdminConfigPage, default } from './AdminConfig';

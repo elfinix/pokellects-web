@@ -3,7 +3,8 @@ import { ArrowRight, Flame, Trophy } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTheme } from '@/context/ThemeContext';
 import { ArenaGameCards, ArenaPreviewMode } from './ArenaGameCards';
-import { LANDING_STYLES } from '../landing.styles';
+import { LANDING_COPY } from '../Landing.constants';
+import { LANDING_STYLES } from '../Landing.styles';
 
 interface ArenaSectionProps {
   onNavigateToLogin?: () => void;
@@ -100,13 +101,13 @@ export const ArenaSection: React.FC<ArenaSectionProps> = ({
         >
           <div className={LANDING_STYLES.sectionHeaderBadge}>
             <Flame className="w-3.5 h-3.5 text-red-500" />
-            <span>Minigames Discovery Vault</span>
+            <span>{LANDING_COPY.arena.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight">
-            Discovery Minigames
+            {LANDING_COPY.arena.title}
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
-            Four specialized trial formats engineered to test visual instinct, vocabulary, acoustic memory, and field literature deduction. Hover into each card to trigger its live preview.
+            {LANDING_COPY.arena.subtitle}
           </p>
         </motion.div>
 
@@ -135,7 +136,7 @@ export const ArenaSection: React.FC<ArenaSectionProps> = ({
               key={idx}
               type="button"
               onClick={() => scrollToMobileCard(idx)}
-              aria-label={`Go to minigame slide ${idx + 1}`}
+              aria-label={`${LANDING_COPY.arena.slideAriaPrefix}${idx + 1}`}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 activeMobileCard === idx
                   ? ARENA_DOT_CLASSES[idx]
@@ -151,14 +152,14 @@ export const ArenaSection: React.FC<ArenaSectionProps> = ({
             <div className="flex items-center justify-center md:justify-start gap-2">
               <Trophy className="w-5 h-5 text-amber-400" />
               <span className="text-xs font-semibold tracking-wider uppercase text-amber-400">
-                Minigame Progression Ladder
+                {LANDING_COPY.arena.ladderBadge}
               </span>
             </div>
             <h3 className="text-xl sm:text-2xl font-bold font-display tracking-tight text-white">
-              Win Streaks Keep It Going!
+              {LANDING_COPY.arena.ladderTitle}
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 max-w-xl font-normal leading-relaxed">
-              Reach milestones to acquire rarer Pokémon encounters directly registered into your dex.
+              {LANDING_COPY.arena.ladderSubtitle}
             </p>
           </div>
 
@@ -171,7 +172,7 @@ export const ArenaSection: React.FC<ArenaSectionProps> = ({
             className="group relative overflow-hidden px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-md transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-            <span className="relative z-10">Launch Minigames</span>
+            <span className="relative z-10">{LANDING_COPY.arena.launchButton}</span>
             <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform duration-200" />
           </motion.button>
         </div>

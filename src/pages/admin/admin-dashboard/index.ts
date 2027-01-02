@@ -1,2 +1,1 @@
-export { default, AdminDashboardPage } from './admin-dashboard';
-
+export { AdminDashboardPage, default } from './AdminDashboard';

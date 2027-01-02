@@ -13,7 +13,8 @@ import {
   YAxis,
 } from 'recharts';
 import { GenerationProgressionEntry, MinigameCompetencyEntry } from '../utils/reportMetrics';
-import { REPORTS_STYLES } from '../reports.styles';
+import { REPORTS_COPY } from '../Reports.constants';
+import { REPORTS_STYLES } from '../Reports.styles';
 
 interface CompetencyTrajectoryRowProps {
   isDark: boolean;
@@ -43,10 +44,10 @@ export const CompetencyTrajectoryRow: React.FC<CompetencyTrajectoryRowProps> = (
         <div>
           <h3 className={REPORTS_STYLES.chartTitle}>
             <Award className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-            <span>Competency Breakdown</span>
+            <span>{REPORTS_COPY.competencyRow.competencyTitle}</span>
           </h3>
           <p className={REPORTS_STYLES.chartSubtitle}>
-            Trophy win distribution across all four Pokémon memory and knowledge minigames
+            {REPORTS_COPY.competencyRow.competencySubtitle}
           </p>
         </div>
 
@@ -80,7 +81,7 @@ export const CompetencyTrajectoryRow: React.FC<CompetencyTrajectoryRowProps> = (
               />
               <Bar
                 dataKey="wins"
-                name="Victories"
+                name={REPORTS_COPY.competencyRow.victoriesSeriesName}
                 radius={[0, 6, 6, 0]}
                 isAnimationActive={shouldAnimate}
                 animationDuration={700}
@@ -95,9 +96,9 @@ export const CompetencyTrajectoryRow: React.FC<CompetencyTrajectoryRowProps> = (
         </div>
 
         <div className={REPORTS_STYLES.chartFooterRow}>
-          <span>Total Minigame Victories:</span>
+          <span>{REPORTS_COPY.competencyRow.totalVictoriesLabel}</span>
           <span className="font-mono font-bold text-amber-600 dark:text-amber-400">
-            {minigamesData.reduce((acc, m) => acc + m.wins, 0)} Wins
+            {minigamesData.reduce((acc, m) => acc + m.wins, 0)}{REPORTS_COPY.competencyRow.winsSuffix}
           </span>
         </div>
       </div>
@@ -107,10 +108,10 @@ export const CompetencyTrajectoryRow: React.FC<CompetencyTrajectoryRowProps> = (
         <div>
           <h3 className={REPORTS_STYLES.chartTitle}>
             <Layers className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            <span>Regional Discovery Trajectory</span>
+            <span>{REPORTS_COPY.competencyRow.trajectoryTitle}</span>
           </h3>
           <p className={REPORTS_STYLES.chartSubtitle}>
-            Cumulative species unlocked across canonical Pokémon Generations
+            {REPORTS_COPY.competencyRow.trajectorySubtitle}
           </p>
         </div>
 
@@ -150,9 +151,9 @@ export const CompetencyTrajectoryRow: React.FC<CompetencyTrajectoryRowProps> = (
                     return (
                       <div style={chartTooltipStyle} className="text-xs space-y-1">
                         <div className="font-bold">{label}</div>
-                        <div className="text-blue-500 font-semibold">Cumulative Unlocked: {point.cumulative}</div>
+                        <div className="text-blue-500 font-semibold">{REPORTS_COPY.competencyRow.cumulativeTooltipPrefix}{point.cumulative}</div>
                         <div className="text-[11px] opacity-80">
-                          Unlocked in {label}: {point.unlocked} / {point.total}
+                          {REPORTS_COPY.competencyRow.unlockedInPrefix}{label}: {point.unlocked} / {point.total}
                         </div>
                       </div>
                     );
@@ -161,7 +162,7 @@ export const CompetencyTrajectoryRow: React.FC<CompetencyTrajectoryRowProps> = (
                 <Area
                   type="monotone"
                   dataKey="cumulative"
-                  name="Cumulative Unlocked"
+                  name={REPORTS_COPY.competencyRow.cumulativeSeriesName}
                   stroke="#2563eb"
                   strokeWidth={2.5}
                   fillOpacity={1}
@@ -176,8 +177,8 @@ export const CompetencyTrajectoryRow: React.FC<CompetencyTrajectoryRowProps> = (
         </div>
 
         <div className={REPORTS_STYLES.chartFooterRow}>
-          <span>Kanto (Gen 1) → Paldea (Gen 9)</span>
-          <span className="font-mono font-bold text-slate-900 dark:text-white">{totalUnlocked} Total Species</span>
+          <span>{REPORTS_COPY.competencyRow.trajectoryRange}</span>
+          <span className="font-mono font-bold text-slate-900 dark:text-white">{totalUnlocked}{REPORTS_COPY.competencyRow.totalSpeciesSuffix}</span>
         </div>
       </div>
     </div>

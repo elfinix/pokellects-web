@@ -14,7 +14,8 @@ import {
   Tooltip,
 } from 'recharts';
 import { CollectionMetrics, RadarStatPoint, RegionalPieEntry } from '../utils/reportMetrics';
-import { REPORTS_STYLES } from '../reports.styles';
+import { REPORTS_COPY } from '../Reports.constants';
+import { REPORTS_STYLES } from '../Reports.styles';
 
 interface RegionalTooltipProps {
   active?: boolean;
@@ -36,7 +37,7 @@ const RegionalDistributionTooltip: React.FC<RegionalTooltipProps> = ({ active, p
       }}
     >
       <span style={{ color: region.color }}>
-        {region.name}: {region.value} registered
+        {region.name}: {region.value}{REPORTS_COPY.radarRow.regionalTooltipSuffix}
       </span>
     </div>
   );
@@ -74,10 +75,10 @@ export const RadarDistributionRow: React.FC<RadarDistributionRowProps> = ({
         <div>
           <h3 className={REPORTS_STYLES.chartTitle}>
             <Activity className="w-4 h-4 text-red-600 dark:text-red-400" />
-            <span>Base Stat Attribute Radar</span>
+            <span>{REPORTS_COPY.radarRow.radarTitle}</span>
           </h3>
           <p className={REPORTS_STYLES.chartSubtitle}>
-            Average attribute footprint across all registered species in your collection
+            {REPORTS_COPY.radarRow.radarSubtitle}
           </p>
         </div>
 
@@ -105,7 +106,7 @@ export const RadarDistributionRow: React.FC<RadarDistributionRowProps> = ({
                     tick={{ fontSize: 9, fill: isDark ? '#64748b' : '#94a3b8' }}
                   />
                   <Radar
-                    name="Trainer Average"
+                    name={REPORTS_COPY.radarRow.trainerAverage}
                     dataKey="avg"
                     stroke="#dc2626"
                     fill="#dc2626"
@@ -126,22 +127,22 @@ export const RadarDistributionRow: React.FC<RadarDistributionRowProps> = ({
             </motion.div>
           ) : (
             <div className={REPORTS_STYLES.emptyPrompt}>
-              Register Pokémon to compute your stat radar profile
+              {REPORTS_COPY.radarRow.radarEmpty}
             </div>
           )}
         </div>
 
         <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-center">
           <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/80">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-semibold">Avg HP</span>
+            <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-semibold">{REPORTS_COPY.radarRow.avgHp}</span>
             <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">{metrics.avgStats.hp}</span>
           </div>
           <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/80">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-semibold">Avg Atk</span>
+            <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-semibold">{REPORTS_COPY.radarRow.avgAtk}</span>
             <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">{metrics.avgStats.attack}</span>
           </div>
           <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/80">
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-semibold">Avg Speed</span>
+            <span className="text-[10px] text-slate-400 dark:text-slate-500 block font-semibold">{REPORTS_COPY.radarRow.avgSpeed}</span>
             <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">{metrics.avgStats.speed}</span>
           </div>
         </div>
@@ -152,10 +153,10 @@ export const RadarDistributionRow: React.FC<RadarDistributionRowProps> = ({
         <div>
           <h3 className={REPORTS_STYLES.chartTitle}>
             <Globe className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>Regional Distribution</span>
+            <span>{REPORTS_COPY.radarRow.regionalTitle}</span>
           </h3>
           <p className={REPORTS_STYLES.chartSubtitle}>
-            Distribution of registered species unlocked across canonical regions
+            {REPORTS_COPY.radarRow.regionalSubtitle}
           </p>
         </div>
 
@@ -197,7 +198,7 @@ export const RadarDistributionRow: React.FC<RadarDistributionRowProps> = ({
             </motion.div>
           ) : (
             <div className={REPORTS_STYLES.emptyPrompt}>
-              Register Pokémon to populate regional analytics
+              {REPORTS_COPY.radarRow.regionalEmpty}
             </div>
           )}
         </div>

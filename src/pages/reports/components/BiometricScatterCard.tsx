@@ -12,7 +12,8 @@ import {
   ZAxis,
 } from 'recharts';
 import { BiometricScatterPoint } from '../utils/reportMetrics';
-import { REPORTS_STYLES } from '../reports.styles';
+import { REPORTS_COPY } from '../Reports.constants';
+import { REPORTS_STYLES } from '../Reports.styles';
 
 interface BiometricScatterCardProps {
   isDark: boolean;
@@ -39,14 +40,14 @@ export const BiometricScatterCard: React.FC<BiometricScatterCardProps> = ({
         <div>
           <h3 className={REPORTS_STYLES.chartTitle}>
             <Ruler className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>Biometric Clustering (Height vs Weight)</span>
+            <span>{REPORTS_COPY.scatter.title}</span>
           </h3>
           <p className={REPORTS_STYLES.chartSubtitle}>
-            Physical scale distribution across all registered species (Height in meters vs Weight in kg)
+            {REPORTS_COPY.scatter.subtitle}
           </p>
         </div>
         <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-xl shrink-0">
-          {unlockedCount} Sample Points
+          {unlockedCount}{REPORTS_COPY.scatter.samplePointsSuffix}
         </span>
       </div>
 
@@ -60,11 +61,11 @@ export const BiometricScatterCard: React.FC<BiometricScatterCardProps> = ({
               <XAxis
                 type="number"
                 dataKey="weight"
-                name="Weight"
-                unit="kg"
+                name={REPORTS_COPY.scatter.weightName}
+                unit={REPORTS_COPY.scatter.weightUnit}
                 tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }}
                 label={{
-                  value: 'Weight (kg)',
+                  value: REPORTS_COPY.scatter.weightAxisLabel,
                   position: 'insideBottomRight',
                   offset: -10,
                   fontSize: 11,
@@ -74,11 +75,11 @@ export const BiometricScatterCard: React.FC<BiometricScatterCardProps> = ({
               <YAxis
                 type="number"
                 dataKey="height"
-                name="Height"
-                unit="m"
+                name={REPORTS_COPY.scatter.heightName}
+                unit={REPORTS_COPY.scatter.heightUnit}
                 tick={{ fontSize: 11, fill: isDark ? '#94a3b8' : '#64748b' }}
                 label={{
-                  value: 'Height (m)',
+                  value: REPORTS_COPY.scatter.heightAxisLabel,
                   angle: -90,
                   position: 'insideLeft',
                   offset: 0,
@@ -96,7 +97,7 @@ export const BiometricScatterCard: React.FC<BiometricScatterCardProps> = ({
                 itemStyle={chartTooltipTextStyle}
               />
               <Scatter
-                name="Species"
+                name={REPORTS_COPY.scatter.speciesSeriesName}
                 data={scatterData}
                 isAnimationActive={shouldAnimate}
                 animationDuration={700}
@@ -110,7 +111,7 @@ export const BiometricScatterCard: React.FC<BiometricScatterCardProps> = ({
           </ResponsiveContainer>
         ) : (
           <div className="h-full flex items-center justify-center text-xs text-slate-400 dark:text-slate-500 italic">
-            Register Pokémon to visualize physical height and weight distributions
+            {REPORTS_COPY.scatter.emptyState}
           </div>
         )}
       </div>

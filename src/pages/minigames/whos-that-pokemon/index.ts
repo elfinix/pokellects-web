@@ -1,2 +1,1 @@
-export { WhosThatPokemon, default } from './whos-that-pokemon';
-
+export { WhosThatPokemon, default } from './WhosThatPokemon';

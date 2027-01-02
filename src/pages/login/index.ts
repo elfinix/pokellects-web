@@ -1,2 +1,1 @@
-export { LoginPage, default } from './login';
-
+export { LoginPage, default } from './Login';

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Award, BookOpen, Gamepad2 } from 'lucide-react';
 import { WorkspaceTab } from '@/shared/components';
-import { DASHBOARD_STYLES } from '../dashboard.styles';
+import { DASHBOARD_COPY } from '../Dashboard.constants';
+import { DASHBOARD_STYLES } from '../Dashboard.styles';
 
 interface WelcomeBannerProps {
   firstName?: string;
@@ -17,14 +18,14 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({ firstName, onNavig
       <div className="space-y-2 text-left relative z-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 dark:bg-red-950/60 backdrop-blur-xs text-xs font-semibold text-white dark:text-red-400 border border-white/10 dark:border-red-900/60">
           <Award className="w-3.5 h-3.5 text-white dark:text-red-400" />
-          <span>Trainer Progress Overview</span>
+          <span>{DASHBOARD_COPY.welcome.badge}</span>
         </div>
 
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display tracking-tight text-white">
-          Welcome, {firstName}!
+          {DASHBOARD_COPY.welcome.greetingPrefix}{firstName}{DASHBOARD_COPY.welcome.greetingSuffix}
         </h1>
         <p className="text-xs sm:text-sm text-white/90 dark:text-slate-300 max-w-lg leading-relaxed font-normal">
-          Your personal Pokédex is synced. Identify species in the Pokédex or test your recall in Minigames to expand your collection.
+          {DASHBOARD_COPY.welcome.subtitle}
         </p>
       </div>
 
@@ -35,7 +36,7 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({ firstName, onNavig
           className="px-3 sm:px-5 py-3 rounded-2xl bg-white dark:bg-red-600 text-slate-900 dark:text-white font-bold text-xs sm:text-sm hover:bg-slate-50 dark:hover:bg-red-700 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
         >
           <BookOpen className="w-4 h-4 text-red-600 dark:text-white" />
-          <span>Open Pokédex</span>
+          <span>{DASHBOARD_COPY.welcome.openPokedexButton}</span>
         </button>
         <button
           type="button"
@@ -43,7 +44,7 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({ firstName, onNavig
           className="px-3 sm:px-5 py-3 rounded-2xl bg-slate-950/40 dark:bg-slate-800/80 hover:bg-slate-950/60 dark:hover:bg-slate-700 text-white font-bold text-xs sm:text-sm transition-all border border-white/20 dark:border-slate-700 flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
         >
           <Gamepad2 className="w-4 h-4 text-amber-400" />
-          <span>Minigames</span>
+          <span>{DASHBOARD_COPY.welcome.minigamesButton}</span>
         </button>
       </div>
     </div>

@@ -1,2 +1,1 @@
-export { MinigamesPage, default } from './minigames';
-
+export { MinigamesPage, default } from './Minigames';

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Layers } from 'lucide-react';
 import { REGION_METADATA } from '@/services/pokemonIndex';
-import { ADMIN_CONFIG_STYLES } from '../admin-config.styles';
+import { ADMIN_CONFIG_COPY } from '../AdminConfig.constants';
+import { ADMIN_CONFIG_STYLES } from '../AdminConfig.styles';
 
 interface EnabledGenerationsSectionProps {
   enabledGenerations: number[];
@@ -17,10 +18,10 @@ export const EnabledGenerationsSection: React.FC<EnabledGenerationsSectionProps>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
           <Layers className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <h2 className="text-base font-bold">Enabled Pokémon Generations (Minigame Pool)</h2>
+          <h2 className="text-base font-bold">{ADMIN_CONFIG_COPY.generationsSection.heading}</h2>
         </div>
         <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
-          {enabledGenerations.length} of 9 Active
+          {enabledGenerations.length}{ADMIN_CONFIG_COPY.generationsSection.activeSuffix}
         </span>
       </div>
 
@@ -39,7 +40,7 @@ export const EnabledGenerationsSection: React.FC<EnabledGenerationsSectionProps>
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold font-mono">Gen {reg.generation}</span>
+                <span className="text-xs font-bold font-mono">{ADMIN_CONFIG_COPY.generationsSection.genPrefix}{reg.generation}</span>
                 <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-purple-500' : 'bg-slate-400'}`} />
               </div>
               <div className="text-[11px] font-semibold">{reg.name}</div>

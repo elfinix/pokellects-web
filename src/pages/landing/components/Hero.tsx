@@ -8,7 +8,8 @@ import { ThreeHeroCanvas } from './ThreeHeroCanvas';
 import { PokeBallBurst } from './PokeBallBurst';
 import { PeekingSquad } from './PeekingSquad';
 import { PokeBallHoverDialog } from './PokeBallHoverDialog';
-import { LANDING_STYLES } from '../landing.styles';
+import { LANDING_COPY } from '../Landing.constants';
+import { LANDING_STYLES } from '../Landing.styles';
 
 const ElementalTypeIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -97,23 +98,23 @@ export const Hero: React.FC<HeroProps> = ({
               className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-2xs select-none"
             >
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-              <span className="font-semibold text-slate-900 dark:text-white">{TOTAL_POKEMON_COUNT.toLocaleString()}+ Pokémon</span>
+              <span className="font-semibold text-slate-900 dark:text-white">{TOTAL_POKEMON_COUNT.toLocaleString()}{LANDING_COPY.hero.pokemonSuffix}</span>
               <span className="text-slate-300 dark:text-slate-700">•</span>
-              <span className="text-slate-500 dark:text-slate-400 font-medium">Gen 1–{TOTAL_REGIONS_COUNT}</span>
+              <span className="text-slate-500 dark:text-slate-400 font-medium">{LANDING_COPY.hero.genRangePrefix}{TOTAL_REGIONS_COUNT}</span>
             </motion.div>
 
             <motion.h1
               variants={itemVariants}
               className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white font-display leading-[1.12]"
             >
-              Build your Pokédex, <br />
+              {LANDING_COPY.hero.headlineLine1}<br />
               <motion.span
                 className="relative inline-block cursor-pointer select-none group/phrase"
                 whileHover={{ y: -1 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 25 }}
               >
                 <span className="relative z-10 inline-block bg-[linear-gradient(115deg,#dc2626_0%,#dc2626_35%,#ffffff_50%,#dc2626_65%,#dc2626_100%)] bg-[length:250%_100%] bg-[position:100%_0] group-hover/phrase:bg-[position:0%_0] bg-clip-text text-transparent transition-[background-position] duration-700 ease-out">
-                  one name at a time
+                  {LANDING_COPY.hero.headlineAccent}
                 </span>
                 <span className="absolute left-0 right-0 -bottom-0.5 h-[2.5px] bg-red-200 dark:bg-red-900/60 group-hover/phrase:bg-red-500 group-hover/phrase:shadow-[0_1px_8px_rgba(239,68,68,0.4)] rounded-full transition-all duration-300" />
               </motion.span>
@@ -124,8 +125,8 @@ export const Hero: React.FC<HeroProps> = ({
               variants={itemVariants}
               className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0"
             >
-              Test your Pokémon familiarity, uncover species, pursue quizzes, and complete a{' '}
-              <strong className="text-slate-900 dark:text-white font-semibold">personal Pokédex that stays with you</strong>.
+              {LANDING_COPY.hero.subtitlePrefix}
+              <strong className="text-slate-900 dark:text-white font-semibold">{LANDING_COPY.hero.subtitleHighlight}</strong>.
             </motion.p>
 
             <motion.div
@@ -143,7 +144,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="group relative overflow-hidden w-full sm:w-auto px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-xs hover:shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-                <span className="relative z-10">Launch Your Pokédex</span>
+                <span className="relative z-10">{LANDING_COPY.hero.primaryCta}</span>
                 <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform duration-200" />
               </motion.button>
               <motion.a
@@ -155,7 +156,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="group relative overflow-hidden w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white font-semibold text-base border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 shadow-2xs transition-colors text-center flex items-center justify-center"
               >
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-slate-200/40 dark:via-white/10 to-transparent pointer-events-none" />
-                <span className="relative z-10">How It Works</span>
+                <span className="relative z-10">{LANDING_COPY.hero.secondaryCta}</span>
               </motion.a>
             </motion.div>
           </motion.div>
@@ -188,17 +189,17 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-50/80 dark:bg-red-950/60 text-red-700 dark:text-red-400 border border-red-100 dark:border-red-900/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                National Dex
+                {LANDING_COPY.hero.stats.dexBadge}
               </span>
             </div>
             <div>
               <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white font-display tracking-tight flex items-baseline gap-1.5">
                 {TOTAL_POKEMON_COUNT.toLocaleString()}
-                <span className="text-xs font-bold text-slate-400 dark:text-slate-500 font-sans uppercase tracking-wider">Entries</span>
+                <span className="text-xs font-bold text-slate-400 dark:text-slate-500 font-sans uppercase tracking-wider">{LANDING_COPY.hero.stats.dexUnit}</span>
               </div>
-              <div className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">Documented Species</div>
+              <div className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">{LANDING_COPY.hero.stats.dexTitle}</div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                Full National catalog with authentic stats, cries, and forms.
+                {LANDING_COPY.hero.stats.dexDesc}
               </p>
             </div>
           </motion.div>
@@ -214,17 +215,17 @@ export const Hero: React.FC<HeroProps> = ({
                 <Compass className="w-5 h-5" />
               </div>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50/80 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60">
-                Kanto → Paldea
+                {LANDING_COPY.hero.stats.regionsBadge}
               </span>
             </div>
             <div>
               <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white font-display tracking-tight flex items-baseline gap-1.5">
                 {TOTAL_REGIONS_COUNT}
-                <span className="text-xs font-bold text-slate-400 dark:text-slate-500 font-sans uppercase tracking-wider">Regions</span>
+                <span className="text-xs font-bold text-slate-400 dark:text-slate-500 font-sans uppercase tracking-wider">{LANDING_COPY.hero.stats.regionsUnit}</span>
               </div>
-              <div className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">Generations Covered</div>
+              <div className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">{LANDING_COPY.hero.stats.regionsTitle}</div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                Spans all {TOTAL_REGIONS_COUNT} generations with regional variations and evolutions.
+                {LANDING_COPY.hero.stats.regionsDescPrefix}{TOTAL_REGIONS_COUNT}{LANDING_COPY.hero.stats.regionsDescSuffix}
               </p>
             </div>
           </motion.div>
@@ -240,17 +241,17 @@ export const Hero: React.FC<HeroProps> = ({
                 <ElementalTypeIcon className="w-5 h-5" />
               </div>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50/80 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400 border border-purple-100 dark:border-purple-900/60">
-                Battle Matrix
+                {LANDING_COPY.hero.stats.typesBadge}
               </span>
             </div>
             <div>
               <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white font-display tracking-tight flex items-baseline gap-1.5">
                 {TOTAL_TYPES_COUNT}
-                <span className="text-xs font-bold text-slate-400 dark:text-slate-500 font-sans uppercase tracking-wider">Colors</span>
+                <span className="text-xs font-bold text-slate-400 dark:text-slate-500 font-sans uppercase tracking-wider">{LANDING_COPY.hero.stats.typesUnit}</span>
               </div>
-              <div className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">Types Intact</div>
+              <div className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">{LANDING_COPY.hero.stats.typesTitle}</div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                Full damage effectiveness charts, dual affinities, and battle matchups.
+                {LANDING_COPY.hero.stats.typesDesc}
               </p>
             </div>
           </motion.div>
@@ -264,7 +265,7 @@ export const Hero: React.FC<HeroProps> = ({
             transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors select-none cursor-pointer"
           >
-            <span>Explore the features</span>
+            <span>{LANDING_COPY.hero.exploreLink}</span>
             <ChevronDown className="w-3.5 h-3.5" />
           </motion.a>
         </div>

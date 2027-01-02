@@ -1,7 +1,7 @@
 import React from 'react';
 import { MapPin } from 'lucide-react';
 import { RegionIcon } from '@/shared/components';
-import { REGIONS, RegionId } from '../pokedex.constants';
+import { POKEDEX_COPY, REGIONS, RegionId } from '../Pokedex.constants';
 
 interface RegionFilterBarProps {
   selectedRegion: RegionId;
@@ -17,9 +17,9 @@ export const RegionFilterBar: React.FC<RegionFilterBarProps> = ({
       <div className="flex items-center justify-between px-1 text-xs">
         <div className="flex items-center gap-2 font-bold text-slate-700">
           <MapPin className="w-4 h-4 text-red-600" />
-          <span className="font-display tracking-tight text-slate-900 font-bold">Regional Leagues</span>
+          <span className="font-display tracking-tight text-slate-900 font-bold">{POKEDEX_COPY.regionFilter.heading}</span>
         </div>
-        <div className="text-[11px] font-mono text-slate-400 font-semibold">12 Regions</div>
+        <div className="text-[11px] font-mono text-slate-400 font-semibold">{POKEDEX_COPY.regionFilter.countLabel}</div>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-2.5">

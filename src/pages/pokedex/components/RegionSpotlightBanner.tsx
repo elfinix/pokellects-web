@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Check, ChevronDown, MapPin } from 'lucide-react';
 import { RegionIcon } from '@/shared/components';
 import { Pokemon } from '@/types/pokemon';
-import { REGION_ID_RANGES, REGIONS, RegionId, RegionIdentity } from '../pokedex.constants';
+import { POKEDEX_COPY, REGION_ID_RANGES, REGIONS, RegionId, RegionIdentity } from '../Pokedex.constants';
 
 interface RegionSpotlightBannerProps {
   selectedRegion: RegionId;
@@ -79,10 +79,12 @@ export const RegionSpotlightBanner: React.FC<RegionSpotlightBannerProps> = ({
                   type="button"
                   onClick={() => setIsRegionDropdownOpen(!isRegionDropdownOpen)}
                   className="group inline-flex items-center gap-2 px-2.5 py-1 -ml-2 rounded-xl text-lg sm:text-xl font-black font-display tracking-tight active:scale-[0.98] transition-colors cursor-pointer select-none text-slate-900 dark:text-white hover:bg-slate-100/90 dark:hover:bg-slate-800"
-                  title="Switch Regional Pokédex Archive"
+                  title={POKEDEX_COPY.spotlight.switchTitle}
                 >
                   <span>
-                    {currentRegionInfo.name === 'National' ? 'National Pokédex' : `${currentRegionInfo.name} Region`}
+                    {currentRegionInfo.name === 'National'
+                      ? POKEDEX_COPY.spotlight.nationalTitle
+                      : `${currentRegionInfo.name}${POKEDEX_COPY.spotlight.regionSuffix}`}
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-300 ${isRegionDropdownOpen ? 'rotate-180 text-red-600 dark:text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-200'}`}
@@ -109,10 +111,10 @@ export const RegionSpotlightBanner: React.FC<RegionSpotlightBannerProps> = ({
                     <div className="flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
                       <span className="text-xs font-bold text-slate-800 dark:text-slate-200 font-display">
-                        Select Regional League
+                        {POKEDEX_COPY.spotlight.dropdownHeading}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono font-semibold text-slate-400 dark:text-slate-500">12 Archives</span>
+                    <span className="text-[10px] font-mono font-semibold text-slate-400 dark:text-slate-500">{POKEDEX_COPY.spotlight.archivesCount}</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
@@ -210,7 +212,7 @@ export const RegionSpotlightBanner: React.FC<RegionSpotlightBannerProps> = ({
         <div className="w-full md:w-auto flex flex-col shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
           <div className="w-full space-y-1.5 md:text-right">
             <span className="text-[10px] uppercase font-bold tracking-wider block text-slate-400 dark:text-slate-500">
-              Regional Mastery
+              {POKEDEX_COPY.spotlight.regionalMastery}
             </span>
             <div className="flex items-center gap-3 w-full">
               <div className="w-full md:w-44 h-2.5 rounded-full overflow-hidden flex-1 md:flex-initial border bg-slate-100 dark:bg-slate-800 border-slate-200/60 dark:border-slate-700">

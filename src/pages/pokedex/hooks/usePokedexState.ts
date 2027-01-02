@@ -8,7 +8,7 @@ import {
   REGION_ID_RANGES,
   REGIONS,
   RegionId,
-} from '../pokedex.constants';
+} from '../Pokedex.constants';
 
 export function usePokedexState() {
   const {

@@ -2,7 +2,8 @@ import React from 'react';
 import { Layers } from 'lucide-react';
 import { ALL_KNOWN_POKEMON } from '@/services/pokemonIndex';
 import { GenerationCoverageStat } from '../utils/platformAnalytics';
-import { ADMIN_ANALYTICS_STYLES } from '../admin-analytics.styles';
+import { ADMIN_ANALYTICS_COPY } from '../AdminAnalytics.constants';
+import { ADMIN_ANALYTICS_STYLES } from '../AdminAnalytics.styles';
 
 interface GenerationCoverageCardProps {
   generationStats: GenerationCoverageStat[];
@@ -15,11 +16,11 @@ export const GenerationCoverageCard: React.FC<GenerationCoverageCardProps> = ({ 
         <div className="flex items-center gap-2">
           <Layers className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-            Regional Pokédex Coverage (Gens 1–9)
+            {ADMIN_ANALYTICS_COPY.coverage.heading}
           </h2>
         </div>
         <span className="text-xs text-slate-400 dark:text-slate-500">
-          {ALL_KNOWN_POKEMON.length} species registered
+          {ALL_KNOWN_POKEMON.length}{ADMIN_ANALYTICS_COPY.coverage.registeredSuffix}
         </span>
       </div>
 
@@ -32,7 +33,7 @@ export const GenerationCoverageCard: React.FC<GenerationCoverageCardProps> = ({ 
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                  Gen {gen.generation} · {gen.name}
+                  {ADMIN_ANALYTICS_COPY.coverage.genPrefix}{gen.generation} · {gen.name}
                 </div>
                 <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">
                   #{String(gen.startId).padStart(4, '0')} – #{String(gen.endId).padStart(4, '0')}
@@ -51,8 +52,8 @@ export const GenerationCoverageCard: React.FC<GenerationCoverageCardProps> = ({ 
                 />
               </div>
               <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 font-mono">
-                <span>{gen.uniqueDiscovered} unique species unlocked</span>
-                <span>{gen.totalSpecies} total</span>
+                <span>{gen.uniqueDiscovered}{ADMIN_ANALYTICS_COPY.coverage.uniqueUnlockedSuffix}</span>
+                <span>{gen.totalSpecies}{ADMIN_ANALYTICS_COPY.coverage.totalSuffix}</span>
               </div>
             </div>
           </div>

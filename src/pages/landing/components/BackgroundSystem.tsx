@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
-import { FLOATING_MOTES } from '../landing.constants';
+import { FLOATING_MOTES } from '../Landing.constants';
 
 export const BackgroundSystem: React.FC = () => {
   const [isVisible, setIsVisible] = React.useState(false);

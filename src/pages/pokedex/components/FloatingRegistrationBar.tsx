@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Crosshair, Loader2, X } from 'lucide-react';
 import { usePokedex } from '@/context/PokedexContext';
+import { POKEDEX_COPY } from '../Pokedex.constants';
 
 interface FloatingRegistrationBarProps {
   isModalOpen: boolean;
@@ -34,7 +35,7 @@ export const FloatingRegistrationBar: React.FC<FloatingRegistrationBarProps> = (
 
     if (/^\s*#?\d+\s*$/.test(cleanQuery)) {
       setFeedback({
-        message: 'Please enter the Pokémon name (e.g. Pikachu), not the Pokédex number.',
+        message: POKEDEX_COPY.registrationBar.numericError,
         isError: true,
       });
       return;
@@ -54,7 +55,7 @@ export const FloatingRegistrationBar: React.FC<FloatingRegistrationBarProps> = (
       }
     } catch {
       setFeedback({
-        message: `Could not reach National Pokédex service for "${cleanQuery}".`,
+        message: `${POKEDEX_COPY.registrationBar.serviceErrorPrefix}${cleanQuery}${POKEDEX_COPY.registrationBar.serviceErrorSuffix}`,
         isError: true,
       });
     } finally {
@@ -115,7 +116,7 @@ export const FloatingRegistrationBar: React.FC<FloatingRegistrationBarProps> = (
                   setFeedback(null);
                 }
               }}
-              placeholder="Register Pokémon by name..."
+              placeholder={POKEDEX_COPY.registrationBar.placeholder}
               className="w-full h-full pl-10 pr-9 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-950/70 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-hidden focus:border-red-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-red-500/20 transition-all font-medium placeholder:text-slate-400 dark:placeholder:text-slate-500 disabled:opacity-60 box-border leading-normal"
             />
 
@@ -127,7 +128,7 @@ export const FloatingRegistrationBar: React.FC<FloatingRegistrationBarProps> = (
                   inputRef.current?.focus();
                 }}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 p-1 cursor-pointer"
-                title="Clear input"
+                title={POKEDEX_COPY.registrationBar.clearTitle}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -140,7 +141,7 @@ export const FloatingRegistrationBar: React.FC<FloatingRegistrationBarProps> = (
             className="h-full px-3.5 sm:px-5 rounded-xl border border-transparent bg-red-600 hover:bg-red-700 disabled:bg-red-400 dark:disabled:bg-red-800 text-white font-bold text-xs sm:text-sm active:scale-95 transition-all flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-sm shadow-red-500/20 box-border leading-none"
           >
             {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Crosshair className="w-4 h-4" />}
-            <span>{isSubmitting ? 'Registering...' : 'Register'}</span>
+            <span>{isSubmitting ? POKEDEX_COPY.registrationBar.registeringButton : POKEDEX_COPY.registrationBar.registerButton}</span>
           </button>
         </form>
       </div>

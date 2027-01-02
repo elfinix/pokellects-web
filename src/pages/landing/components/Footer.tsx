@@ -1,5 +1,6 @@
 import React from 'react';
 import { PokellectsLogo } from '@/shared/components';
+import { LANDING_COPY } from '../Landing.constants';
 
 interface FooterProps {
   onNavigateToLogin: () => void;
@@ -13,28 +14,28 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToLogin }) => {
           <div className="flex items-center gap-2.5">
             <PokellectsLogo size={26} className="shadow-xs" />
             <span className="font-extrabold text-base text-white font-display tracking-tight">
-              Pokellects
+              {LANDING_COPY.brandName}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-400">
-            <a href="#about" className="hover:text-white transition-colors py-1">About</a>
-            <a href="#games" className="hover:text-white transition-colors py-1">Minigames</a>
-            <a href="#developer" className="hover:text-white transition-colors py-1">Developer</a>
+            <a href="#about" className="hover:text-white transition-colors py-1">{LANDING_COPY.header.navAbout}</a>
+            <a href="#games" className="hover:text-white transition-colors py-1">{LANDING_COPY.header.navMinigames}</a>
+            <a href="#developer" className="hover:text-white transition-colors py-1">{LANDING_COPY.header.navDeveloper}</a>
             <button
               type="button"
               onClick={onNavigateToLogin}
               className="text-red-400 hover:text-red-300 font-semibold py-1 cursor-pointer transition-colors"
             >
-              Sign In
+              {LANDING_COPY.footer.signInButton}
             </button>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] sm:text-xs text-slate-400 dark:text-slate-500 text-center sm:text-left leading-relaxed">
-          <p>Pokellects © 2026 · A personal Pokémon collection and knowledge game.</p>
+          <p>{LANDING_COPY.footer.copyright}</p>
           <p className="text-center sm:text-right max-w-md">
-            Pokémon names are trademarks of Nintendo, Creatures Inc., and Game Freak.
+            {LANDING_COPY.footer.disclaimer}
           </p>
         </div>
       </div>

@@ -6,7 +6,7 @@ import {
   ADMIN_MINIGAME_META,
   DISCOVERY_CHANNEL_LABELS,
   INITIAL_DISCOVERY_COUNTS,
-} from '../admin-analytics.constants';
+} from '../AdminAnalytics.constants';
 
 export interface GenerationCoverageStat {
   generation: number;

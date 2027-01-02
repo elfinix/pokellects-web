@@ -1,2 +1,1 @@
-export { SettingsPage, default } from './settings';
-
+export { SettingsPage, default } from './Settings';

@@ -2,7 +2,8 @@ import React, { useRef, useState } from 'react';
 import { BookOpen, CheckCircle2, Keyboard, Trophy } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { TOTAL_POKEMON_COUNT } from '@/services/pokemonIndex';
-import { LANDING_STYLES } from '../landing.styles';
+import { LANDING_COPY } from '../Landing.constants';
+import { LANDING_STYLES } from '../Landing.styles';
 import {
   ArenaVictoryPreviewCard,
   LedgerPreviewCard,
@@ -28,76 +29,58 @@ interface FeatureDeckItem {
 const FEATURE_CARDS: FeatureDeckItem[] = [
   {
     id: 'ledger',
-    tag: '01 • Persistent Ledger',
+    tag: LANDING_COPY.about.cards.ledger.tag,
     icon: BookOpen,
     accentBar: 'from-red-500 via-rose-400 to-amber-400',
     pillClass: 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400 border-red-200/80 dark:border-red-900/60',
     checkClass: 'text-red-500',
-    headlinePrefix: 'A Pokédex That ',
-    headlineHighlight: 'Never Resets',
+    headlinePrefix: LANDING_COPY.about.cards.ledger.headlinePrefix,
+    headlineHighlight: LANDING_COPY.about.cards.ledger.headlineHighlight,
     highlightClass: 'text-red-600 dark:text-red-500',
-    desktopDescription:
-      'Traditional trivia quizzes discard your progress the second you close the tab. Pokellects gives your Pokémon knowledge permanence, archiving every species into an immutable national ledger.',
-    mobileDescription:
-      'Traditional trivia quizzes discard your progress the second you close the tab. Pokellects gives your Pokémon knowledge permanence, archiving every species into an immutable national ledger.',
+    desktopDescription: LANDING_COPY.about.cards.ledger.description,
+    mobileDescription: LANDING_COPY.about.cards.ledger.description,
     features: [
-      `${TOTAL_POKEMON_COUNT.toLocaleString()} Species National Roster`,
-      'Permanent Local & Cloud Sync',
-      'Zero Session Loss Guarantee',
-      'Real-time Regional Breakdown',
+      `${TOTAL_POKEMON_COUNT.toLocaleString()}${LANDING_COPY.about.cards.ledger.featuresSuffix}`,
+      ...LANDING_COPY.about.cards.ledger.features,
     ],
     preview: <LedgerPreviewCard />,
   },
   {
     id: 'recall',
-    tag: '02 • Rapid Input Engine',
+    tag: LANDING_COPY.about.cards.recall.tag,
     icon: Keyboard,
     accentBar: 'from-blue-500 via-cyan-400 to-indigo-500',
     pillClass: 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border-blue-200/80 dark:border-blue-900/60',
     checkClass: 'text-blue-500',
-    headlinePrefix: 'Continuous ',
-    headlineHighlight: 'Fast Recall',
+    headlinePrefix: LANDING_COPY.about.cards.recall.headlinePrefix,
+    headlineHighlight: LANDING_COPY.about.cards.recall.headlineHighlight,
     highlightClass: 'text-blue-600 dark:text-blue-400',
     desktopDescription: (
       <>
-        Engineered specifically for lightning-fast memory recall. Type any species name into the floating
-        omnibar, inspect typing multipliers, then hit{' '}
+        {LANDING_COPY.about.cards.recall.descriptionPrefix}
         <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
-          Esc
-        </kbd>{' '}
-        to return instantly to the search bar.
+          {LANDING_COPY.about.cards.recall.descriptionKey}
+        </kbd>
+        {LANDING_COPY.about.cards.recall.descriptionSuffix}
       </>
     ),
-    mobileDescription:
-      'Engineered specifically for lightning-fast memory recall. Type any species name into the floating omnibar, inspect typing multipliers, and rapidly populate your collection.',
-    features: [
-      'Instant Keystroke Fuzzy Match',
-      'Esc Key Instant Focus Reset',
-      'Zero-Mouse Workflow Tuning',
-      'Live Type Multiplier Matrix',
-    ],
+    mobileDescription: LANDING_COPY.about.cards.recall.mobileDescription,
+    features: [...LANDING_COPY.about.cards.recall.features],
     preview: <OmnibarPreviewCard />,
   },
   {
     id: 'unlocks',
-    tag: '03 • Minigame Discovery',
+    tag: LANDING_COPY.about.cards.unlocks.tag,
     icon: Trophy,
     accentBar: 'from-purple-500 via-pink-400 to-amber-400',
     pillClass: 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400 border-purple-200/80 dark:border-purple-900/60',
     checkClass: 'text-purple-500',
-    headlinePrefix: 'Game-Driven ',
-    headlineHighlight: 'Smart Unlocks',
+    headlinePrefix: LANDING_COPY.about.cards.unlocks.headlinePrefix,
+    headlineHighlight: LANDING_COPY.about.cards.unlocks.headlineHighlight,
     highlightClass: 'text-purple-600 dark:text-purple-400',
-    desktopDescription:
-      'Challenges in Pokellects carry permanent progression. Every victory in our minigames algorithmically rewards a guaranteed undiscovered species directly into your ledger, accelerating full roster completion.',
-    mobileDescription:
-      'Challenges in Pokellects carry permanent progression. Every victory in our minigames algorithmically rewards a guaranteed undiscovered species directly into your ledger.',
-    features: [
-      'Guaranteed Undiscovered Unlocks',
-      'Streak Multiplier Bonuses',
-      'Deduction & Acoustic Mechanics',
-      'Mythical & Legendary Milestones',
-    ],
+    desktopDescription: LANDING_COPY.about.cards.unlocks.description,
+    mobileDescription: LANDING_COPY.about.cards.unlocks.description,
+    features: [...LANDING_COPY.about.cards.unlocks.features],
     preview: <ArenaVictoryPreviewCard />,
   },
 ];
@@ -159,13 +142,13 @@ export const AboutSection: React.FC = () => {
         <div className="text-center mb-6 space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60">
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Architecture & Features</span>
+            <span>{LANDING_COPY.about.mobileBadge}</span>
           </div>
           <h2 className="text-2xl font-black font-display tracking-tight text-slate-900 dark:text-white">
-            Built for Serious Collectors
+            {LANDING_COPY.about.mobileTitle}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
-            Swipe through the cards below to explore Pokellects core capabilities
+            {LANDING_COPY.about.mobileSubtitle}
           </p>
         </div>
 
@@ -212,7 +195,7 @@ export const AboutSection: React.FC = () => {
               key={idx}
               type="button"
               onClick={() => scrollToMobileCard(idx)}
-              aria-label={`Go to feature slide ${idx + 1}`}
+              aria-label={`${LANDING_COPY.about.slideAriaPrefix}${idx + 1}`}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 activeMobileCard === idx
                   ? DOT_ACTIVE_CLASSES[idx]

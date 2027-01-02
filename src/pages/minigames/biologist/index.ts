@@ -1,2 +1,1 @@
-export { Biologist, default } from './biologist';
-
+export { Biologist, default } from './Biologist';

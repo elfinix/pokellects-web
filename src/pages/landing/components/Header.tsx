@@ -5,6 +5,7 @@ import { Sun, Moon } from 'lucide-react';
 import { PokellectsLogo } from '@/shared/components';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
+import { LANDING_COPY } from '../Landing.constants';
 
 interface HeaderProps {
   onNavigateToLogin: () => void;
@@ -55,19 +56,19 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToLogin }) => {
         >
           <PokellectsLogo size={32} className="shadow-xs transition-transform group-hover:scale-105" />
           <span className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white font-display group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors">
-            Pokellects
+            {LANDING_COPY.brandName}
           </span>
         </a>
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500 dark:text-slate-400">
           <a href="#about" onClick={handleNavClick('#about')} className="hover:text-slate-900 dark:hover:text-white transition-colors">
-            About
+            {LANDING_COPY.header.navAbout}
           </a>
           <a href="#games" onClick={handleNavClick('#games')} className="hover:text-slate-900 dark:hover:text-white transition-colors">
-            Minigames
+            {LANDING_COPY.header.navMinigames}
           </a>
           <a href="#developer" onClick={handleNavClick('#developer')} className="hover:text-slate-900 dark:hover:text-white transition-colors">
-            Developer
+            {LANDING_COPY.header.navDeveloper}
           </a>
         </nav>
 
@@ -75,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToLogin }) => {
           <button
             type="button"
             onClick={togglePublicTheme}
-            aria-label={pageIsDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label={pageIsDark ? LANDING_COPY.header.switchToLightAria : LANDING_COPY.header.switchToDarkAria}
             className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-xl inline-flex items-center justify-center bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all border border-slate-200/80 dark:border-slate-700 shadow-2xs cursor-pointer"
           >
             {pageIsDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
@@ -87,11 +88,11 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateToLogin }) => {
             whileHover={{ scale: 1.025, y: -0.5 }}
             whileTap={{ scale: 0.975 }}
             transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-            aria-label={hasActiveSession ? 'Continue to your vault' : 'Get started with Pokellects'}
+            aria-label={hasActiveSession ? LANDING_COPY.header.continueAria : LANDING_COPY.header.getStartedAria}
             className="group relative h-10 sm:h-9 px-3 sm:px-4 shrink-0 rounded-xl border border-slate-300/90 dark:border-slate-700 bg-transparent hover:bg-slate-100/80 dark:hover:bg-slate-800/80 text-slate-800 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white font-semibold text-xs sm:text-sm transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs"
           >
             <span className="relative z-10 leading-none hidden min-[380px]:inline">
-              {hasActiveSession ? 'Continue' : 'Get Started'}
+              {hasActiveSession ? LANDING_COPY.header.continueLabel : LANDING_COPY.header.getStartedLabel}
             </span>
             <svg
               viewBox="0 0 24 24"

@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { BookOpen, TrendingUp, Trophy } from 'lucide-react';
 import { Pokemon } from '@/types/pokemon';
-import { TOTAL_NATIONAL_SPECIES } from '../dashboard.constants';
+import { DASHBOARD_COPY, TOTAL_NATIONAL_SPECIES } from '../Dashboard.constants';
 import { LiquidMetricCard } from './LiquidMetricCard';
 
 interface MetricCardsGridProps {
@@ -34,7 +34,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                   isHovered ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                Registered
+                {DASHBOARD_COPY.metrics.registeredTitle}
               </span>
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
@@ -59,8 +59,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                     isHovered ? 'text-white/75' : 'text-slate-400 dark:text-slate-500'
                   }`}
                 >
-                  {' '}
-                  / 1,025
+                  {DASHBOARD_COPY.metrics.dexTotalSuffix}
                 </span>
               </div>
               <div
@@ -80,7 +79,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                 >
                   {displayedMetrics.completionRate}%
                 </span>
-                <span>National Dex complete</span>
+                <span>{DASHBOARD_COPY.metrics.nationalDexComplete}</span>
               </div>
             </div>
 
@@ -116,7 +115,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                   isHovered ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                Completion
+                {DASHBOARD_COPY.metrics.completionTitle}
               </span>
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
@@ -142,7 +141,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                   isHovered ? 'text-white/80' : 'text-slate-400 dark:text-slate-500'
                 }`}
               >
-                National Dex Progress
+                {DASHBOARD_COPY.metrics.nationalDexProgress}
               </span>
             </div>
 
@@ -153,7 +152,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                   : 'text-emerald-700 dark:text-emerald-300 bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-100/60 dark:border-emerald-800/40'
               }`}
             >
-              {TOTAL_NATIONAL_SPECIES - displayedMetrics.unlocked} species remaining to discover
+              {TOTAL_NATIONAL_SPECIES - displayedMetrics.unlocked}{DASHBOARD_COPY.metrics.remainingSpeciesSuffix}
             </div>
           </div>
         )}
@@ -173,7 +172,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                   isHovered ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                Minigame Victories
+                {DASHBOARD_COPY.metrics.victoriesTitle}
               </span>
               <div
                 className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
@@ -199,7 +198,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                   isHovered ? 'text-white/80' : 'text-slate-400 dark:text-slate-500'
                 }`}
               >
-                Completed Mini-Trials
+                {DASHBOARD_COPY.metrics.completedTrials}
               </span>
             </div>
 
@@ -210,7 +209,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                   : 'text-amber-700 dark:text-amber-300 bg-amber-50/60 dark:bg-amber-950/40 border border-amber-100/60 dark:border-amber-800/40'
               }`}
             >
-              4 minigames available!
+              {DASHBOARD_COPY.metrics.minigamesAvailable}
             </div>
           </div>
         )}
@@ -237,7 +236,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
                     isHovered ? 'text-white/80' : 'text-slate-400 dark:text-slate-400'
                   }`}
                 >
-                  Lead Partner
+                  {DASHBOARD_COPY.metrics.leadPartnerTitle}
                 </span>
                 <div
                   className={`text-xl font-black truncate font-display transition-colors duration-300 ${
@@ -274,7 +273,7 @@ export const MetricCardsGrid: React.FC<MetricCardsGridProps> = ({
             <div className="flex items-center justify-between gap-3 h-full">
               <div className="space-y-2 min-w-0">
                 <span className="text-[11px] font-bold uppercase tracking-wider block text-slate-400">
-                  Lead Partner
+                  {DASHBOARD_COPY.metrics.leadPartnerTitle}
                 </span>
                 <div className="h-6 w-24 rounded-md bg-slate-200/70 dark:bg-slate-800 animate-pulse" />
                 <div className="h-5 w-14 rounded-md bg-slate-200/70 dark:bg-slate-800 animate-pulse" />

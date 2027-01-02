@@ -3,7 +3,7 @@ import { useAuth } from '@/context/AuthContext';
 import { usePokedex } from '@/context/PokedexContext';
 import { Pokemon } from '@/types/pokemon';
 import { POKEMON_TYPE_THEMES } from '@/styles/theme';
-import { GENERATIONS_LIST, METRICS_ANIMATION_DURATION_MS } from '../dashboard.constants';
+import { GENERATIONS_LIST, METRICS_ANIMATION_DURATION_MS } from '../Dashboard.constants';
 
 export function useDashboardMetrics() {
   const { currentUser } = useAuth();

@@ -1,2 +1,1 @@
-export { DashboardPage, default } from './dashboard';
-
+export { DashboardPage, default } from './Dashboard';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { RegionIcon } from '@/shared/components';
-import { PROFILE_REGIONS } from '../profile.constants';
-import { PROFILE_STYLES } from '../profile.styles';
+import { PROFILE_COPY, PROFILE_REGIONS } from '../Profile.constants';
+import { PROFILE_STYLES } from '../Profile.styles';
 
 const CompassIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -25,14 +25,14 @@ export const RegionalProgressMatrix: React.FC<RegionalProgressMatrixProps> = ({
         <div>
           <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <CompassIcon className="w-4 h-4 text-red-600 dark:text-red-400" />
-            <span>Regional Discovery Progress</span>
+            <span>{PROFILE_COPY.regionalMatrix.heading}</span>
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Live species unlocked across all 9 canonical Pokémon regions
+            {PROFILE_COPY.regionalMatrix.subtitle}
           </p>
         </div>
         <span className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-xl">
-          {totalUnlocked} / 1,025 Total
+          {totalUnlocked}{PROFILE_COPY.regionalMatrix.totalSuffix}
         </span>
       </div>
 
@@ -69,7 +69,7 @@ export const RegionalProgressMatrix: React.FC<RegionalProgressMatrixProps> = ({
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-slate-900 dark:text-white truncate flex items-center gap-1.5">
                       <span>{r.name}</span>
-                      <span className="text-[10px] font-mono font-semibold text-slate-400 dark:text-slate-500">Gen {r.gen}</span>
+                      <span className="text-[10px] font-mono font-semibold text-slate-400 dark:text-slate-500">{PROFILE_COPY.regionalMatrix.genPrefix}{r.gen}</span>
                     </div>
                     <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 block">{r.badgeRange}</span>
                   </div>
@@ -83,9 +83,9 @@ export const RegionalProgressMatrix: React.FC<RegionalProgressMatrixProps> = ({
               <div className="space-y-1.5 relative z-10">
                 <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                   <span>
-                    <strong className="text-slate-800 dark:text-slate-200">{count}</strong> registered
+                    <strong className="text-slate-800 dark:text-slate-200">{count}</strong>{PROFILE_COPY.regionalMatrix.registeredSuffix}
                   </span>
-                  <span>{total} total</span>
+                  <span>{total}{PROFILE_COPY.regionalMatrix.totalLabelSuffix}</span>
                 </div>
                 <div className="w-full bg-slate-200/80 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                   <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, backgroundColor: r.accentHex }} />

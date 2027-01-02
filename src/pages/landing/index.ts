@@ -1,2 +1,1 @@
-export { LandingPage, default } from './landing';
-
+export { LandingPage, default } from './Landing';

@@ -13,7 +13,7 @@ import {
   preloadImage,
   selectTargetPokemonForRound,
 } from '../../utils/minigameRound';
-import { BIOLOGIST_CONFETTI, BIOLOGIST_MAX_EXCERPT_WORDS } from '../biologist.constants';
+import { BIOLOGIST_CONFETTI, BIOLOGIST_MAX_EXCERPT_WORDS } from '../Biologist.constants';
 import { useFitFontSize } from './useFitFontSize';
 
 export type BiologistLoadState = 'loading' | 'ready' | 'error';

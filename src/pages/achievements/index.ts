@@ -1,2 +1,1 @@
-export { default, AchievementsPage } from './achievements';
-
+export { default, AchievementsPage } from './Achievements';

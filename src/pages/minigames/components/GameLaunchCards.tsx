@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, Lock, Play, Trophy } from 'lucide-react';
 import { GameMetadata } from '@/types/game';
 import { ArenaSessionRecord } from '@/services/storageService';
-import { GAME_THEMES } from '../minigames.constants';
+import { GAME_THEMES, MINIGAMES_COPY } from '../Minigames.constants';
 
 interface GameLaunchCardsProps {
   games: GameMetadata[];
@@ -54,7 +54,7 @@ export const GameLaunchCards: React.FC<GameLaunchCardsProps> = ({
                     {!game.isAvailable && (
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
                         <Lock className="w-2.5 h-2.5" />
-                        <span>In Dev</span>
+                        <span>{MINIGAMES_COPY.launchCards.inDevBadge}</span>
                       </span>
                     )}
                   </div>
@@ -78,7 +78,7 @@ export const GameLaunchCards: React.FC<GameLaunchCardsProps> = ({
                 ) : (
                   <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400 dark:text-slate-500 font-medium">
                     <Lock className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
-                    <span>Mode mechanics in development</span>
+                    <span>{MINIGAMES_COPY.launchCards.mechanicsInDev}</span>
                   </div>
                 )}
               </div>
@@ -90,17 +90,18 @@ export const GameLaunchCards: React.FC<GameLaunchCardsProps> = ({
                     <span>
                       {game.isAvailable ? (
                         <>
-                          <strong className="font-semibold text-slate-700 dark:text-slate-200">+1 Pokédex Entry</strong> on win
+                          <strong className="font-semibold text-slate-700 dark:text-slate-200">{MINIGAMES_COPY.launchCards.rewardHighlight}</strong>
+                          {MINIGAMES_COPY.launchCards.rewardSuffix}
                         </>
                       ) : (
-                        'Dev is cooking'
+                        MINIGAMES_COPY.launchCards.devCooking
                       )}
                     </span>
                   </div>
 
                   {gameSessions.length > 0 && (
                     <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 font-medium">
-                      Wins: {gameWins}/{gameSessions.length}
+                      {MINIGAMES_COPY.launchCards.winsPrefix}{gameWins}/{gameSessions.length}
                     </span>
                   )}
                 </div>
@@ -116,13 +117,13 @@ export const GameLaunchCards: React.FC<GameLaunchCardsProps> = ({
                   {game.isAvailable ? (
                     <>
                       <Play className="w-4 h-4 fill-white" />
-                      <span>Play Challenge</span>
+                      <span>{MINIGAMES_COPY.launchCards.playChallenge}</span>
                       <ArrowRight className="w-4 h-4 opacity-75" />
                     </>
                   ) : (
                     <>
                       <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-                      <span>In Development</span>
+                      <span>{MINIGAMES_COPY.launchCards.inDevelopment}</span>
                     </>
                   )}
                 </button>
@@ -168,7 +169,7 @@ export const GameLaunchCards: React.FC<GameLaunchCardsProps> = ({
                     {!game.isAvailable && (
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
                         <Lock className="w-2.5 h-2.5" />
-                        <span>In Dev</span>
+                        <span>{MINIGAMES_COPY.launchCards.inDevBadge}</span>
                       </span>
                     )}
                   </div>
@@ -190,7 +191,7 @@ export const GameLaunchCards: React.FC<GameLaunchCardsProps> = ({
                   {theme.specs.length > 0 && <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>}
                   <div className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 font-semibold bg-amber-50/80 dark:bg-amber-950/40 px-2.5 py-1 rounded-lg border border-amber-200/60 dark:border-amber-900/60">
                     <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                    <span>{game.isAvailable ? '+1 Pokédex Entry on win' : 'Dev is cooking'}</span>
+                    <span>{game.isAvailable ? MINIGAMES_COPY.launchCards.rewardFull : MINIGAMES_COPY.launchCards.devCooking}</span>
                   </div>
                 </div>
               </div>
@@ -199,7 +200,7 @@ export const GameLaunchCards: React.FC<GameLaunchCardsProps> = ({
             <div className="flex items-center md:flex-col md:items-end justify-between md:justify-center md:self-center gap-2.5 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100/90 dark:border-slate-800 relative z-10">
               {gameSessions.length > 0 && (
                 <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 font-medium">
-                  Wins: {gameWins}/{gameSessions.length}
+                  {MINIGAMES_COPY.launchCards.winsPrefix}{gameWins}/{gameSessions.length}
                 </span>
               )}
 

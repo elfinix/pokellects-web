@@ -1,0 +1,30 @@
+export const WHOS_THAT_POKEMON_STYLES = {
+  focusBorder: 'focus-within:border-purple-500 focus-within:ring-2 focus-within:ring-purple-500/20',
+  submitButton: 'bg-purple-600 hover:bg-purple-700 shadow-purple-600/20',
+  idBadge: 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/50 border-purple-200/60 dark:border-purple-800/50',
+  headerIcon: 'w-4 h-4 sm:w-5 sm:h-5',
+  iconContainer: 'bg-purple-600 shadow-purple-500/20',
+  streakChip:
+    'bg-purple-50 dark:bg-purple-950/40 border-purple-200/80 dark:border-purple-800/60 text-purple-800 dark:text-purple-300',
+  streakActiveIcon: 'text-purple-600 dark:text-purple-400 fill-purple-600 dark:fill-purple-400 animate-pulse',
+  trophyIcon: 'text-purple-600 dark:text-purple-400',
+  hintsRow: 'relative z-10 flex flex-wrap items-center gap-1.5 pt-3 pl-5 sm:pt-1 sm:pl-3',
+  hintsLabel: 'text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1',
+  genChip:
+    'text-[11px] font-mono font-bold uppercase px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300',
+  typeChipBase: 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border',
+  typeChipFallbackBorder: 'border-slate-200 dark:border-slate-700',
+  typeChipFallbackBg: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
+  stageCenter: 'flex-1 flex items-center justify-center relative w-full h-full min-h-[260px]',
+  loaderWrap: 'flex flex-col items-center justify-center gap-2 text-purple-600 dark:text-purple-400',
+  loaderIcon: 'w-8 h-8 animate-spin text-purple-600 dark:text-purple-400',
+  artworkWrap: 'relative inline-flex items-center justify-center pointer-events-none select-none',
+  artworkBase: 'w-auto object-contain transition-all duration-500 select-none pointer-events-none',
+  artworkSmall: 'max-h-[150px] sm:max-h-[180px] md:max-h-[205px]',
+  artworkDefault: 'max-h-[200px] sm:max-h-[240px] md:max-h-[270px]',
+  artworkRevealed: 'filter-none scale-100',
+  artworkHidden: 'brightness-0 opacity-85 scale-95 dark:invert dark:opacity-75',
+  chalkMarkWrap: 'absolute -top-3 -right-6 sm:-top-5 sm:-right-8 z-20 pointer-events-none select-none',
+  dockWrap:
+    'relative z-10 w-full max-w-sm sm:max-w-xl md:max-w-2xl lg:max-w-3xl mx-auto flex flex-col items-center gap-2 mb-3 sm:mb-1 px-1 sm:px-0',
+} as const;

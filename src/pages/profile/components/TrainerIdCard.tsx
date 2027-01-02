@@ -3,7 +3,8 @@ import { BookOpen, MapPin, Sparkles, Trophy } from 'lucide-react';
 import { Pokemon, PokemonType } from '@/types/pokemon';
 import { POKEMON_TYPE_THEMES } from '@/styles/theme';
 import { RegionIcon, TrainerAvatar } from '@/shared/components';
-import { PROFILE_STYLES } from '../profile.styles';
+import { PROFILE_COPY } from '../Profile.constants';
+import { PROFILE_STYLES } from '../Profile.styles';
 
 interface TrainerIdCardProps {
   userId?: string;
@@ -125,7 +126,7 @@ export const TrainerIdCard: React.FC<TrainerIdCardProps> = ({
             <div className="text-left">
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Lead Partner
+                  {PROFILE_COPY.trainerCard.leadPartner}
                 </span>
                 <span
                   className="px-1.5 py-0.5 rounded text-[9px] font-bold capitalize text-white shadow-2xs"
@@ -156,14 +157,14 @@ export const TrainerIdCard: React.FC<TrainerIdCardProps> = ({
         <div className={`${PROFILE_STYLES.statTile} flex flex-col justify-between`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Pokédex Discovery
+              {PROFILE_COPY.trainerCard.pokedexDiscovery}
             </span>
             <BookOpen className="w-3.5 h-3.5 text-red-500 dark:text-red-400 shrink-0" />
           </div>
           <div className="mt-2">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-xl font-black text-slate-900 dark:text-white font-mono">
-                {totalUnlocked} <span className="text-xs text-slate-400 font-normal">/ 1,025</span>
+                {totalUnlocked} <span className="text-xs text-slate-400 font-normal">{PROFILE_COPY.trainerCard.dexTotalSuffix}</span>
               </span>
               <span className="text-[11px] font-mono font-bold text-red-600 dark:text-red-400">
                 {completionRatePercent}%
@@ -181,16 +182,16 @@ export const TrainerIdCard: React.FC<TrainerIdCardProps> = ({
         <div className={`${PROFILE_STYLES.statTile} flex flex-col justify-between`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Minigame Trophies
+              {PROFILE_COPY.trainerCard.minigameTrophies}
             </span>
             <Trophy className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
           </div>
           <div className="mt-2">
             <span className="text-xl font-black text-amber-600 dark:text-amber-400 font-mono block">
-              {minigameWins} <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">Wins</span>
+              {minigameWins} <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">{PROFILE_COPY.trainerCard.winsSuffix}</span>
             </span>
             <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-1">
-              Top Streak: {minigameBestStreak} in a row
+              {PROFILE_COPY.trainerCard.topStreakPrefix}{minigameBestStreak}{PROFILE_COPY.trainerCard.topStreakSuffix}
             </span>
           </div>
         </div>
@@ -198,7 +199,7 @@ export const TrainerIdCard: React.FC<TrainerIdCardProps> = ({
         <div className={`${PROFILE_STYLES.statTile} flex flex-col justify-between`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Home Region
+              {PROFILE_COPY.trainerCard.homeRegion}
             </span>
             <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           </div>
@@ -207,14 +208,14 @@ export const TrainerIdCard: React.FC<TrainerIdCardProps> = ({
               <RegionIcon regionId={favoriteRegion.toLowerCase()} tone="profile" />
               <span className="text-lg font-bold text-slate-900 dark:text-white truncate">{favoriteRegion}</span>
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-1">Primary Specialty</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-1">{PROFILE_COPY.trainerCard.primarySpecialty}</span>
           </div>
         </div>
 
         <div className={`${PROFILE_STYLES.statTile} flex flex-col justify-between`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Type Mastery
+              {PROFILE_COPY.trainerCard.typeMastery}
             </span>
             <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: favoriteTypeHex }} />
           </div>
@@ -225,7 +226,7 @@ export const TrainerIdCard: React.FC<TrainerIdCardProps> = ({
             >
               {favoriteType.charAt(0).toUpperCase() + favoriteType.slice(1)}
             </span>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-1.5">Affinity Specialty</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block mt-1.5">{PROFILE_COPY.trainerCard.affinitySpecialty}</span>
           </div>
         </div>
       </div>

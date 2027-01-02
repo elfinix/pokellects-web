@@ -1,8 +1,8 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { WorkspaceTab } from '@/shared/components';
-import { ADMIN_NAV_CARDS } from '../admin-dashboard.constants';
-import { ADMIN_DASHBOARD_STYLES } from '../admin-dashboard.styles';
+import { ADMIN_NAV_CARDS } from '../AdminDashboard.constants';
+import { ADMIN_DASHBOARD_STYLES } from '../AdminDashboard.styles';
 
 interface QuickNavGridProps {
   onNavigate?: (tab: WorkspaceTab) => void;

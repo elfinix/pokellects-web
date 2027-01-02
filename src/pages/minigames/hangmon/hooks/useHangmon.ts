@@ -11,7 +11,7 @@ import {
   preloadImage,
   selectTargetPokemonForRound,
 } from '../../utils/minigameRound';
-import { HANGMON_CONFETTI } from '../hangmon.constants';
+import { HANGMON_CONFETTI } from '../Hangmon.constants';
 
 export function useHangmon(onBack: () => void) {
   const { currentUser } = useAuth();

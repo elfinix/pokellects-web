@@ -12,7 +12,7 @@ import {
   preloadImage,
   selectTargetPokemonForRound,
 } from '../../utils/minigameRound';
-import { WHOS_THAT_POKEMON_CONFETTI } from '../whos-that-pokemon.constants';
+import { WHOS_THAT_POKEMON_CONFETTI } from '../WhosThatPokemon.constants';
 
 export function useWhosThatPokemon(onBack: () => void) {
   const { currentUser } = useAuth();

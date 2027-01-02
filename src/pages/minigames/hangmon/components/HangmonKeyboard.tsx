@@ -1,6 +1,6 @@
 import React from 'react';
-import { KEYBOARD_ROWS } from '../hangmon.constants';
-import { HANGMON_STYLES } from '../hangmon.styles';
+import { KEYBOARD_ROWS } from '../Hangmon.constants';
+import { HANGMON_STYLES } from '../Hangmon.styles';
 
 interface HangmonKeyboardProps {
   guessedLetters: Set<string>;

@@ -1,2 +1,1 @@
-export { default, AdminUsersPage } from './admin-users';
-
+export { AdminUsersPage, default } from './AdminUsers';

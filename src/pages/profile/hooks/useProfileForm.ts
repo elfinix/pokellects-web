@@ -3,7 +3,7 @@ import { useAuth } from '@/context/AuthContext';
 import { usePokedex } from '@/context/PokedexContext';
 import { POKEMON_TYPE_THEMES } from '@/styles/theme';
 import { PokemonType } from '@/types/pokemon';
-import { DEFAULT_TRAINER_BIO } from '../profile.constants';
+import { DEFAULT_TRAINER_BIO } from '../Profile.constants';
 
 export function useProfileForm() {
   const { currentUser, updateCurrentUserProfile } = useAuth();

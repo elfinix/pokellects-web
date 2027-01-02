@@ -12,7 +12,8 @@ import {
   YAxis,
 } from 'recharts';
 import { BarChart3, PieChart as PieChartIcon } from 'lucide-react';
-import { DASHBOARD_STYLES } from '../dashboard.styles';
+import { DASHBOARD_COPY } from '../Dashboard.constants';
+import { DASHBOARD_STYLES } from '../Dashboard.styles';
 
 const CustomGenTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload || !payload.length) return null;
@@ -32,14 +33,14 @@ const CustomGenTooltip = ({ active, payload, label }: any) => {
       <div className="flex items-center justify-between gap-3 text-slate-300">
         <span className="flex items-center gap-1.5 font-medium">
           <span className="w-2 h-2 rounded-full bg-red-500 shrink-0" />
-          <span>Registered</span>
+          <span>{DASHBOARD_COPY.charts.registeredLabel}</span>
         </span>
         <span className="font-mono font-bold text-white text-sm">{registered}</span>
       </div>
       <div className="flex items-center justify-between gap-3 text-slate-400">
         <span className="flex items-center gap-1.5 font-medium">
           <span className="w-2 h-2 rounded-full bg-slate-500 shrink-0" />
-          <span>Undiscovered</span>
+          <span>{DASHBOARD_COPY.charts.undiscoveredLabel}</span>
         </span>
         <span className="font-mono font-bold text-slate-300 text-sm">{undiscovered}</span>
       </div>
@@ -77,21 +78,21 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <BarChart3 className="w-4 h-4 text-red-600 dark:text-red-400" />
-              <span>Generation Roster Completion</span>
+              <span>{DASHBOARD_COPY.charts.genTitle}</span>
             </h3>
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
-              Unlocked vs Undiscovered species across Generations 1 through 9
+              {DASHBOARD_COPY.charts.genSubtitle}
             </p>
           </div>
 
           <div className="flex items-center gap-3 text-xs font-semibold shrink-0">
             <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
               <span className="w-2.5 h-2.5 rounded-full bg-red-600" />
-              <span>Registered</span>
+              <span>{DASHBOARD_COPY.charts.registeredLabel}</span>
             </span>
             <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
               <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
-              <span>Undiscovered</span>
+              <span>{DASHBOARD_COPY.charts.undiscoveredLabel}</span>
             </span>
           </div>
         </div>
@@ -114,8 +115,8 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
                 offset={12}
                 wrapperStyle={{ outline: 'none', zIndex: 50, pointerEvents: 'none' }}
               />
-              <Bar dataKey="unlocked" name="Registered" fill="#dc2626" radius={[4, 4, 0, 0]} stackId="a" animationBegin={0} animationDuration={600} animationEasing="ease-out" />
-              <Bar dataKey="undiscovered" name="Undiscovered" fill={isDark ? '#334155' : '#e2e8f0'} radius={[4, 4, 0, 0]} stackId="a" animationBegin={0} animationDuration={600} animationEasing="ease-out" />
+              <Bar dataKey="unlocked" name={DASHBOARD_COPY.charts.registeredLabel} fill="#dc2626" radius={[4, 4, 0, 0]} stackId="a" animationBegin={0} animationDuration={600} animationEasing="ease-out" />
+              <Bar dataKey="undiscovered" name={DASHBOARD_COPY.charts.undiscoveredLabel} fill={isDark ? '#334155' : '#e2e8f0'} radius={[4, 4, 0, 0]} stackId="a" animationBegin={0} animationDuration={600} animationEasing="ease-out" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -125,10 +126,10 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
         <div>
           <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <PieChartIcon className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-            <span>Type Distribution</span>
+            <span>{DASHBOARD_COPY.charts.typeTitle}</span>
           </h3>
           <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
-            Elemental typing diversity of registered Pokémon
+            {DASHBOARD_COPY.charts.typeSubtitle}
           </p>
         </div>
 
@@ -162,7 +163,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({
             </ResponsiveContainer>
           ) : (
             <div className="text-xs text-slate-400 dark:text-slate-500 italic">
-              Register Pokémon to populate type analytics
+              {DASHBOARD_COPY.charts.typeEmpty}
             </div>
           )}
         </div>

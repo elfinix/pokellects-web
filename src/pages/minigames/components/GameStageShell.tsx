@@ -1,7 +1,7 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChalkRegisteredStamp } from '@/shared/components';
-import { MINIGAMES_STYLES } from '../minigames.styles';
+import { MINIGAMES_STYLES } from '../Minigames.styles';
 
 interface GameStageShellProps {
   showStamp: boolean;

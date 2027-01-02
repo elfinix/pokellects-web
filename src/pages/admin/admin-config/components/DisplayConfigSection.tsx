@@ -1,8 +1,8 @@
 import React from 'react';
 import { Moon } from 'lucide-react';
 import { AdminDisplayConfiguration } from '@/services/storageService';
-import { ADMIN_THEME_OPTIONS } from '../admin-config.constants';
-import { ADMIN_CONFIG_STYLES } from '../admin-config.styles';
+import { ADMIN_CONFIG_COPY, ADMIN_THEME_OPTIONS } from '../AdminConfig.constants';
+import { ADMIN_CONFIG_STYLES } from '../AdminConfig.styles';
 
 interface DisplayConfigSectionProps {
   displayConfig: AdminDisplayConfiguration;
@@ -17,10 +17,10 @@ export const DisplayConfigSection: React.FC<DisplayConfigSectionProps> = ({
     <div className={ADMIN_CONFIG_STYLES.sectionCard}>
       <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
         <Moon className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-        <h2 className="text-base font-bold">Display Configuration</h2>
+        <h2 className="text-base font-bold">{ADMIN_CONFIG_COPY.displaySection.heading}</h2>
       </div>
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Set the appearance used throughout the Admin Console. This does not change players’ personal display preferences.
+        {ADMIN_CONFIG_COPY.displaySection.subtitle}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         {ADMIN_THEME_OPTIONS.map(([theme, label, description, Icon]) => {

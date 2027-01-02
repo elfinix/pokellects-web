@@ -1,2 +1,1 @@
-export { ProfilePage, default } from './profile';
-
+export { ProfilePage, default } from './Profile';

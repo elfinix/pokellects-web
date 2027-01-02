@@ -7,7 +7,7 @@ import {
   RADAR_STAT_MAX,
   REGIONAL_PIE_SERIES,
   SCATTER_SAMPLE_LIMIT,
-} from '../reports.constants';
+} from '../Reports.constants';
 
 export interface CollectionMetrics {
   avgBst: number;

@@ -10,7 +10,7 @@ import {
   buildRegionalPieData,
   computeCollectionMetrics,
 } from '../utils/reportMetrics';
-import { getChartTooltipStyle, getChartTooltipTextStyle } from '../reports.styles';
+import { getChartTooltipStyle, getChartTooltipTextStyle } from '../Reports.styles';
 
 export const useReportsData = () => {
   const { currentUser } = useAuth();

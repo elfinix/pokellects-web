@@ -1,7 +1,7 @@
 import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { EvaluatedAchievement } from '../achievements.constants';
-import { ACHIEVEMENTS_STYLES } from '../achievements.styles';
+import { ACHIEVEMENTS_COPY, EvaluatedAchievement } from '../Achievements.constants';
+import { ACHIEVEMENTS_STYLES } from '../Achievements.styles';
 
 interface AchievementGroupSectionProps {
   label: string;
@@ -60,7 +60,7 @@ export const AchievementGroupSection: React.FC<AchievementGroupSectionProps> = (
                     {ach.isCompleted && (
                       <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-md bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 text-[9px] sm:text-[10px] font-bold">
                         <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-600 dark:text-emerald-400" />
-                        <span>Completed</span>
+                        <span>{ACHIEVEMENTS_COPY.group.completedBadge}</span>
                       </span>
                     )}
                   </div>
@@ -80,7 +80,7 @@ export const AchievementGroupSection: React.FC<AchievementGroupSectionProps> = (
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700'
                           }`}
                         >
-                          {m === lastMilestone && m > 100 ? `${m} (All)` : m}
+                          {m === lastMilestone && m > 100 ? `${m}${ACHIEVEMENTS_COPY.group.allMilestoneSuffix}` : m}
                         </span>
                       );
                     })}
@@ -93,9 +93,9 @@ export const AchievementGroupSection: React.FC<AchievementGroupSectionProps> = (
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-500 dark:text-slate-400 text-[10px] sm:text-[11px]">
                     {ach.isCompleted ? (
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">Mastered</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">{ACHIEVEMENTS_COPY.group.masteredStatus}</span>
                     ) : (
-                      <span>Next: {ach.nextMilestone}</span>
+                      <span>{ACHIEVEMENTS_COPY.group.nextPrefix}{ach.nextMilestone}</span>
                     )}
                   </span>
                   <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-[10px] sm:text-[11px]">
@@ -114,8 +114,8 @@ export const AchievementGroupSection: React.FC<AchievementGroupSectionProps> = (
 
                 <span className="text-[9px] sm:text-[10px] text-slate-400 dark:text-slate-500 font-mono text-right block">
                   {ach.isCompleted
-                    ? 'All Milestones Reached'
-                    : `${Math.max(0, ach.nextMilestone - ach.currentVal)} remaining`}
+                    ? ACHIEVEMENTS_COPY.group.allMilestonesReached
+                    : `${Math.max(0, ach.nextMilestone - ach.currentVal)}${ACHIEVEMENTS_COPY.group.remainingSuffix}`}
                 </span>
               </div>
             </div>

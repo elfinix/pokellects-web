@@ -1,7 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { PEEKING_SQUAD } from '../landing.constants';
+import { PEEKING_SQUAD } from '../Landing.constants';
 
 interface PeekingSquadProps {
   isActive: boolean;

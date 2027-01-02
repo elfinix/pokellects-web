@@ -1,6 +1,6 @@
 import React from 'react';
 import { KeyRound } from 'lucide-react';
-import { DEMO_USERS } from '../login.constants';
+import { DEMO_USERS, LOGIN_COPY } from '../Login.constants';
 
 interface DemoAccountsProps {
   activeUsername: string;
@@ -13,10 +13,10 @@ export const DemoAccounts: React.FC<DemoAccountsProps> = ({ activeUsername, onSe
       <div className="flex items-center justify-between">
         <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
           <KeyRound className="w-3.5 h-3.5 text-rose-500" />
-          <span>Demo accounts</span>
+          <span>{LOGIN_COPY.demoAccounts.heading}</span>
         </span>
         <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">
-          Click to autofill
+          {LOGIN_COPY.demoAccounts.hint}
         </span>
       </div>
 

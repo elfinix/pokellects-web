@@ -1,7 +1,7 @@
 import React from 'react';
 import { Database, HardDrive, Layers, Sliders, Sparkles } from 'lucide-react';
 import { GameConfiguration } from '@/types/game';
-import { POKEMON_FETCH_MODES } from '../admin-config.constants';
+import { ADMIN_CONFIG_COPY, POKEMON_FETCH_MODES } from '../AdminConfig.constants';
 import { ToggleRow } from './ToggleRow';
 
 interface MinigameRulesSectionProps {
@@ -19,10 +19,10 @@ export const MinigameRulesSection: React.FC<MinigameRulesSectionProps> = ({ conf
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100">
           <Sliders className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <h2 className="text-base font-bold">Minigames Configuration</h2>
+          <h2 className="text-base font-bold">{ADMIN_CONFIG_COPY.rulesSection.heading}</h2>
         </div>
         <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium leading-relaxed text-right max-w-xs">
-          Changes are applied to new rounds after you save.
+          {ADMIN_CONFIG_COPY.rulesSection.notice}
         </span>
       </div>
 
@@ -33,11 +33,11 @@ export const MinigameRulesSection: React.FC<MinigameRulesSectionProps> = ({ conf
             <div className="w-6 h-6 rounded-lg bg-purple-600 flex items-center justify-center">
               <Sparkles className="w-3.5 h-3.5 text-white" />
             </div>
-            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">Who's That Pokémon?</span>
+            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">{ADMIN_CONFIG_COPY.rulesSection.wtpTitle}</span>
           </div>
           <div className="space-y-2">
             <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Image size
+              {ADMIN_CONFIG_COPY.rulesSection.imageSizeLabel}
             </label>
             <div className="grid grid-cols-2 gap-2">
               {(['normal', 'smaller'] as const).map((size) => (
@@ -62,8 +62,8 @@ export const MinigameRulesSection: React.FC<MinigameRulesSectionProps> = ({ conf
             </div>
           </div>
           <ToggleRow
-            label="Hints"
-            description="Show generation and type cues beside the silhouette."
+            label={ADMIN_CONFIG_COPY.rulesSection.hintsLabel}
+            description={ADMIN_CONFIG_COPY.rulesSection.wtpHintsDesc}
             enabled={wtpHintsEnabled}
             onToggle={() =>
               onChange({
@@ -84,11 +84,11 @@ export const MinigameRulesSection: React.FC<MinigameRulesSectionProps> = ({ conf
             <div className="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center">
               <Database className="w-3.5 h-3.5 text-white" />
             </div>
-            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">Hangmon</span>
+            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">{ADMIN_CONFIG_COPY.rulesSection.hangmonTitle}</span>
           </div>
           <div className="space-y-2">
             <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Max strikes
+              {ADMIN_CONFIG_COPY.rulesSection.maxStrikesLabel}
             </label>
             <input
               type="number"
@@ -108,8 +108,8 @@ export const MinigameRulesSection: React.FC<MinigameRulesSectionProps> = ({ conf
             />
           </div>
           <ToggleRow
-            label="Hints"
-            description="Show generation and unique-letter cues."
+            label={ADMIN_CONFIG_COPY.rulesSection.hintsLabel}
+            description={ADMIN_CONFIG_COPY.rulesSection.hangmonHintsDesc}
             enabled={config.hangmon.showCategoryHint ?? true}
             onToggle={() =>
               onChange({
@@ -129,11 +129,11 @@ export const MinigameRulesSection: React.FC<MinigameRulesSectionProps> = ({ conf
             <div className="w-6 h-6 rounded-lg bg-amber-500 flex items-center justify-center">
               <HardDrive className="w-3.5 h-3.5 text-white" />
             </div>
-            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">Identicry</span>
+            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">{ADMIN_CONFIG_COPY.rulesSection.identicryTitle}</span>
           </div>
           <ToggleRow
-            label="Hints"
-            description="Show first letter, length, generation, and types."
+            label={ADMIN_CONFIG_COPY.rulesSection.hintsLabel}
+            description={ADMIN_CONFIG_COPY.rulesSection.identicryHintsDesc}
             enabled={config.identicry.showHints ?? true}
             onToggle={() =>
               onChange({
@@ -153,11 +153,11 @@ export const MinigameRulesSection: React.FC<MinigameRulesSectionProps> = ({ conf
             <div className="w-6 h-6 rounded-lg bg-teal-600 flex items-center justify-center">
               <Layers className="w-3.5 h-3.5 text-white" />
             </div>
-            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">Biolo-gist</span>
+            <span className="text-xs font-bold text-slate-900 dark:text-slate-100">{ADMIN_CONFIG_COPY.rulesSection.biologistTitle}</span>
           </div>
           <ToggleRow
-            label="Hints"
-            description="Show generation and type cues with the excerpt."
+            label={ADMIN_CONFIG_COPY.rulesSection.hintsLabel}
+            description={ADMIN_CONFIG_COPY.rulesSection.biologistHintsDesc}
             enabled={config.biologist?.showHints ?? true}
             onToggle={() =>
               onChange({
@@ -174,7 +174,7 @@ export const MinigameRulesSection: React.FC<MinigameRulesSectionProps> = ({ conf
 
       <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800">
         <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-          Global Pokémon fetch
+          {ADMIN_CONFIG_COPY.rulesSection.globalFetchLabel}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {POKEMON_FETCH_MODES.map(([value, label, description]) => (

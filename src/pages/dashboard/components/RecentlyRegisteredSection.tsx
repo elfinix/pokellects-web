@@ -2,7 +2,8 @@ import React from 'react';
 import { ArrowRight, Award } from 'lucide-react';
 import { Pokemon } from '@/types/pokemon';
 import { WorkspaceTab } from '@/shared/components';
-import { DASHBOARD_STYLES } from '../dashboard.styles';
+import { DASHBOARD_COPY } from '../Dashboard.constants';
+import { DASHBOARD_STYLES } from '../Dashboard.styles';
 
 interface RecentlyRegisteredSectionProps {
   recentlyRegisteredList: Pokemon[];
@@ -21,10 +22,10 @@ export const RecentlyRegisteredSection: React.FC<RecentlyRegisteredSectionProps>
         <div>
           <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Award className="w-4 h-4 text-red-600 dark:text-red-400" />
-            <span>Recently Registered Species</span>
+            <span>{DASHBOARD_COPY.recent.title}</span>
           </h3>
           <p className="text-xs text-slate-400 dark:text-slate-500">
-            Your latest discoveries added to the personal collection ledger
+            {DASHBOARD_COPY.recent.subtitle}
           </p>
         </div>
 
@@ -33,7 +34,7 @@ export const RecentlyRegisteredSection: React.FC<RecentlyRegisteredSectionProps>
           onClick={() => onNavigate('pokedex')}
           className="text-xs font-bold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 flex items-center gap-1 cursor-pointer transition-colors"
         >
-          <span>View All</span>
+          <span>{DASHBOARD_COPY.recent.viewAllButton}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -68,7 +69,7 @@ export const RecentlyRegisteredSection: React.FC<RecentlyRegisteredSectionProps>
         </div>
       ) : (
         <div className="text-center py-8 text-xs text-slate-400 dark:text-slate-500 italic">
-          No Pokémon registered yet. Explore the Pokédex or play minigames to start your collection!
+          {DASHBOARD_COPY.recent.emptyState}
         </div>
       )}
     </div>

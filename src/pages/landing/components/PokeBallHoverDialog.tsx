@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { LANDING_COPY } from '../Landing.constants';
 
 interface PokeBallHoverDialogProps {
   isVisible: boolean;
@@ -19,7 +20,7 @@ export const PokeBallHoverDialog: React.FC<PokeBallHoverDialogProps> = ({ isVisi
           <div className="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 shadow-md text-slate-700 dark:text-slate-200 text-xs font-semibold whitespace-nowrap">
             <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white dark:bg-slate-900 border-t border-l border-slate-200/90 dark:border-slate-800 rotate-45" />
             <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
-            <span>Click the Pokéball!</span>
+            <span>{LANDING_COPY.hoverDialog.prompt}</span>
           </div>
         </motion.div>
       )}
