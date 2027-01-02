@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { useStarterGreeting } from '@/hooks/useStarterGreeting';
 import { PokemonDetailModal, WorkspaceTab } from '@/shared/components';
 import { useDashboardMetrics } from './hooks/useDashboardMetrics';
 import { WelcomeBanner } from './components/WelcomeBanner';
@@ -12,6 +13,7 @@ interface DashboardPageProps {
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
+  useStarterGreeting();
   const { isDark } = useTheme();
   const {
     firstName,

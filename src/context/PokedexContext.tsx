@@ -16,6 +16,10 @@ import {
   getGenerationFromId,
 } from '../services/pokeapi';
 import { useAuth } from './AuthContext';
+import {
+  readGuestPokedexEntries,
+  saveGuestPokedexEntries,
+} from '../utils/guestPokedexStorage';
 
 export interface RegisterResult {
   success: boolean;
@@ -57,26 +61,6 @@ interface PokedexContextType {
   allPokemon: Pokemon[];
 }
 
-const GUEST_POKEDEX_KEY = 'pokellects_guest_pokedex';
-
-function readGuestEntries(): UnlockedPokemonEntry[] {
-  if (typeof localStorage === 'undefined') return [];
-  try {
-    const raw = localStorage.getItem(GUEST_POKEDEX_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveGuestEntries(entries: UnlockedPokemonEntry[]) {
-  try {
-    localStorage.setItem(GUEST_POKEDEX_KEY, JSON.stringify(entries));
-  } catch {}
-}
-
 const PokedexContext = createContext<PokedexContextType | undefined>(undefined);
 
 export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -84,7 +68,7 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const convexEntries = useQuery(api.pokedex.mine, isAuthenticated && currentUser ? {} : 'skip');
   const registerEntry = useMutation(api.pokedex.register);
   const ensureStarter = useMutation(api.pokedex.ensureStarter);
-  const [guestEntries, setGuestEntries] = useState<UnlockedPokemonEntry[]>(() => readGuestEntries());
+  const [guestEntries, setGuestEntries] = useState<UnlockedPokemonEntry[]>(() => readGuestPokedexEntries());
   const unlockedEntries = useMemo<UnlockedPokemonEntry[]>(
     () =>
       isGuest
@@ -112,7 +96,7 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
           ...prev,
           { pokemonId, unlockedAt: new Date().toISOString(), discoveryMethod },
         ];
-        saveGuestEntries(next);
+        saveGuestPokedexEntries(next);
         return next;
       });
       return isNew;
@@ -123,13 +107,16 @@ export const PokedexProvider: React.FC<{ children: React.ReactNode }> = ({ child
   useEffect(() => {
     if (!userId || userRole === 'admin') return;
     if (isGuest) {
-      if (readGuestEntries().length === 0) {
+      const existing = readGuestPokedexEntries();
+      if (existing.length === 0) {
         const starter: UnlockedPokemonEntry[] = [
           { pokemonId: 25, unlockedAt: new Date().toISOString(), discoveryMethod: 'starter_grant' },
         ];
-        saveGuestEntries(starter);
+        saveGuestPokedexEntries(starter);
         setGuestEntries(starter);
         setStarterGrantedForUserId(userId);
+      } else {
+        setGuestEntries(existing);
       }
       return;
     }

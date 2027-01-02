@@ -23,14 +23,29 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const THEME_STORAGE_KEY = 'pokellects-theme';
+const LEGACY_THEME_KEYS = [
+  'pokellects-trainer-theme',
+  'pokellects-public-theme',
+  'pokellects-admin-theme',
+  'pokellects_theme',
+] as const;
 
 const readSavedTheme = (): ThemeMode => {
   if (typeof window === 'undefined') return 'light';
-  const saved =
-    window.localStorage.getItem(THEME_STORAGE_KEY) ||
-    window.localStorage.getItem('pokellects-trainer-theme') ||
-    window.localStorage.getItem('pokellects-public-theme') ||
-    window.localStorage.getItem('pokellects-admin-theme');
+  let saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+  if (saved !== 'dark' && saved !== 'light') {
+    for (const legacyKey of LEGACY_THEME_KEYS) {
+      const legacyVal = window.localStorage.getItem(legacyKey);
+      if (legacyVal === 'dark' || legacyVal === 'light') {
+        saved = legacyVal;
+        window.localStorage.setItem(THEME_STORAGE_KEY, legacyVal);
+        break;
+      }
+    }
+  }
+  for (const legacyKey of LEGACY_THEME_KEYS) {
+    window.localStorage.removeItem(legacyKey);
+  }
   return saved === 'dark' || saved === 'light' ? saved : 'light';
 };
 
@@ -41,9 +56,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setThemeState(newTheme);
     if (typeof window !== 'undefined') {
       window.localStorage.setItem(THEME_STORAGE_KEY, newTheme);
-      window.localStorage.setItem('pokellects-trainer-theme', newTheme);
-      window.localStorage.setItem('pokellects-public-theme', newTheme);
-      window.localStorage.setItem('pokellects-admin-theme', newTheme);
     }
   }, []);
 

@@ -2,7 +2,6 @@ import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Search } from 'lucide-react';
 import { POKEMON_TYPE_THEMES } from '@/styles/theme';
-import { useStarterGreeting } from '@/hooks/useStarterGreeting';
 import { PokemonDetailModal, Toolbox } from '@/shared/components';
 import { POKEDEX_STYLES } from './pokedex.styles';
 import { usePokedexState } from './hooks/usePokedexState';
@@ -19,8 +18,6 @@ import {
 import { FloatingRegistrationBar } from './components/FloatingRegistrationBar';
 
 export const PokedexPage: React.FC = () => {
-  useStarterGreeting();
-
   const {
     allPokemon,
     unlockedIds,

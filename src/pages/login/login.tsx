@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, BookOpenCheck, ChartNoAxesCombined, Flame, Gamepad2, UserRound } from 'lucide-react';
+import { ArrowLeft, BookOpenCheck, ChartNoAxesCombined, Flame, Gamepad2, Loader2, UserRound } from 'lucide-react';
 import { useAuthActions } from '@convex-dev/auth/react';
 import { useAuth } from '@/context/AuthContext';
 import { useHotkeys } from '@/hooks/useHotkeys';
@@ -25,7 +25,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onBackToLanding, onLoginSu
   const [username, setUsername] = useState('');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGuestLoading, setIsGuestLoading] = useState(false);
   const [silhouetteIndex, setSilhouetteIndex] = useState(0);
+
+  const handleGuestLogin = () => {
+    if (isSubmitting || isGuestLoading) return;
+    setErrorMessage(null);
+    setIsGuestLoading(true);
+    window.setTimeout(() => {
+      loginAsGuest();
+    }, 450);
+  };
 
   useHotkeys('Escape', onBackToLanding);
 
@@ -213,7 +223,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onBackToLanding, onLoginSu
                 setUsername={setUsername}
                 errorMessage={errorMessage}
                 onSubmit={handleSubmit}
-                isSubmitting={isSubmitting}
+                isSubmitting={isSubmitting || isGuestLoading}
               />
             </div>
 
@@ -230,14 +240,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onBackToLanding, onLoginSu
 
                   <button
                     type="button"
-                    onClick={() => {
-                      setErrorMessage(null);
-                      loginAsGuest();
-                    }}
-                    className="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    disabled={isSubmitting || isGuestLoading}
+                    onClick={handleGuestLogin}
+                    className="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <UserRound className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                    <span>Log in as Guest</span>
+                    {isGuestLoading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-rose-500" />
+                        <span>Entering as Guest...</span>
+                      </>
+                    ) : (
+                      <>
+                        <UserRound className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                        <span>Log in as Guest</span>
+                      </>
+                    )}
                   </button>
 
                   <div className="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 px-4 py-3.5">
